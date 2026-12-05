@@ -28,7 +28,7 @@ O repositório da Escola está no ar (github.com/escoladoparlamentosp/portal-ep,
 3. Tarefa 2.3: permissões do RH (014).
 3. Tarefa 1.5: notas por módulo em `ARQUITETURA.md`.
 
-- Certificados por e-mail (4.6) ligados desde 2026-12-04: cada certificado emitido sai por e-mail em até 15 min (Brevo, remetente certificadosep@, até 290/dia).
+- Certificados por e-mail (4.6) ligados desde 2026-12-04: cada certificado emitido sai por e-mail em até 15 min (Brevo, remetente certificados@example.com, até 290/dia).
 
 ## Bloqueios
 

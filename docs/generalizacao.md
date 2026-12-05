@@ -39,9 +39,9 @@ O miolo (Mutirão, credenciamento, parser do Diário, papéis `ep_e_equipe` / `e
 | Onde | O que está fixo | Destino |
 |---|---|---|
 | Dezenas de HTML, inclusive documentos em `portal/site/documentos/` | “Escola do Parlamento”, “Câmara Municipal de São Paulo”, Viaduto Jacareí, 100, Palácio Anchieta, salas 1S-10-C e 1302A | campos de `instituicao` |
-| `portal/site/ep-logo.svg`, `portal/site/ep-tema.css`, `servicos/videos/marcas/` | logo, azul/coral/amarelo, brasão e regras de assinatura da Câmara | tema e pacote de marcas da instituição |
-| `banco/legado/mutirao/base-conhecimento-importar.json` | verso do certificado com a Lei Municipal 15.506/2011, o CNPJ 50.176.288/0001-28 e a Portaria CEE-GP-506/2022 | texto legal configurável |
-| `portal/site/documentos/estrategia-de-comunicacao/briefing-do-site.html` e páginas do Parlamento Jovem | e-mail `escoladoparlamento@saopaulo.sp.leg.br`, telefone (11) 3396-4020, Instagram `@escoladoparlamentosp` | contato da instituição |
+| `portal/site/ep-logo.svg`, `portal/site/certificado/brasao.svg`, `servicos/videos/marcas/` | os arquivos de marca da Câmara e da Escola foram trocados por um retângulo “Escola Exemplo” / “MARCA”. As cores do tema e o texto do manual de identidade continuam | `instituicao.logo` e `instituicao.brasao`; cada casa troca o arquivo |
+| `banco/legado/mutirao/base-conhecimento-importar.json` | verso do certificado cita a Lei Municipal 15.506/2011 e a Portaria CEE-GP-506/2022. O CNPJ foi trocado pelo placeholder `00.000.000/0001-00` | `instituicao.cnpj` e texto legal configurável |
+| `portal/site/documentos/estrategia-de-comunicacao/briefing-do-site.html` e páginas do Parlamento Jovem | e-mail e telefone já são placeholders (`contato@example.com`, `(11) 0000-0000`). O Instagram `@escoladoparlamentosp` continua no texto | `instituicao.email` e `instituicao.telefone` |
 | `servicos/certificados/enviar.py` (antes deste snapshot) e `banco/003_mutirao_push.sql` | `escoladoparlamentosp.netlify.app` | `portalUrl` |
 
 ### Organograma e papéis

@@ -19,9 +19,9 @@ Uma entrada por sessão, mais nova no topo: data, quem (pessoa ou IA e conta), o
 - Certificados por e-mail (4.6): migração `017_cert_envio.sql` (fila `cert_envios` alimentada ao emitir; revogar cancela; lote limitado a 290 por 24 h), testada no Postgres local (`teste/fumaca-cert-envio.sql`).
 - `servicos/certificados/enviar.py` (só biblioteca padrão) manda pelo Brevo, roda na ep-micro a cada 15 min. Portal mostra a situação do e-mail de cada certificado e tem "Enviar por e-mail"/"reenviar".
 - Limites conferidos em 04/12: Brevo gratuito 300/dia; Resend gratuito 100/dia. Escolhido Brevo.
-- Ligado no mesmo dia: responsável criou a conta Brevo (remetente `certificadosep@saopaulo.sp.leg.br`) e colou a chave de API no Cloud Shell; 017 rodada no ERP EP; `~/ep/certificados/enviar.py` no cron da ep-micro (15 min); teste aceito pelo Brevo (201).
+- Ligado no mesmo dia: responsável criou a conta Brevo (remetente `certificados@example.com`) e colou a chave de API no Cloud Shell; 017 rodada no ERP EP; `~/ep/certificados/enviar.py` no cron da ep-micro (15 min); teste aceito pelo Brevo (201).
 - Dica: o Cloud Shell não recebe digitação do navegador do Claude; colar por evento `paste` no `.xterm-helper-textarea` do iframe funciona.
-- Entrega: Gmail na caixa de entrada; caixa da Câmara (certificadosep@) no spam. responsável: a TI da Câmara não atende; seguimos com Brevo. Plano B: Gmail da Escola só para certificados.
+- Entrega: Gmail na caixa de entrada; caixa da Câmara (certificados@example.com) no spam. responsável: a TI da Câmara não atende; seguimos com Brevo. Plano B: Gmail da Escola só para certificados.
 
 ## 2026-12-04 (noite, 17h) · Claude (projeto "Portal de Serviços EP", thread "Criar certificados no portal")
 - Certificados (4.5): programa completo do curso no verso. Migração `016_cert_programa.sql` (docentes, disciplinas por módulo com encontros, campos extras do conselho, certificado de módulo parcial), testada no Postgres local.

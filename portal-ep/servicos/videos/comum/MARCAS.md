@@ -1,5 +1,9 @@
 # Marcas e assinatura final (valem para todo estilo)
 
+Os PNG desta pasta, e a cópia em `motores/_comum/marcas/`, são um retângulo genérico. O brasão, a assinatura da Câmara, o logo da Escola e os logos de Prefeitura, Rede Câmara, Centro de Memória e CEMEL não estão neste repositório. Cada instituição coloca os seus arquivos nos mesmos nomes (`cmsp_cor.png`, `ep_cor.png` e os demais) ou aponta `logo` e `brasao` em `config/instituicao.exemplo.json`.
+
+
+
 Regras do Manual de Identidade Visual da Câmara Municipal de São Paulo (resumo em `manual-cmsp-resumo.md`), mais as regras da Escola. Uma pessoa confere a assinatura de todo vídeo: assinatura malfeita reprova o filme.
 
 ## Arquivos (pasta `assets/`, todos PNG com fundo transparente, feitos a partir dos vetores oficiais)

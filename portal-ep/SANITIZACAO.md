@@ -40,6 +40,19 @@ Numa segunda leitura, ainda havia nome e sobrenome em contatos do calendário de
 
 URL do projeto Supabase virou `https://project-ref.supabase.co`. IPs das VMs viraram `203.0.113.10` e `203.0.113.11`. SharePoint e a intranet da garagem viraram `internal.example.test`.
 
+## Dados públicos da Câmara, tirados a pedido
+
+Quem mantém o projeto confirmou a licença MIT e pediu para sair também o que era público, mas identificava a Câmara.
+
+| O que era | Onde aparecia | No lugar |
+|---|---|---|
+| E-mails de papel (`escoladoparlamento@`, `atendimento.ep@`, `certificadosep@`, domínio `@saopaulo.sp.leg.br` quando era endereço de e-mail) | páginas do Parlamento Jovem, briefing, termos do Diário, base de conhecimento, diários e o guia do envio de certificado | `contato@example.com`, `atendimento@example.com`, `certificados@example.com`. Campos `email`, `emailAtendimento` e `emailCertificados` em `config/instituicao.exemplo.json` |
+| Telefone de PABX | as mesmas páginas públicas | `(11) 0000-0000`, campo `telefone` |
+| CNPJ | texto legal do certificado na base de conhecimento | `00.000.000/0001-00`, campo `cnpj` |
+| Brasão, assinatura da Câmara, logo da Escola, logos da Prefeitura, da Rede Câmara, do Centro de Memória e do CEMEL | `servicos/videos/marcas/` (26 PNG), a cópia em `servicos/videos/motores/_comum/marcas/`, `portal/site/ep-logo.svg`, `portal/site/certificado/brasao.svg` e os SVG embutidos em `portal/site/designer-ep/index.html` | o mesmo nome de arquivo, com um retângulo “Escola Exemplo” ou “MARCA”. Campos `logo` e `brasao` |
+
+Os nomes dos arquivos de marca não mudaram, para o gerador de vídeo continuar achando `cmsp_cor.png` e `ep_cor.png`. O desenho dentro do arquivo é genérico.
+
 ## O que ficou de propósito
 
-E-mails de papel da instituição (`escoladoparlamento@`, `atendimento.ep@`, `certificadosep@`), o telefone de PABX das páginas públicas, o CNPJ da Câmara no texto legal do certificado, os nomes das salas do prédio e as marcas em `servicos/videos/marcas/`. São fatos públicos ou conteúdo da referência, não credencial. A confirmação de publicá-los é de quem mantém o projeto. E-mails de copyright de bibliotecas dentro do Designer também ficaram.
+Nomes das salas do prédio, a lei de criação citada no verso do certificado, links de bibliografia para o site da Câmara e o texto do manual de identidade (sem os desenhos). E-mails de copyright de bibliotecas dentro do Designer. O ícone do Mutirão é um desenho geométrico, não o brasão, e ficou.

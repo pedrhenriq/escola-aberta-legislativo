@@ -105,7 +105,7 @@ function html(doc, op){
   var bgF = m.fundo_frente ? "<img class=\"cr-bg\" src=\"" + esc(m.fundo_frente) + "\" alt=\"\">" : "", bgV = m.fundo_verso ? "<img class=\"cr-bg\" src=\"" + esc(m.fundo_verso) + "\" alt=\"\">" : "";
   var bordaF = m.fundo_frente && m.moldura === false ? "" : "<div class=\"cr-borda\"></div>", bordaV = (m.fundo_verso || m.fundo_frente) && m.moldura === false ? "" : "<div class=\"cr-borda\"></div>";
   var frente = "<section class=\"cr-pg\">" + bgF + bordaF + rev + "<div class=\"cr-in\">" +
-    "<div class=\"cr-topo\"><img class=\"ep\" src=\"" + base + "/ep-logo.svg\" alt=\"Escola do Parlamento\"><div class=\"cm\"><span>Câmara Municipal<br>de São Paulo</span><img src=\"" + base + "/certificado/brasao.svg\" alt=\"\"></div></div>" +
+    "<div class=\"cr-topo\"><img class=\"ep\" src=\"" + base + (window.INSTITUICAO && INSTITUICAO.logo || "/ep-logo.svg") + "\" alt=\"" + esc(window.INSTITUICAO && INSTITUICAO.nome || "Escola Exemplo") + "\"><div class=\"cm\"><span>" + esc(window.INSTITUICAO && INSTITUICAO.orgao || "Órgão exemplo") + "</span><img src=\"" + base + (window.INSTITUICAO && INSTITUICAO.brasao || "/certificado/brasao.svg") + "\" alt=\"\"></div></div>" +
     "<div class=\"cr-tit\">" + esc(m.titulo || "Certificado") + "</div><div class=\"cr-fio\"></div>" +
     "<div class=\"cr-txt\">" + preenche(m.texto, c) + "</div>" +
     "<div class=\"cr-data\">São Paulo, " + esc(c.data_emissao) + ".</div>" +

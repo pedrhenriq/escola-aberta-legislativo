@@ -11,7 +11,7 @@ Ligado em 2026-12-04 (ver `infra/ORACLE.md`). Atenção: a chave do Brevo certa 
 ## Ligar (uma vez)
 
 1. **(responsável)** Criar conta gratuita em brevo.com com o e-mail da Escola.
-2. **(responsável)** Brevo › Senders, Domains & Dedicated IPs › Senders › Add a sender: `certificadosep@saopaulo.sp.leg.br` (chega um código nessa caixa).
+2. **(responsável)** Brevo › Senders, Domains & Dedicated IPs › Senders › Add a sender: `certificados@example.com` (chega um código nessa caixa).
    Para não cair no spam, o ideal é autenticar o domínio (Domains › Authenticate): pede registros DNS que só a TI da Câmara pode criar. Sem isso funciona, mas teste primeiro com Gmail e Outlook.
 3. **(responsável)** Brevo › SMTP & API › API Keys › Generate: copiar a chave (`xkeysib-...`).
 4. Rodar a migração `017_cert_envio.sql` no SQL Editor do ERP EP.
@@ -20,7 +20,7 @@ Ligado em 2026-12-04 (ver `infra/ORACLE.md`). Atenção: a chave do Brevo certa 
    mkdir -p ~/ep/certificados   # e copiar para lá servicos/certificados/enviar.py (o Claude faz pelo Cloud Shell)
    cat >> ~/ep/.env   # colar as linhas abaixo e Ctrl+D
    BREVO_API_KEY=xkeysib-...
-   CERT_REMETENTE=certificadosep@saopaulo.sp.leg.br
+   CERT_REMETENTE=certificados@example.com
    python3 ~/ep/certificados/enviar.py --teste SEU_EMAIL   # e-mail de exemplo; não mexe na fila
    (crontab -l; echo '*/15 * * * * python3 $HOME/ep/certificados/enviar.py >> $HOME/ep/logs/certificados.log 2>&1') | crontab -
    ```
