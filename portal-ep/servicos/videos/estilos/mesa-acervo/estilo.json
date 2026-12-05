@@ -1,0 +1,79 @@
+{
+  "slug": "mesa-acervo",
+  "nome": "Mesa de Luz do Acervo",
+  "descricao_curta": "Negativos, atas e recortes do acervo sobre uma mesa de luz fria.",
+  "bom_para": [
+    "Série de memória com o Centro de Memória",
+    "efemérides",
+    "desdobramentos do “1936”",
+    "história da Câmara para visitas"
+  ],
+  "evitar_para": [],
+  "formatos": [
+    "1080x1920"
+  ],
+  "duracao_s": {
+    "min": 20,
+    "max": 150,
+    "recomendada": 40
+  },
+  "fps": 24,
+  "lemo_base": [
+    "archive-lighttable",
+    "vintage-collage",
+    "riso-dossie"
+  ],
+  "motor": "riso",
+  "status": "aprovado",
+  "miniatura": "miniatura.jpg",
+  "referencias": [
+    "referencia/painel-0.jpg",
+    "referencia/painel-1.jpg",
+    "referencia/painel-2.jpg"
+  ],
+  "som": "som.json",
+  "grao_mux": 0,
+  "codigo_painel": "MIX 06",
+  "familia": "escola",
+  "ordem": 5,
+  "status_painel": "Proposta",
+  "formula": [
+    {
+      "slug": "archive-lighttable",
+      "nome": "Mesa de luz de arquivo",
+      "papel": "base: documentos reais na mesa de luz, sob a lupa",
+      "descricao": "Objetos de arquivo reais — negativos, cartas, telegramas, recortes — numa mesa de luz; a lupa desce e o objeto ganha vida dentro dela."
+    },
+    {
+      "slug": "vintage-collage",
+      "nome": "Colagem de gravuras antigas",
+      "papel": "transições em colagem de recortes",
+      "descricao": "Colagem de revista sobre a mesa: gravuras de domínio público, selos e fotos antigas recortados com margem branca sobre papéis rasgados."
+    },
+    {
+      "slug": "riso-dossie",
+      "nome": "Riso-Dossiê",
+      "papel": "marca-texto, carimbo e folha numerada",
+      "descricao": ""
+    }
+  ],
+  "essencia": "Negativos, atas e recortes do acervo sobre uma mesa de luz fria. A lupa desce, o documento ganha vida dentro dela e o marca-texto amarelo aponta o trecho que importa. Entre uma época e outra, a passagem é uma colagem de recortes sobre papéis rasgados.",
+  "uso": "Série de memória com o Centro de Memória, efemérides, desdobramentos do “1936”, história da Câmara para visitas.",
+  "dna": "A mesa escura substitui a mesa azul, mas o marca-texto, o carimbo coral, o “FL. 0X” e a “FONTE:” são os mesmos.",
+  "lbl": "O que mantém o DNA",
+  "frames": [
+    {
+      "legenda": "FL. 01 — os documentos na mesa de luz",
+      "img": "referencia/painel-0.jpg"
+    },
+    {
+      "legenda": "FL. 02 — a ata sob a lupa, com marca-texto",
+      "img": "referencia/painel-1.jpg"
+    },
+    {
+      "legenda": "FL. 03 — a colagem que liga épocas",
+      "img": "referencia/painel-2.jpg"
+    }
+  ],
+  "maturidade": "novo"
+}

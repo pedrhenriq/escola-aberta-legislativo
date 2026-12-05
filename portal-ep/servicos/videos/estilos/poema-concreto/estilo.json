@@ -1,0 +1,79 @@
+{
+  "slug": "poema-concreto",
+  "nome": "Poema Concreto",
+  "descricao_curta": "Só palavra: preto, branco e um amarelo.",
+  "bom_para": [
+    "Abrir uma aula ou debate",
+    "vinhetas de 10 segundos",
+    "conceitos-chave (público",
+    "representação"
+  ],
+  "evitar_para": [],
+  "formatos": [
+    "1080x1920"
+  ],
+  "duracao_s": {
+    "min": 15,
+    "max": 90,
+    "recomendada": 35
+  },
+  "fps": 24,
+  "lemo_base": [
+    "text-flash-cuts",
+    "swiss-motion",
+    "kino-montage"
+  ],
+  "motor": "canvas",
+  "status": "aprovado",
+  "miniatura": "miniatura.jpg",
+  "referencias": [
+    "referencia/painel-0.jpg",
+    "referencia/painel-1.jpg",
+    "referencia/painel-2.jpg"
+  ],
+  "som": "som.json",
+  "grao_mux": 0,
+  "codigo_painel": "OUSADA 05",
+  "familia": "ousada",
+  "ordem": 16,
+  "status_painel": "Ousada",
+  "formula": [
+    {
+      "slug": "text-flash-cuts",
+      "nome": "Cortes de texto relâmpago",
+      "papel": "base: cartelas de texto em tela cheia por poucos quadros",
+      "descricao": "Anime de vanguarda: cartelas de texto pesado em tela cheia por poucos quadros, arquitetura simbólica, paleta vermelho-preto-branco."
+    },
+    {
+      "slug": "swiss-motion",
+      "nome": "Motion gráfico suíço",
+      "papel": "uma fonte, um grid, precisão",
+      "descricao": "Estilo tipográfico internacional em movimento: grid modular, uma fonte, uma cor de sinal e movimento preciso como uma prensa."
+    },
+    {
+      "slug": "kino-montage",
+      "nome": "Montagem construtivista",
+      "papel": "corte em batida de máquina",
+      "descricao": "Arquivo, fotos e documentos impressos como um cartaz de tinta e papel com um único vermelho, cortado em batida de máquina; faixas diagonais carregam o texto."
+    }
+  ],
+  "essencia": "Só palavra: preto, branco e um amarelo. As palavras da política são desmontadas e remontadas na tela como poesia concreta, uma tradição paulistana. PARTE vira PARTICIPAR; VOZ, VEZ e VOTO batem em sequência.",
+  "uso": "Abrir uma aula ou debate, vinhetas de 10 segundos, conceitos-chave (público, representação, voto).",
+  "dna": "Trabalha com as palavras que são de todos, sem slogan e sem lado. A paleta troca o vermelho-e-preto do estilo original por preto e o amarelo da Escola.",
+  "lbl": "Por que cabe na Escola",
+  "frames": [
+    {
+      "legenda": "A palavra que cresce",
+      "img": "referencia/painel-0.jpg"
+    },
+    {
+      "legenda": "Cartelas em tela cheia",
+      "img": "referencia/painel-1.jpg"
+    },
+    {
+      "legenda": "O poema em roda",
+      "img": "referencia/painel-2.jpg"
+    }
+  ],
+  "maturidade": "novo"
+}

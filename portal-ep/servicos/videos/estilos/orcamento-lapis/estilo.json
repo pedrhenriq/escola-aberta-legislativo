@@ -1,0 +1,99 @@
+{
+ "slug": "orcamento-lapis",
+ "nome": "Dados a Lápis",
+ "descricao_curta": "Dados contados a lápis em papel creme: a série desenhada marca a marca, a nota manuscrita no ponto que importa e o número que vira objeto. Duas variantes: orçamento público e a Câmara em números.",
+ "bom_para": [
+  "LOA e PPA explicados",
+  "cursos de orçamento público",
+  "prestação de contas",
+  "formação de conselheiros",
+  "Balanço anual",
+  "relatório de gestão",
+  "perfil da legislatura",
+  "abertura de evento"
+ ],
+ "evitar_para": [],
+ "formatos": [
+  "1080x1920"
+ ],
+ "duracao_s": {
+  "min": 20,
+  "max": 150,
+  "recomendada": 40
+ },
+ "fps": 24,
+ "lemo_base": [
+  "dataviz",
+  "data-physical",
+  "riso-dossie"
+ ],
+ "motor": "riso",
+ "status": "aprovado",
+ "miniatura": "miniatura.jpg",
+ "referencias": [
+  "referencia/painel-0.jpg",
+  "referencia/painel-1.jpg",
+  "referencia/painel-2.jpg"
+ ],
+ "som": "som.json",
+ "grao_mux": 0,
+ "codigo_painel": "MIX 08",
+ "familia": "escola",
+ "ordem": 7,
+ "status_painel": "Proposta",
+ "formula": [
+  {
+   "slug": "dataviz",
+   "nome": "Narrativa com dados",
+   "papel": "base: o gráfico desenhado à mão, com notas",
+   "descricao": "Um gráfico que conta uma história: dados reais desenhados marca a marca em papel creme com lápis vermelho e azul, e notas manuscritas."
+  },
+  {
+   "slug": "data-physical",
+   "nome": "Dados físicos",
+   "papel": "o número que vira pilha de moedas",
+   "descricao": "Estatísticas reais construídas como objetos: cada unidade é uma peça (placa, bloco, moeda) empilhada em escala e fotografada como produto."
+  },
+  {
+   "slug": "riso-dossie",
+   "nome": "Riso-Dossiê",
+   "papel": "a linha da lei sob o marca-texto",
+   "descricao": ""
+  }
+ ],
+ "essencia": "O orçamento contado com lápis e papel: a série desenhada marca a marca, a nota manuscrita no ponto que importa, uma pilha de moedas para dar peso ao número e, no fim, a volta à linha exata da lei orçamentária.",
+ "uso": "LOA e PPA explicados, cursos de orçamento público, prestação de contas, formação de conselheiros.",
+ "dna": "O lápis vermelho e azul do estilo original vira coral e azul do dossiê; todo número termina numa “FONTE:”.",
+ "lbl": "O que mantém o DNA",
+ "frames": [
+  {
+   "legenda": "FL. 01 — a série à mão, com a nota",
+   "img": "referencia/painel-0.jpg"
+  },
+  {
+   "legenda": "FL. 02 — o número vira pilha",
+   "img": "referencia/painel-1.jpg"
+  },
+  {
+   "legenda": "FL. 03 — a linha na lei",
+   "img": "referencia/painel-2.jpg"
+  }
+ ],
+ "maturidade": "novo",
+ "variantes": [
+  {
+   "slug": "orcamento-lapis",
+   "nome": "Orçamento",
+   "descricao": "LOA, PPA e prestação de contas: a série desenhada, a pilha de moedas para dar peso ao número e a volta à linha exata da lei orçamentária."
+  },
+  {
+   "slug": "camara-numeros",
+   "nome": "A Câmara em Números",
+   "descricao": "Séries históricas e perfil da Câmara: o número-chave vira objeto (55 blocos, um por cadeira) e cartelas de dossiê separam os capítulos."
+  }
+ ],
+ "fundido": {
+  "em": "2026-11-20",
+  "com": "camara-numeros"
+ }
+}

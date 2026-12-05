@@ -1,0 +1,109 @@
+{
+ "registros": [
+  {
+   "cat": "emerg",
+   "title": "Contatos de emergência da equipe",
+   "body": "Pessoa da equipe — contato de emergência — telefone\nMaria Exemplo — João Exemplo — (11) 90000-0001\nAna Exemplo — Paulo Exemplo — (11) 90000-0002\n\nLista fictícia de exemplo. Não use dados reais neste arquivo.",
+   "status": "rever",
+   "link": ""
+  },
+  {
+   "cat": "adm",
+   "title": "Como cadastrar veículos no sistema da garagem",
+   "body": "1) Acessar a intranet.\n2) Solicitação de serviços.\n3) Solicitação de vagas para visitantes.\n4) Clicar no link e preencher os dados do visitante e do carro.\n\nOrigem: Asana (atualizado em 04/11/2025).",
+   "status": "ok",
+   "link": "http://internal.example.test/sag/"
+  },
+  {
+   "cat": "salas",
+   "title": "Lotação das salas da Câmara Exemplo",
+   "body": "No Asana este item tem só uma imagem anexada (tabela de lotação). Falta transcrever aqui a lotação de cada sala. [VERIFICAR]",
+   "status": "migrar",
+   "link": ""
+  },
+  {
+   "cat": "equipe",
+   "title": "Aniversários da equipe",
+   "body": "Janeiro: 01 Maria Exemplo\nJunho: 15 João Exemplo\n\nDatas fictícias de exemplo.",
+   "status": "rever",
+   "link": ""
+  },
+  {
+   "cat": "equipe",
+   "title": "Kit de acolhida dos estagiários",
+   "body": "Precisa ser atualizado. No Asana, o kit é uma lista de nove passos, sem texto:\n1. Escala presencial atualizada e ramais\n2. Dúvidas: vale-transporte e vale-refeição\n3. Retirada de crachá\n4. Introdução às plataformas básicas\n5. Introdução ao trabalho da equipe\n6. Organização da escala de disponibilidade\n7. Apresentação do documento de recepção\n8. Acesso à rede da Câmara Exemplo\n9. Acesso ao e-mail da Escola (contato@example.com)\n\nA incluir na atualização: uso do Mutirão no lugar do Asana. [VERIFICAR]",
+   "status": "rever",
+   "link": ""
+  },
+  {
+   "cat": "modelos",
+   "title": "Texto do verso dos certificados (desde novembro de 2022)",
+   "body": "A Escola Exemplo, criada pela Lei Municipal nº 15.506/2011 é órgão integrante da Câmara Exemplo - CNPJ nº 00.000.000/0001-00. É uma Instituição credenciada pela Portaria CEE-GP-506 de 18 de novembro de 2022, publicada no Diário Oficial do Estado de São Paulo – Poder Executivo – Seção I – pg. 33 de 19 de novembro de 2022. Sua finalidade institucional está vinculada ao disposto no artigo 39 da Constituição Federal de 1988, que facultou ao Poder Público a criação de escolas de governo com a função precípua de ampliar a qualificação e capacitação de servidores públicos.\n\n[VERIFICAR] O credenciamento no CEE continua sendo o da Portaria de 2022?",
+   "status": "rever",
+   "link": ""
+  },
+  {
+   "cat": "modelos",
+   "title": "Solicitação de intérprete de Libras (modelo de e-mail)",
+   "body": "Destinatários: Maria Exemplo (maria.exemplo@example.com), com cópia para equipe@example.com e o responsável pela atividade.\n\nTexto:\nPrezados(as),\nSolicito providências quanto à participação de intérprete de LIBRAS para o evento/curso/seminário XXXXXXX, conforme indicado abaixo:\nData(s): XXXXXXXX (dia da semana)\nHorário de início: XX\nPrevisão de término: XX\nLocal: apresentar-se na reunião do Zoom\nResponsável pelo evento: Escola Exemplo\nDescrição do evento: webinar (ou reunião, conforme o caso)\nTema: nome do evento\nO acesso à sala virtual deve ser feito pelo link: XXXXXXXXXXX, com o código de acesso da reunião.\n\nModelo de exemplo, com destinatários fictícios.",
+   "status": "rever",
+   "link": ""
+  },
+  {
+   "cat": "modelos",
+   "title": "Modelo de certificado para palestrantes",
+   "body": "Ainda está só no Asana (Base de conhecimento). Trazer o conteúdo ou o link do arquivo.",
+   "status": "migrar",
+   "link": ""
+  },
+  {
+   "cat": "modelos",
+   "title": "Modelo de certificado SME",
+   "body": "Ainda está só no Asana (Base de conhecimento). Trazer o conteúdo ou o link do arquivo.",
+   "status": "migrar",
+   "link": ""
+  },
+  {
+   "cat": "roteiros",
+   "title": "Modelo de edital de credenciamento",
+   "body": "Ainda está só no Asana (Base de conhecimento). Trazer o conteúdo ou o link do arquivo.",
+   "status": "migrar",
+   "link": ""
+  },
+  {
+   "cat": "roteiros",
+   "title": "Roteiro de evento presencial com transmissão",
+   "body": "Ainda está só no Asana (Base de conhecimento). Trazer o conteúdo ou o link do arquivo.",
+   "status": "migrar",
+   "link": ""
+  },
+  {
+   "cat": "roteiros",
+   "title": "Roteiro de evento online",
+   "body": "Ainda está só no Asana (Base de conhecimento). Trazer o conteúdo ou o link do arquivo.",
+   "status": "migrar",
+   "link": ""
+  },
+  {
+   "cat": "equipe",
+   "title": "Seleção de estagiários (modelo de processo)",
+   "body": "Ainda está só no Asana (Base de conhecimento). Trazer o conteúdo ou o link do arquivo.",
+   "status": "migrar",
+   "link": ""
+  },
+  {
+   "cat": "ferr",
+   "title": "Lista de e-mails dos grupos internos",
+   "body": "Ainda está só no Asana (Base de conhecimento). Trazer o conteúdo ou o link do arquivo.",
+   "status": "migrar",
+   "link": ""
+  },
+  {
+   "cat": "ferr",
+   "title": "Tutorial de mala direta",
+   "body": "Ainda está só no Asana (Base de conhecimento). Trazer o conteúdo ou o link do arquivo.",
+   "status": "migrar",
+   "link": ""
+  }
+ ]
+}

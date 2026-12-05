@@ -1,0 +1,65 @@
+{
+ "cabecalho": "ESCOLA EXEMPLO · DOSSIÊ",
+ "cenas": [
+  {
+   "tipo": "abertura",
+   "titulo": "Saiu um vereador. E agora?",
+   "sub": "Como funcionam os suplentes",
+   "fala": "Quando um vereador deixa a Câmara, quem ocupa a cadeira? Vamos entender os suplentes."
+  },
+  {
+   "tipo": "numero",
+   "valor": "55",
+   "rotulo": "vereadores",
+   "nota": "eleitos a cada 4 anos",
+   "plenario": 55,
+   "fala": "A Câmara Exemplo tem 55 vereadores, eleitos a cada quatro anos.",
+   "fala_tts": "A Câmara Exemplo tem cinquenta e cinco vereadores, eleitos a cada quatro anos."
+  },
+  {
+   "tipo": "lista",
+   "titulo": "A lista de suplentes",
+   "itens": [
+    "Candidatos não eleitos",
+    "Do mesmo partido ou federação",
+    "Na ordem de votação, sem mínimo"
+   ],
+   "fala": "Os candidatos não eleitos de cada partido ou federação formam a lista de suplentes. Ela segue a ordem de votação e não exige votação mínima.",
+   "marcar": 2,
+   "carimbo": {
+    "texto": "SUPLENTE",
+    "em": 2.0
+   }
+  },
+  {
+   "tipo": "comparacao",
+   "titulo": "A cadeira vaga",
+   "a": {
+    "rotulo": "Vereador deixa a Câmara",
+    "valor": "Vaga"
+   },
+   "b": {
+    "rotulo": "Assume o próximo, do mesmo partido ou federação",
+    "valor": "Suplente"
+   },
+   "fala": "Quando um vereador deixa a Câmara, assume o próximo suplente do mesmo partido ou federação."
+  },
+  {
+   "tipo": "numero",
+   "valor": "0",
+   "rotulo": "eleições novas",
+   "nota": "a cadeira é preenchida pela lista",
+   "fala": "Por isso não há eleição nova para preencher a cadeira."
+  },
+  {
+   "tipo": "encerramento",
+   "titulo": "Episódio 3: até a próxima",
+   "creditos": [
+    "Escola Exemplo",
+    "Câmara Exemplo"
+   ],
+   "fala": "Não perca o episódio três. Escola Exemplo, Câmara Exemplo.",
+   "fala_tts": "Não perca o episódio três. Escola Exemplo, Câmara Exemplo."
+  }
+ ]
+}

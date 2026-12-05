@@ -1,0 +1,78 @@
+{
+  "slug": "quociente",
+  "nome": "Quociente em Bauhaus",
+  "descricao_curta": "Cem Pips, um por voto válido, sobre papel Bauhaus em vermelho, azul e amarelo.",
+  "bom_para": [
+    "Sistema eleitoral e quociente",
+    "educação para a democracia em ano de eleição",
+    "formação de professores"
+  ],
+  "evitar_para": [],
+  "formatos": [
+    "1080x1920"
+  ],
+  "duracao_s": {
+    "min": 15,
+    "max": 90,
+    "recomendada": 35
+  },
+  "fps": 24,
+  "lemo_base": [
+    "pip-simulation",
+    "bauhaus-shapes",
+    "chalkboard"
+  ],
+  "motor": "canvas",
+  "status": "aprovado",
+  "miniatura": "miniatura.jpg",
+  "referencias": [
+    "referencia/painel-0.jpg",
+    "referencia/painel-1.jpg",
+    "referencia/painel-2.jpg"
+  ],
+  "som": "som.json",
+  "grao_mux": 0,
+  "codigo_painel": "OUSADA 06",
+  "familia": "ousada",
+  "ordem": 17,
+  "status_painel": "Ousada",
+  "formula": [
+    {
+      "slug": "pip-simulation",
+      "nome": "Simulação de bolinhas (Pips)",
+      "papel": "Os eleitores são Pips; a simulação calcula de verdade a distribuição de cadeiras.",
+      "descricao": "Uma multidão de personagenzinhos roda uma simulação de verdade num quadro de laboratório — evolução, jogos, filas, mercados — e o resultado é calculado."
+    },
+    {
+      "slug": "bauhaus-shapes",
+      "nome": "Formas Bauhaus",
+      "papel": "O resultado vira área: cada bancada é uma forma proporcional às cadeiras.",
+      "descricao": "Explicação só com círculos, quadrados, triângulos e linhas em cor opaca sobre papel fosco. Cada forma é uma quantidade em escala: a área é o valor."
+    },
+    {
+      "slug": "chalkboard",
+      "nome": "Quadro-negro",
+      "papel": "A regra escrita no quadro, para ficar na memória.",
+      "descricao": "Lousa verde de sala de aula onde o giz escreve sozinho. Ensina como professor: escreve o que se pensa, apaga numa passada, escreve o que é verdade no mesmo lugar."
+    }
+  ],
+  "essencia": "Cem Pips, um por voto válido, sobre papel Bauhaus em vermelho, azul e amarelo. A conta é feita de dez em dez, na lousa e nos grupos de bolinhas, e o resultado vira plenário e formas em escala: a área é o tamanho da bancada.",
+  "uso": "Sistema eleitoral e quociente, educação para a democracia em ano de eleição, formação de professores.",
+  "dna": "As cores primárias da Bauhaus são neutras, sem associação partidária, e cada lista é só uma letra. A simulação ensina a regra com uma conta que fecha, não com opinião.",
+  "lbl": "Por que cabe na Escola",
+  "frames": [
+    {
+      "legenda": "100 Pips, um por voto",
+      "img": "referencia/painel-0.jpg"
+    },
+    {
+      "legenda": "A conta do quociente, de dez em dez",
+      "img": "referencia/painel-1.jpg"
+    },
+    {
+      "legenda": "O plenário e as formas em escala",
+      "img": "referencia/painel-2.jpg"
+    }
+  ],
+  "maturidade": "novo"
+}

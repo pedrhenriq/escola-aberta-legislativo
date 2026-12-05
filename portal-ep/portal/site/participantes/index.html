@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2E4884">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/ep-tema.css">
+<title>Participantes · Escola Exemplo</title>
+<style>
+  :root { --tinta:#1C2340; --suave:#5A6275; --linha:#E2D9C6; --fundo:#F6F0E4; --azul:#2E4884; --azul-cl:#DDE3F0; --coral:#EE6052; --coral-t:#B8402F;
+          --verde:#17803d; --verde-cl:#e7f6ec; --verm:#b42318; --verm-cl:#fdecea; --ambar:#a15c00; --ambar-cl:#fff4e0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15.5px/1.45 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--tinta); background:var(--fundo); }
+  header { background:#FBF7EE; border-bottom:2px solid var(--azul); border-top:6px solid transparent; border-image:linear-gradient(90deg,var(--azul) 0 60%,var(--coral) 60% 88%,#F7BE28 88% 100%) 1 0 0 0; position:sticky; top:0; z-index:5; }
+  .barra { display:flex; align-items:center; gap:14px; padding:10px 16px; flex-wrap:wrap; }
+  .marca { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; color:var(--azul); font-size:17px; text-decoration:none; } .marca small { font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--coral-t); margin-left:8px; }
+  nav { display:flex; flex-wrap:wrap; gap:2px 14px; } nav a { color:var(--suave); text-decoration:none; padding:6px 0; border-bottom:2px solid transparent; }
+  nav a.on { color:var(--azul); border-color:var(--coral); font-weight:700; } nav a:hover { color:var(--azul); }
+  .eu { margin-left:auto; font-size:12.5px; color:var(--suave); }
+  main { padding:16px; max-width:1100px; margin:0 auto; }
+  h1 { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; color:var(--azul); font-size:26px; line-height:1.1; margin:0 0 4px; } h2 { font-family:'Bricolage Grotesque',sans-serif; font-weight:600; color:var(--azul); font-size:18px; margin:22px 0 8px; } .sub { color:var(--suave); font-size:13.5px; }
+  .cartao { background:#FFFDF8; border:1px solid var(--linha); border-radius:8px; padding:14px 16px; }
+  input, select { font:inherit; padding:9px 11px; border:1px solid var(--linha); border-radius:9px; background:#fff; color:inherit; max-width:100%; }
+  button { font:inherit; font-size:14px; border:1px solid var(--azul); background:var(--azul); color:#fff; border-radius:9px; padding:8px 14px; cursor:pointer; }
+  button.sec { background:#fff; color:var(--azul); } .seg button, nav button { box-shadow:none !important; } button:not(.sec):not(.link):not(.peq):not(:disabled) { box-shadow:3px 3px 0 var(--coral); } button.peq { padding:5px 10px; font-size:13px; } button.link { background:none; border:0; color:var(--suave); padding:0; text-decoration:underline; font-size:13px; }
+  button:disabled { opacity:.6; }
+  table { width:100%; border-collapse:collapse; } td { padding:11px 12px; border-bottom:1px solid #eef0f4; vertical-align:middle; overflow-wrap:anywhere; }
+  tr.clic { cursor:pointer; } tr.clic:active td { background:var(--azul-cl); } tr.clic:hover td { background:#FBF3E6; }
+  .tag { display:inline-block; font-size:12px; padding:2px 9px; border-radius:99px; background:var(--azul-cl); color:var(--azul); margin:1px 3px 1px 0; }
+  .tag.ok { background:var(--verde-cl); color:var(--verde); } .tag.nao { background:var(--verm-cl); color:var(--verm); } .tag.and { background:var(--ambar-cl); color:var(--ambar); } .tag.cinza { background:#eef0f4; color:var(--suave); }
+  .vazio { color:var(--suave); padding:28px; text-align:center; }
+  .seg { display:inline-flex; border:1px solid var(--linha); border-radius:9px; overflow:hidden; background:#fff; }
+  .seg button { border:0; border-right:1px solid var(--linha); border-radius:0; background:#fff; color:var(--suave); padding:7px 12px; }
+  .seg button:last-child { border-right:0; } .seg button.on { background:var(--azul); color:#fff; font-weight:600; }
+  .linha-ativ { display:flex; gap:12px; align-items:center; }
+  .foto { width:64px; height:44px; border-radius:7px; background:#e9ecf3 center/cover no-repeat; flex:none; }
+  .aviso { border-radius:9px; padding:12px 14px; font-size:17px; font-weight:600; margin-top:10px; }
+  .aviso.ok { background:var(--verde-cl); color:var(--verde); } .aviso.ja { background:var(--ambar-cl); color:#7a4a00; } .aviso.erro { background:var(--verm-cl); color:var(--verm); } .aviso.info { background:#eef0f4; color:var(--suave); }
+  .contador { font-size:34px; font-weight:700; line-height:1; } .contador span { font-size:17px; font-weight:400; color:var(--suave); }
+  .login { max-width:380px; margin:60px auto; } .login input { width:100%; margin-bottom:10px; }
+  dl.linhas { display:grid; grid-template-columns:120px minmax(0,1fr); gap:6px 10px; margin:0; font-size:14px; } dl.linhas dt { color:var(--suave); font-size:13px; } dl.linhas dd { margin:0; }
+  #video { width:100%; max-width:440px; border-radius:12px; background:#000; display:block; margin:10px auto 0; }
+  .mled { display:flex; flex-direction:column; padding:8px 10px; border:1px solid var(--linha); border-radius:8px; margin-bottom:6px; cursor:pointer; background:#fff; } .mled:hover { border-color:var(--azul); } .mled.on { border-color:var(--coral); box-shadow:inset 3px 0 0 var(--coral); }
+  .mlmulti { border:1px solid var(--linha); border-radius:9px; background:#fff; } .mlmulti summary { cursor:pointer; padding:7px 10px; display:flex; flex-direction:column; font-size:13px; color:var(--suave); list-style:none; } .mlmulti summary b { color:var(--tinta); font-weight:600; font-size:14px; }
+  .mlmulti[open] summary { border-bottom:1px solid var(--linha); } .mlmulti > div { max-height:200px; overflow:auto; padding:6px 10px; display:flex; flex-direction:column; gap:2px; } .mlmulti label { display:flex; gap:6px; align-items:center; font-size:14px; } .mlmulti input { width:auto; }
+  .subnav[hidden] { display:none; }
+  .subnav { display:flex; gap:4px 14px; flex-wrap:wrap; padding:6px 16px 8px; border-top:1px solid var(--linha); background:#F7F1E5; font-size:14px; }
+  .subnav a { color:var(--suave); text-decoration:none; padding:3px 0; border-bottom:2px solid transparent; } .subnav a.on { color:var(--azul); border-color:var(--coral); font-weight:600; }
+  .hub { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:16px; }
+  .hub-g { background:#FFFDF8; border:1px solid var(--linha); border-top:4px solid var(--coral); border-radius:10px; padding:16px 18px; } .hub-g:nth-child(2){ border-top-color:var(--azul); } .hub-g:nth-child(3){ border-top-color:#F7BE28; }
+  .hub-g h2 { margin:2px 0 4px; } .hub-rot { font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--coral-t); }
+  .hub-l { display:flex; flex-direction:column; margin-top:10px; } .hub-l a { display:flex; flex-direction:column; padding:9px 0; border-top:1px solid #efe7d6; text-decoration:none; color:inherit; }
+  .hub-l a b { color:var(--azul); } .hub-l a b::after { content:" →"; color:var(--coral-t); } .hub-l a span { font-size:13.5px; color:var(--suave); } .hub-l a:hover b { text-decoration:underline; }
+  .hub-hoje { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:14px; background:var(--azul); color:#fff; border-radius:10px; padding:14px 18px; text-decoration:none; box-shadow:4px 4px 0 var(--coral); }
+  .hub-hoje span { color:#F7C4BB; font-weight:600; }
+  @media (max-width:900px){ .hub { grid-template-columns:1fr; } }
+  @media (max-width:640px){ .barra { padding:8px 12px; } main { padding:12px; } .ocultar-cel { display:none; } td { padding:10px 9px; } }
+  /* celular (23/11/2026): cabeçalho mais baixo — menu numa linha que rola de lado, só "sair" à direita */
+  @media (max-width:640px){
+    .barra { gap:4px 10px; } .eu { order:2; } nav { order:3; width:100%; flex-wrap:nowrap; overflow-x:auto; gap:16px; scrollbar-width:none; white-space:nowrap; }
+    nav::-webkit-scrollbar { display:none; } nav a { padding:4px 0; flex:none; }
+    .subnav { flex-wrap:nowrap; overflow-x:auto; white-space:nowrap; padding:5px 12px 7px; scrollbar-width:none; } .subnav::-webkit-scrollbar { display:none; }
+  }
+</style>
+</head>
+<body>
+<header><div class="barra">
+  <a class="marca" href="/" title="Voltar aos serviços da Escola">Escola Exemplo<small>participantes</small></a>
+  <nav id="nav" style="display:none"><a href="#/" data-r="inicio">Início</a><a href="#/atividades" data-r="atividades">Atividades</a><a href="#/participantes" data-r="participantes">Participantes</a><a href="#/checkin" data-r="checkin">Check-in</a><a href="#/certificados" data-r="certificados">Certificados</a><a href="#/avisos" data-r="avisos">Avaliação e avisos</a><a href="#/mailing" data-r="mailing">Mailing</a><a href="#/painel" data-r="dados">Dados</a></nav>
+  <div class="eu" id="eu"></div>
+</div></header>
+<nav id="subnav" class="subnav" hidden aria-label="Dados"><a href="#/painel" data-s="painel">Painel</a><a href="#/categorias" data-s="categorias">Categorias</a><a href="#/sincronizacao" data-s="sincronizacao">Sincronização</a><a href="#/limpeza" data-s="limpeza">Limpeza</a><a href="#/importar" data-s="importar">Importar</a></nav>
+<main id="app"><div class="vazio">Carregando…</div></main>
+
+<script src="../mutirao/config.js"></script>
+<script src="../mutirao/vendor/supabase.js"></script>
+<script src="../certificado/cert-render.js"></script>
+<script src="certificados.js"></script>
+<script src="/ep-pecas.js"></script>
+<script src="mac.js"></script>
+<script src="mailing.js"></script>
+<script src="../avaliacao/modelo.js"></script>
+<script src="../certificado/qrious.js"></script>
+<script src="avisos.js"></script>
+<script>
+// Histórico de participantes — versão online (check-in no celular e consulta).
+// Lê o que o Mac da Escola publica no Supabase (tabelas part_*) e grava as presenças do check-in.
+// O login é o mesmo do Mutirão: quem entra lá, entra aqui.
+const CFG = window.MUTIRAO_CONFIG || {};
+const SB = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true } });
+const app = document.getElementById("app");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const dt = s => { const m = String(s || "").match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[3]}/${m[2]}/${m[1]}` : "—"; };
+const hora = s => String(s || "").slice(11, 16);
+const mil = n => Number(n || 0).toLocaleString("pt-BR");
+const semAcento = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const soAlnum = s => String(s || "").replace(/[^0-9A-Za-z]/g, "").toUpperCase();
+const hoje = () => new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);   // data de Brasília
+const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+let EU = { email: "", nome: "" };
+
+function idade(n) {
+  if (!n) return null;
+  const [a, m, d] = n.split("-").map(Number), h = hoje().split("-").map(Number);
+  return h[0] - a - ((h[1] < m || (h[1] === m && h[2] < d)) ? 1 : 0);
+}
+const mascara = e => { const [u, d] = String(e).split("@"); return (u.length <= 3 ? u[0] + "••" : u.slice(0, 3) + "•••") + "@" + (d || ""); };
+function erro(e) { app.innerHTML = `<div class="cartao"><b>Não consegui carregar.</b><div class="sub">${esc(e && e.message || e)}</div><p><button onclick="location.reload()">Tentar de novo</button></p></div>`; }
+async function emLotes(lista, tam, fn) { const out = []; for (let i = 0; i < lista.length; i += tam) out.push(...(await fn(lista.slice(i, i + tam)))); return out; }
+
+// ------------------------------------------------------------ login (o mesmo do Mutirão)
+function telaLogin(msg) {
+  document.getElementById("nav").style.display = "none";
+  app.innerHTML = `<div class="cartao login"><h1>Entrar</h1><div class="sub" style="margin-bottom:14px">Use o mesmo e-mail e senha do Mutirão.</div>
+    <form id="fl"><input id="lem" type="email" autocomplete="username" placeholder="E-mail" required><input id="lpw" type="password" autocomplete="current-password" placeholder="Senha" required>
+    <div id="ler" style="color:var(--verm);font-size:13px;min-height:18px">${esc(msg || "")}</div><button style="width:100%" id="lbt">Entrar</button></form>
+    <p class="sub">Primeiro acesso ou senha provisória? Entre antes pelo <a href="../mutirao/">Mutirão</a> para trocar a senha.</p></div>`;
+  document.getElementById("fl").onsubmit = async ev => {
+    ev.preventDefault(); const b = document.getElementById("lbt"); b.disabled = true; b.textContent = "Entrando…";
+    const { data, error } = await SB.auth.signInWithPassword({ email: document.getElementById("lem").value.trim(), password: document.getElementById("lpw").value });
+    if (error) { b.disabled = false; b.textContent = "Entrar"; document.getElementById("ler").textContent = /invalid/i.test(error.message) ? "E-mail ou senha incorretos." : error.message; return; }
+    iniciar(data.session);
+  };
+}
+async function iniciar(sessao) {
+  if (!sessao) return telaLogin();
+  const meta = sessao.user.user_metadata || {};
+  if (meta.must_change_password) return telaLogin("Troque a senha provisória no Mutirão antes de entrar aqui.");
+  let membro = false;
+  try { membro = (await SB.rpc("mutirao_is_member")).data === true; } catch {}
+  if (!membro) { await SB.auth.signOut(); return telaLogin("Seu usuário não está na equipe do Mutirão."); }
+  EU.email = sessao.user.email;
+  try { const { data } = await SB.from("mutirao_profiles").select("name").eq("id", sessao.user.id).maybeSingle(); EU.nome = (data && data.name) || ""; } catch {}
+  EU.nome = EU.nome || EU.email.split("@")[0];
+  document.getElementById("eu").innerHTML = `<span class="ocultar-cel">${esc(EU.nome)} · </span><button class="link" id="sair">sair</button>`;
+  document.getElementById("sair").onclick = () => SB.auth.signOut().finally(() => { location.hash = ""; location.reload(); });
+  document.getElementById("nav").style.display = "";
+  window.addEventListener("hashchange", rota);
+  rota();
+}
+
+// ------------------------------------------------------------ rotas
+function rota() {
+  pararCamera(); clearInterval(ck.timer);
+  const h = location.hash || "#/";
+  if (h === "#/pessoas" || h.startsWith("#/pessoas?")) { location.replace("#/participantes"); return; }
+  const MAC_R = ["painel", "participantes", "categorias", "atividades", "sincronizacao", "limpeza", "importar"];
+  const r1 = (h.match(/^#\/([a-z]+)/) || [])[1] || "";
+  const DADOS = ["painel", "categorias", "sincronizacao", "limpeza", "importar"];
+  const sec = h.startsWith("#/avisos") ? "avisos" : h.startsWith("#/mailing") ? "mailing" : h.startsWith("#/certificados") ? "certificados" : h.startsWith("#/checkin") ? "checkin"
+    : h.startsWith("#/pessoa/") ? "participantes" : h.startsWith("#/atividade/") ? "atividades" : DADOS.includes(r1) ? "dados" : MAC_R.includes(r1) ? r1 : "inicio";
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.r === sec));
+  { const on = document.querySelector("#nav a.on"), nv = document.getElementById("nav"); if (on && nv.scrollWidth > nv.clientWidth) nv.scrollLeft = on.offsetLeft - 12; }
+  const sn = document.getElementById("subnav"); sn.hidden = sec !== "dados"; sn.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.dataset.s === r1));
+  window.scrollTo(0, 0);
+  if (MAC_R.includes(r1) || h.startsWith("#/pessoa/") || h.startsWith("#/atividade/")) return window.MAC.rota(h);
+  window.MAC.sair();
+  if (h.startsWith("#/checkin/")) { const [e, n] = h.slice(10).split("/").map(decodeURIComponent); return telaCheckin(e, n); }
+  if (h.startsWith("#/avisos/")) return telaAvisos(decodeURIComponent(h.slice(9)));
+  if (h.startsWith("#/avisos")) return telaAvisosLista();
+  if (h.startsWith("#/mailing")) return telaMailing();
+  if (h === "#/certificados/config") return telaCertConfig();
+  if (h.startsWith("#/certificados/")) return telaCertAtiv(decodeURIComponent(h.slice(15)));
+  if (h.startsWith("#/certificados")) return telaCertLista();
+  if (h.startsWith("#/checkin")) return telaInicio();
+  return telaHub();
+}
+
+// ------------------------------------------------------------ início: índice do portal (20/11/2026)
+function telaHub() {
+  const g = (rot, tit, txt, itens) => `<section class="hub-g"><span class="hub-rot">${rot}</span><h2>${tit}</h2><p class="sub">${txt}</p><div class="hub-l">${itens.map(([h, n, d]) => `<a href="${h}"><b>${n}</b><span>${d}</span></a>`).join("")}</div></section>`;
+  app.innerHTML = `<h1>Participantes da Escola</h1><div class="sub">Quem se inscreve, participa e recebe as comunicações da Escola. Escolha por onde começar.</div><div id="hubHoje"></div>
+    <div class="hub">
+      ${g("atividades", "Atividades e o que acontece nelas", "Do cadastro da atividade à certificação.", [["#/atividades", "Atividades", "encontros, frequência, temas e público de cada atividade"], ["#/checkin", "Check-in", "lista de presença no dia, pelo celular"], ["#/certificados", "Certificados", "dados, aprovação, emissão e validação"], ["#/avisos", "Avaliação e avisos", "formulário de avaliação e mensagens aos inscritos"]])}
+      ${g("pessoas", "Pessoas e comunicação", "A base de participantes e o mailing da Escola.", [["#/participantes", "Participantes", "cadastro, fichas, notas e listas salvas"], ["#/mailing", "Mailing", "envio de divulgação para a base, por perfil de público"]])}
+      ${g("dados", "Dados", "Análise e manutenção da base.", [["#/painel", "Painel", "alcance, inscrições, presença e público"], ["#/categorias", "Categorias", "totais por instituição, vínculo, região…"], ["#/sincronizacao", "Sincronização", "Sympla, computador da Escola e fila de mudanças"], ["#/limpeza", "Limpeza", "cadastros duplicados"], ["#/importar", "Importar", "planilhas e respostas de formulários"]])}
+    </div><div class="sub" id="pub" style="margin-top:18px"></div>`;
+  const h = hoje();
+  Promise.all([SB.from("part_encontros").select("evento_id").eq("data", h), SB.from("part_eventos").select("id").gte("inicio", h).lt("inicio", h + "T23:59:59"),
+    SB.from("part_publicacao").select("valor").eq("chave", "ultima_publicacao").maybeSingle()]).then(([a, b, c]) => {
+    const n = new Set([...(a.data || []).map(x => x.evento_id), ...(b.data || []).map(x => x.id)]).size, el = document.getElementById("hubHoje"); if (!el) return;
+    el.innerHTML = `<a class="hub-hoje" href="#/checkin"><b>${n ? n + (n === 1 ? " atividade hoje" : " atividades hoje") : "Nenhuma atividade com encontro hoje"}</b><span>${n ? "Abrir o check-in →" : "Ver o check-in →"}</span></a>`;
+    if (c.data && document.getElementById("pub")) document.getElementById("pub").textContent = "Dados publicados pelo computador da Escola em " + c.data.valor.split(" ").map((x, i) => i ? x.slice(0, 5) : dt(x)).join(" às ") + ".";
+  }).catch(() => {});
+}
+
+// ------------------------------------------------------------ menu de check-in
+// Mostra primeiro o que acontece hoje (um toque abre a lista de presença), depois os cursos em andamento.
+let buscaAtiv = "";
+async function telaInicio() {
+  app.innerHTML = `<div id="menuCk"><div class="vazio">Carregando…</div></div>
+    <h2>Procurar outra atividade</h2><input id="qa" type="search" placeholder="Nome da atividade" style="width:100%" value="${esc(buscaAtiv)}">
+    <div id="resBusca" style="margin-top:10px"></div><div class="sub" id="pub" style="margin-top:22px"></div>`;
+  try {
+    const h = hoje(), d = n => new Date(Date.parse(h) + n * 864e5).toISOString().slice(0, 10);
+    const [r1, r2, r3] = await Promise.all([
+      SB.from("part_encontros").select("evento_id,data").gte("data", d(-180)).lte("data", d(180)),
+      SB.from("part_eventos").select("id,inicio").gte("inicio", d(-7)).lte("inicio", d(1)).eq("cancelado", false),
+      SB.from("part_publicacao").select("valor").eq("chave", "ultima_publicacao").maybeSingle()]);
+    if (r1.error || r2.error) throw (r1.error || r2.error);
+    const datas = {}; (r1.data || []).forEach(x => (datas[x.evento_id] = datas[x.evento_id] || []).push(x.data));
+    (r2.data || []).forEach(x => { if (!datas[x.id]) datas[x.id] = [String(x.inicio).slice(0, 10)]; });
+    // hoje: tem encontro hoje · em andamento: começou e não terminou · encerradas: terminaram na última semana
+    const ids = Object.keys(datas).filter(id => { const l = datas[id].sort(); return l.includes(h) || (l[0] <= h && l.at(-1) >= h) || (l.at(-1) < h && l.at(-1) >= d(-7)); });
+    const { data: evs, error } = ids.length ? await SB.from("part_resumo_evento").select("*").in("evento_id", ids) : { data: [] };
+    if (error) throw error;
+    evs.forEach(e => { const l = datas[e.evento_id].sort(); e.datas = l; e.hoje = l.includes(h); e.fase = e.hoje ? "hoje" : l.at(-1) < h ? "encerrada" : "andamento"; e.n_hoje = l.filter(x => x <= h).length; });
+    const porHora = (a, b) => (hora(a.inicio) > hora(b.inicio)) - (hora(a.inicio) < hora(b.inicio));
+    const deHoje = evs.filter(e => e.fase === "hoje").sort(porHora), andam = evs.filter(e => e.fase === "andamento").sort(porHora),
+          fim = evs.filter(e => e.fase === "encerrada").sort((a, b) => a.datas.at(-1) < b.datas.at(-1) ? 1 : -1);
+    document.getElementById("menuCk").innerHTML = `<h1>Check-in</h1><div class="sub">${DIAS[new Date(h + "T12:00").getDay()]}, ${dt(h)}. Toque na atividade para abrir a lista de presença.</div>
+      ${deHoje.length ? cartoesHoje(deHoje) : `<div class="cartao vazio" style="margin-top:12px">Nenhuma atividade com encontro hoje.</div>`}
+      ${andam.length ? `<h2>Cursos em andamento, sem encontro hoje</h2>${listaAtiv(andam)}` : ""}
+      ${fim.length ? `<h2>Encerradas nos últimos 7 dias <span class="sub" style="font-weight:400">· check-in fica registrado como posterior</span></h2>${listaAtiv(fim)}` : ""}`;
+    if (r3.data) document.getElementById("pub").textContent = "Dados publicados pelo Mac da Escola em " + r3.data.valor.split(" ").map((x, i) => i ? x.slice(0, 5) : dt(x)).join(" às ") + ".";
+    ligaAtiv(document.getElementById("menuCk"));
+  } catch (e) { return erro(e); }
+  let t; const qa = document.getElementById("qa");
+  const busca = async () => {
+    buscaAtiv = qa.value.trim(); const box = document.getElementById("resBusca");
+    if (buscaAtiv.length < 3) { box.innerHTML = ""; return; }
+    let q = SB.from("part_resumo_evento").select("*").order("inicio", { ascending: false }).limit(40);
+    buscaAtiv.split(/\s+/).filter(Boolean).forEach(t => q = q.ilike("nome", `%${t}%`));
+    const { data, error } = await q; box.innerHTML = error ? esc(error.message) : listaAtiv(data || [], "Nenhuma atividade com esse nome.");
+    ligaAtiv(box);
+  };
+  qa.oninput = () => { clearTimeout(t); t = setTimeout(busca, 300); };
+  if (buscaAtiv) busca();
+}
+function cartoesHoje(evs) {
+  return `<div style="display:grid;gap:10px;margin-top:12px">${evs.map(e => `<button class="sec" data-ev="${esc(e.evento_id)}" style="text-align:left;padding:14px;border-radius:12px;border:1.5px solid var(--azul);display:flex;gap:12px;align-items:center;color:var(--tinta)">
+      <span class="foto" style="width:72px;height:52px;${e.imagem ? `background-image:url('${esc(e.imagem)}')` : ""}"></span>
+      <span style="flex:1;min-width:0"><b style="font-size:16px">${esc(e.nome)}</b><br><span class="sub">${hora(e.inicio) && hora(e.inicio) !== "00:00" ? hora(e.inicio) + " · " : ""}${esc(e.modalidade || e.tipo || "")}${e.encontros > 1 ? ` · encontro ${e.n_hoje} de ${e.encontros}` : ""} · ${mil(e.inscritos)} inscritos</span></span>
+      <span style="font-size:22px;color:var(--azul)">›</span></button>`).join("")}</div>`;
+}
+function listaAtiv(evs, vazio) {
+  if (!evs.length) return `<div class="cartao vazio">${esc(vazio || "Nada aqui.")}</div>`;
+  return `<div class="cartao" style="padding:0"><table><tbody>${evs.map(e => `<tr class="clic" data-ev="${esc(e.evento_id)}"><td><div class="linha-ativ">
+      <div class="foto" ${e.imagem ? `style="background-image:url('${esc(e.imagem)}')"` : ""}></div>
+      <div style="min-width:0"><b>${esc(e.nome)}</b><div class="sub">${e.datas ? (e.fase === "encerrada" ? "encerrada em " + dt(e.datas.at(-1)) : `próximo encontro ${dt(e.datas.find(x => x >= hoje()))}`) : dt(e.inicio)}${e.encontros > 1 ? ` · ${e.encontros} encontros` : ""} · ${esc(e.modalidade || e.tipo || "")}</div>
+      <div class="sub">${mil(e.inscritos)} inscritos · ${mil(e.presentes)} vieram ao menos uma vez</div></div></div></td>
+      <td style="text-align:right;width:1%;white-space:nowrap"><span style="font-size:20px;color:var(--azul)">›</span></td></tr>`).join("")}</tbody></table></div>`;
+}
+function ligaAtiv(raiz) { raiz.querySelectorAll("[data-ev]").forEach(el => el.onclick = () => location.hash = "#/checkin/" + encodeURIComponent(el.dataset.ev)); }
+
+// Encontro que abre: o de hoje (se houver mais de um, o mais próximo do horário atual); se a atividade
+// já terminou, o primeiro; se ainda não começou, o primeiro; se está em andamento sem encontro hoje, o último que já passou.
+function escolheEncontro(encs, inicioEvento) {
+  const h = hoje(), deHoje = encs.filter(e => e.data === h);
+  if (deHoje.length) return { enc: deHoje.at(0), fase: "hoje" };
+  if (encs.every(e => e.data < h)) return { enc: encs[0], fase: "encerrada" };
+  if (encs.every(e => e.data > h)) return { enc: encs[0], fase: "futura" };
+  return { enc: encs.filter(e => e.data < h).at(-1), fase: "sem_encontro_hoje" };
+}
+
+// ------------------------------------------------------------ check-in
+let ck = { ev: null, enc: null, filtro: "faltam", q: "", email: false, pessoas: [], timer: null, cam: null };
+function bip(ok) { try { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = ok ? 880 : 220; g.gain.value = .08; o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + (ok ? .12 : .35)); } catch {} if (navigator.vibrate) navigator.vibrate(ok ? 60 : [80, 60, 80]); }
+async function telaCheckin(evId, encId) {
+  if (ck.ev !== evId) ck = { ...ck, ev: evId, filtro: "faltam", q: "" };
+  app.innerHTML = `<button class="link" onclick="location.hash='#/'">← check-in</button><div id="topo" style="margin-top:6px"><div class="vazio">Carregando…</div></div>
+    <div class="cartao" style="margin-top:10px"><div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input id="ent" autocomplete="off" autocapitalize="off" placeholder="Nome, e-mail ou código do ingresso" style="flex:1;min-width:200px;font-size:17px;padding:12px">
+      <button id="bcam">Ler QR code</button></div>
+      <video id="video" playsinline muted style="display:none"></video><canvas id="cv" style="display:none"></canvas><div id="aviso"></div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0">
+      <div class="seg" id="fil">${[["faltam", "Faltam"], ["presentes", "Presentes"], ["todos", "Todos"]].map(([v, r]) => `<button data-v="${v}" class="${ck.filtro === v ? "on" : ""}">${r}</button>`).join("")}</div>
+      <label class="sub"><input type="checkbox" id="vemail" ${ck.email ? "checked" : ""}> e-mails completos</label></div>
+    <div id="lista" class="cartao" style="padding:0"></div>`;
+  try {
+    const [ev, encs] = await Promise.all([SB.from("part_resumo_evento").select("*").eq("evento_id", evId).maybeSingle(), SB.from("part_encontros").select("*").eq("evento_id", evId).order("data")]);
+    if (ev.error) throw ev.error; if (!ev.data) throw new Error("Atividade não encontrada.");
+    ck.evento = ev.data;
+    ck.encontros = (encs.data || []).length ? encs.data : [{ id: "u-" + evId, data: String(ev.data.inicio).slice(0, 10), titulo: "Encontro único" }];
+    const h = hoje();
+    const auto = escolheEncontro(ck.encontros, ev.data.inicio);
+    ck.fase = auto.fase;
+    ck.enc = ck.encontros.find(e => e.id === encId) || auto.enc;
+    const ins = await todas(() => SB.from("part_inscricoes").select("id,email,nome,ingresso,numero_ingresso,codigo_qr,codigo_busca,status,valida,checkin_sympla,checkin_sympla_em").eq("evento_id", evId).order("id"));
+    const emails = [...new Set(ins.map(i => i.email))];
+    const pes = await emLotes(emails, 150, async l => { const r = await SB.from("part_pessoas").select("email,nome,nascimento,faixa_etaria,instituicao").in("email", l); if (r.error) throw r.error; return r.data; });
+    const pm = Object.fromEntries(pes.map(p => [p.email, p]));
+    const por = {};
+    ins.forEach(i => {
+      const atual = por[i.email];
+      if (atual && (atual.valida || !i.valida)) { atual.ingressos.push(i.numero_ingresso || ""); atual.codigos.push(i.codigo_busca, soAlnum(i.codigo_qr)); return; }
+      const p = pm[i.email] || {};
+      por[i.email] = { email: i.email, nome: p.nome || i.nome || i.email, valida: i.valida, status: i.status, idade: idade(p.nascimento), faixa: p.faixa_etaria, inst: p.instituicao,
+        ingressos: [i.numero_ingresso || ""], codigos: [i.codigo_busca, soAlnum(i.codigo_qr)], sympla: i.checkin_sympla, symplaEm: i.checkin_sympla_em };
+    });
+    ck.pessoas = Object.values(por).sort((a, b) => semAcento(a.nome) < semAcento(b.nome) ? -1 : 1);
+  } catch (e) { return erro(e); }
+  const ent = document.getElementById("ent");
+  ent.oninput = () => { ck.q = ent.value; desenha(); };
+  ent.onkeydown = async e => { if (e.key !== "Enter") return; e.preventDefault(); const v = ent.value.trim(); if (!v) return;
+    const f = filtra(); if (!/@/.test(v) && !/\d/.test(v) && f.length === 1) await marca(f[0], true); else await codigo(v);
+    ent.value = ""; ck.q = ""; desenha(); };
+  document.querySelectorAll("#fil button").forEach(b => b.onclick = () => { ck.filtro = b.dataset.v; document.querySelectorAll("#fil button").forEach(x => x.classList.toggle("on", x === b)); desenha(); });
+  document.getElementById("vemail").onchange = e => { ck.email = e.target.checked; desenha(); };
+  document.getElementById("bcam").onclick = () => ck.cam ? pararCamera() : ligarCamera();
+  await atualizaPresencas();
+  ck.timer = setInterval(atualizaPresencas, 10000);   // outros celulares fazendo check-in ao mesmo tempo
+}
+async function todas(fazer) {      // o Supabase devolve no máximo 1.000 linhas por vez
+  const out = []; for (let i = 0; ; i += 1000) { const { data, error } = await fazer().range(i, i + 999); if (error) throw error; out.push(...data); if (data.length < 1000) return out; }
+}
+async function atualizaPresencas() {
+  const { data, error } = await SB.from("part_presencas").select("email,presente,registrado_em,registrado_por,origem").eq("encontro_id", ck.enc.id);
+  if (error) return;
+  const m = Object.fromEntries((data || []).map(p => [p.email, p]));
+  const unico = ck.encontros.length === 1;
+  ck.pessoas.forEach(p => { const r = m[p.email];
+    if (r) { p.presente = r.presente; p.em = r.registrado_em; p.por = r.registrado_por; p.origem = r.origem; }
+    else { p.presente = !!(p.sympla && (unico || String(p.symplaEm || "").slice(0, 10) === ck.enc.data)); p.em = p.presente ? p.symplaEm : null; p.origem = p.presente ? "sympla" : null; } });
+  topo(); desenha();
+}
+function topo() {
+  const v = ck.pessoas.filter(p => p.valida), pres = v.filter(p => p.presente).length, e = ck.enc, h = hoje();
+  document.getElementById("topo").innerHTML = `<div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h1>${esc(ck.evento.nome)}</h1>
+    <div class="sub">${ck.encontros.length > 1 ? `<select id="selEnc">${ck.encontros.map(x => `<option value="${esc(x.id)}" ${x.id === e.id ? "selected" : ""}>${dt(x.data)}${x.titulo ? " · " + esc(x.titulo) : ""}${x.data === h ? " (hoje)" : ""}</option>`).join("")}</select>` : `Encontro único · ${dt(e.data)}`}
+    </div></div>
+    <div style="text-align:right"><div class="contador">${mil(pres)} <span>de ${mil(v.length)}</span></div><div class="sub">presentes</div></div></div>
+    ${posterior() ? `<div class="aviso ja" style="font-size:14px;font-weight:500">${ck.fase === "encerrada" ? `Atividade encerrada em ${dt(ck.encontros.at(-1).data)}.` : `Este encontro foi em ${dt(e.data)}.`} Dá para registrar presença, mas ela fica marcada como <b>posterior</b>.</div>`
+      : e.data > h ? `<div class="aviso info" style="font-size:14px;font-weight:500">${ck.fase === "futura" ? "A atividade ainda não começou" : "Este encontro ainda não aconteceu"}: será em ${dt(e.data)}.</div>` : ""}`;
+  const s = document.getElementById("selEnc"); if (s) s.onchange = () => location.hash = `#/checkin/${encodeURIComponent(ck.ev)}/${encodeURIComponent(s.value)}`;
+}
+const posterior = () => ck.enc && ck.enc.data < hoje();
+function filtra() {
+  const t = semAcento(ck.q).split(/\s+/).filter(Boolean);
+  return ck.pessoas.filter(p => (ck.filtro !== "faltam" || (!p.presente && p.valida)) && (ck.filtro !== "presentes" || p.presente)
+    && (!t.length || t.every(x => semAcento(p.nome + " " + p.email + " " + p.ingressos.join(" ")).includes(x))));
+}
+function desenha() {
+  const el = document.getElementById("lista"); if (!el) return;
+  const l = filtra(), max = 200;
+  el.innerHTML = !l.length ? `<div class="vazio">${ck.q ? "Ninguém com esse nome. Se a pessoa não se inscreveu, a inclusão é feita no Mac." : ck.filtro === "faltam" ? "Todos os inscritos já chegaram." : "Ninguém aqui ainda."}</div>`
+    : `<table><tbody>${l.slice(0, max).map((p, i) => `<tr class="clic" data-i="${i}" style="${p.valida ? "" : "opacity:.55"}"><td><b style="font-size:16px">${esc(p.nome)}</b><br>
+      <span class="sub">${esc(ck.email ? p.email : mascara(p.email))}${p.idade != null ? ` · ${p.idade} anos` : p.faixa ? ` · ${esc(p.faixa)}` : ""}<span class="ocultar-cel">${p.inst ? " · " + esc(p.inst) : ""}</span></span></td>
+      <td style="text-align:right;white-space:nowrap">${!p.valida ? `<span class="tag nao">${esc(p.status || "inválida")}</span>` : p.presente ? `<span class="tag ${p.origem === "posterior" ? "and" : "ok"}" style="font-size:13px;padding:5px 12px">✓ ${p.origem === "sympla" ? "Sympla" : p.origem === "posterior" ? "posterior" : hora(p.em) ? horaLocal(p.em) : "presente"}</span>` : `<button class="peq">presente</button>`}</td></tr>`).join("")}</tbody></table>
+      ${l.length > max ? `<div class="sub" style="padding:8px 12px">Mostrando ${max} de ${mil(l.length)}. Digite parte do nome.</div>` : ""}`;
+  el.querySelectorAll("tr[data-i]").forEach(tr => tr.onclick = () => { const p = l[Number(tr.dataset.i)]; marca(p, !p.presente); });
+}
+const horaLocal = s => { const d = new Date(s); return isNaN(d) ? hora(s) : d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" }); };
+function aviso(tipo, txt) { const el = document.getElementById("aviso"); if (!el) return; el.innerHTML = `<div class="aviso ${tipo}">${esc(txt)}</div>`; clearTimeout(aviso.t); aviso.t = setTimeout(() => { el.innerHTML = ""; }, 6000); }
+async function grava(p, presente) {
+  const { error } = await SB.from("part_presencas").upsert({ encontro_id: ck.enc.id, evento_id: ck.ev, email: p.email, presente, origem: posterior() ? "posterior" : "checkin",
+    registrado_por: EU.nome, registrado_em: new Date().toISOString() }, { onConflict: "encontro_id,email" });
+  if (error) { aviso("erro", "Não gravou: " + error.message + ". Confira a internet e tente de novo."); bip(false); return false; }
+  p.presente = presente; p.em = new Date().toISOString(); p.origem = posterior() ? "posterior" : "checkin"; return true;
+}
+async function marca(p, presente) {
+  if (!p.valida && presente && !confirm(`${p.nome} está com a inscrição ${p.status || "inválida"}. Marcar mesmo assim?`)) return;
+  if (!presente && !confirm(`Desmarcar a presença de ${p.nome}?`)) return;
+  if (await grava(p, presente)) { aviso(presente ? (posterior() ? "ja" : "ok") : "info", presente ? `✓ ${p.nome}${posterior() ? " (registro posterior)" : ""}` : `${p.nome}: presença desmarcada`); if (presente) bip(true); topo(); desenha(); }
+}
+let ultimo = { v: "", t: 0 };
+async function codigo(v) {
+  if (v === ultimo.v && Date.now() - ultimo.t < 4000) return; ultimo = { v, t: Date.now() };
+  const email = /@/.test(v) ? v.trim().toLowerCase() : null;
+  const cands = new Set([soAlnum(v), ...v.split(/[\s/?=&#]+/).map(soAlnum)].filter(x => x.length >= 6));
+  const p = ck.pessoas.find(x => (email && x.email === email) || x.codigos.some(c => c && cands.has(c)));
+  if (!p) {
+    let outra = null;
+    for (const c of cands) { const { data } = await SB.from("part_inscricoes").select("evento_id").eq("codigo_busca", c).limit(1); if (data && data.length) { const e = await SB.from("part_eventos").select("nome").eq("id", data[0].evento_id).maybeSingle(); outra = e.data && e.data.nome; break; } }
+    aviso("erro", outra ? `Ingresso de outra atividade: ${outra}` : `Ingresso não encontrado nesta atividade. Procure pelo nome.`); bip(false); return;
+  }
+  if (!p.valida) { aviso("erro", `${p.nome}: inscrição ${String(p.status || "inválida").toLowerCase()}. Confira antes de deixar entrar.`); bip(false); return; }
+  if (p.presente) { aviso("ja", `${p.nome} já estava presente${p.em ? " desde " + horaLocal(p.em) : ""}`); bip(true); return; }
+  if (await grava(p, true)) { aviso(posterior() ? "ja" : "ok", `✓ ${p.nome}${posterior() ? " (registro posterior)" : ""}`); bip(true); topo(); desenha(); }
+}
+async function ligarCamera() {
+  if (!navigator.mediaDevices) { aviso("erro", "Este navegador não dá acesso à câmera."); return; }
+  if (!("BarcodeDetector" in window) && !window.jsQR) await new Promise(ok => { const s = document.createElement("script"); s.src = "jsqr.js"; s.onload = ok; s.onerror = ok; document.head.appendChild(s); });
+  let stream; try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false }); } catch { aviso("erro", "Não consegui abrir a câmera. Libere a permissão no navegador."); return; }
+  const v = document.getElementById("video"), c = document.getElementById("cv"), ctx = c.getContext("2d", { willReadFrequently: true });
+  v.srcObject = stream; v.style.display = "block"; await v.play(); document.getElementById("bcam").textContent = "Fechar câmera";
+  let det = null; try { if ("BarcodeDetector" in window) det = new BarcodeDetector({ formats: ["qr_code"] }); } catch {}
+  ck.cam = { stream, on: true };
+  const passo = async () => { if (!ck.cam || !ck.cam.on) return;
+    try { let t = null;
+      if (det) { const r = await det.detect(v); if (r.length) t = r[0].rawValue; }
+      else if (window.jsQR && v.videoWidth) { const w = Math.min(640, v.videoWidth), h = Math.round(v.videoHeight * w / v.videoWidth); c.width = w; c.height = h; ctx.drawImage(v, 0, 0, w, h); const r = jsQR(ctx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: "dontInvert" }); if (r) t = r.data; }
+      if (t) await codigo(t); } catch {}
+    setTimeout(passo, 250); };
+  passo();
+}
+function pararCamera() { if (ck.cam) { ck.cam.on = false; ck.cam.stream.getTracks().forEach(t => t.stop()); ck.cam = null; } const v = document.getElementById("video"); if (v) v.style.display = "none"; const b = document.getElementById("bcam"); if (b) b.textContent = "Ler QR code"; }
+
+// ------------------------------------------------------------ pessoas
+let buscaPes = "";
+function telaPessoas() {
+  app.innerHTML = `<h1>Pessoas</h1><div class="sub">Busque por nome ou e-mail (mínimo 3 letras).</div>
+    <input id="qp" type="search" placeholder="Nome ou e-mail" style="width:100%;margin-top:10px" value="${esc(buscaPes)}"><div id="rp" style="margin-top:10px"></div>`;
+  let t; const qp = document.getElementById("qp");
+  const busca = async () => { buscaPes = qp.value.trim(); const box = document.getElementById("rp"); if (buscaPes.length < 3) { box.innerHTML = ""; return; }
+    let q = SB.from("part_pessoas").select("email,nome,instituicao,segmento,n_validas,n_presencas,ultima").order("ultima", { ascending: false, nullsFirst: false }).limit(50);
+    if (/@/.test(buscaPes)) q = q.or(`email.ilike.%${buscaPes.replace(/[,()]/g, "")}%,outros_emails.cs.{${buscaPes.replace(/[,(){}]/g, "")}}`);
+    else semAcento(buscaPes).split(/\s+/).filter(Boolean).forEach(x => q = q.ilike("nome_busca", `%${x}%`));
+    const { data, error } = await q;
+    box.innerHTML = error ? esc(error.message) : !data.length ? `<div class="cartao vazio">Ninguém encontrado.</div>` : `<div class="cartao" style="padding:0"><table><tbody>${data.map(p => `<tr class="clic" data-e="${esc(p.email)}"><td><b>${esc(p.nome || p.email)}</b><br><span class="sub">${esc(mascara(p.email))}${p.instituicao ? " · " + esc(p.instituicao) : ""}</span></td><td style="text-align:right;white-space:nowrap" class="sub">${p.n_validas} inscr. · ${p.n_presencas} pres.</td></tr>`).join("")}</tbody></table></div>`;
+    box.querySelectorAll("tr[data-e]").forEach(tr => tr.onclick = () => location.hash = "#/pessoa/" + encodeURIComponent(tr.dataset.e)); };
+  qp.oninput = () => { clearTimeout(t); t = setTimeout(busca, 300); }; qp.focus(); if (buscaPes) busca();
+}
+async function telaPessoa(email) {
+  app.innerHTML = `<div class="vazio">Carregando…</div>`;
+  try {
+    const { data: p, error } = await SB.from("part_pessoas").select("*").eq("email", email).maybeSingle();
+    if (error) throw error; if (!p) throw new Error("Pessoa não encontrada.");
+    const ins = (await SB.from("part_inscricoes").select("evento_id,ingresso,numero_ingresso,status,valida,checkin_sympla,inscrito_em").eq("email", email)).data || [];
+    const ids = [...new Set(ins.map(i => i.evento_id))];
+    const [evs, pres, cert, encs] = ids.length ? await Promise.all([
+      SB.from("part_eventos").select("id,nome,inicio,tipo,modalidade,temas,imagem,freq_minima").in("id", ids),
+      SB.from("part_presencas").select("evento_id,encontro_id,presente").eq("email", email),
+      SB.from("part_certificados").select("evento_id,emitido_em").eq("email", email),
+      SB.from("part_encontros").select("id,evento_id,data").in("evento_id", ids)]) : [{ data: [] }, { data: [] }, { data: [] }, { data: [] }];
+    const em = Object.fromEntries((evs.data || []).map(e => [e.id, e]));
+    const nEnc = {}; (encs.data || []).forEach(e => nEnc[e.evento_id] = (nEnc[e.evento_id] || 0) + 1);
+    const nPres = {}; (pres.data || []).forEach(x => { if (x.presente) nPres[x.evento_id] = (nPres[x.evento_id] || 0) + 1; });
+    const cm = Object.fromEntries((cert.data || []).map(c => [c.evento_id, c]));
+    const linhas = ins.map(i => ({ ...i, ev: em[i.evento_id] || { nome: i.evento_id } })).sort((a, b) => String(b.ev.inicio) < String(a.ev.inicio) ? -1 : 1);
+    const linha = (r, v) => v ? `<dt>${r}</dt><dd>${esc(v)}</dd>` : "";
+    app.innerHTML = `<button class="link" onclick="history.back()">← voltar</button>
+      <div class="cartao" style="margin-top:8px"><h1>${esc(p.nome || p.email)}</h1><div class="sub">${esc(p.email)}${p.telefone ? " · " + esc(p.telefone) : ""}${p.mailing === "recusa" ? " · <b style='color:var(--verm)'>recusou o mailing</b>" : ""}</div>
+        ${(p.outros_emails || []).length ? `<div class="sub">Também usou: ${p.outros_emails.map(esc).join(", ")}</div>` : ""}
+        <div style="margin-top:8px">${[p.segmento, p.comportamento, p.estagio].filter(Boolean).map(x => `<span class="tag">${esc(x)}</span>`).join("")}</div>
+        <div class="sub" style="margin-top:8px">${p.n_validas} atividades · ${p.n_presencas} presenças${p.taxa != null ? ` (${String(p.taxa).replace(".", ",")}%)` : ""} · ${p.n_certificados} certificados · desde ${dt(p.primeira)}</div></div>
+      <div class="cartao" style="margin-top:12px"><dl class="linhas">${linha("Instituição", p.instituicao)}${linha("Vínculo", p.vinculo)}${linha("Atuação", p.atuacao)}${linha("Cargo", p.cargo)}${linha("Formação", p.formacao)}${linha("Escolaridade", p.escolaridade)}${linha("Idade", idade(p.nascimento) != null ? idade(p.nascimento) + " anos" : p.faixa_etaria)}${linha("Cidade", [p.cidade, p.uf].filter(Boolean).join(" · "))}${linha("Território", [p.zona, p.bairro].filter(Boolean).join(" · "))}</dl></div>
+      <h2>Participação</h2><div class="cartao" style="padding:0"><table><tbody>${linhas.map(r => { const n = nEnc[r.evento_id] || 1, pr = nPres[r.evento_id] || (r.checkin_sympla ? 1 : 0), c = cm[r.evento_id];
+        return `<tr class="clic" data-ev="${esc(r.evento_id)}"><td><b>${esc(r.ev.nome)}</b><br><span class="sub">${dt(r.ev.inicio)} · ${esc(r.ev.tipo || "")} · ${esc(r.ev.modalidade || "")}</span><br>${(r.ev.temas || []).map(t => `<span class="tag cinza">${esc(t)}</span>`).join("")}</td>
+          <td style="text-align:right;white-space:nowrap">${!r.valida ? `<span class="tag nao">${esc(r.status)}</span>` : n > 1 ? `<span class="tag ${pr ? "ok" : "cinza"}">${pr} de ${n}</span>` : `<span class="tag ${pr ? "ok" : "cinza"}">${pr ? "veio" : "não veio"}</span>`}${c ? `<br><span class="tag ok">certificado</span>` : ""}</td></tr>`; }).join("") || `<tr><td class="vazio">Sem inscrições.</td></tr>`}</tbody></table></div>`;
+    app.querySelectorAll("tr[data-ev]").forEach(tr => tr.onclick = () => location.hash = "#/checkin/" + encodeURIComponent(tr.dataset.ev));
+  } catch (e) { erro(e); }
+}
+
+SB.auth.getSession().then(r => iniciar(r.data.session)).catch(() => telaLogin());
+</script>
+</body>
+</html>

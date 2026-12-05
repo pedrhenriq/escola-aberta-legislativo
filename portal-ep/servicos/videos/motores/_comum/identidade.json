@@ -1,0 +1,16 @@
+{
+  "_nota": "Identidade que vale para todos os motores. Mudou aqui, muda em todo vídeo novo (e no próximo rascunho dos que estão em andamento). Registre cada mudança em _comum/IDENTIDADE.md.",
+  "versao": "1.0 · 04/12/2026",
+  "assinatura": {
+    "camara_largura_px": 420,
+    "outros_logos_fracao": 0.70,
+    "espaco_entre_logos_fracao_da_camara": 0.30,
+    "parceiros_acima": true
+  },
+  "som": {
+    "musica_db_abaixo_da_voz": 17,
+    "efeitos_ganho": 0.7,
+    "volume_final_lufs": -14,
+    "pico_maximo_db": -1.2
+  }
+}

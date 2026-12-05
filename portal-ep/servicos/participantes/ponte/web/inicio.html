@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EP-crm · ponte Sympla ↔ Chatwoot</title>
+<style>
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; color:#1d2433; background:#f7f8fa; }
+  main { max-width:980px; margin:0 auto; padding:28px 20px; display:grid; grid-template-columns: 1fr 380px; gap:20px; }
+  h1 { font-size:22px; margin:0 0 4px; grid-column:1/-1; }
+  .sub { color:#5d6577; grid-column:1/-1; margin-top:-14px; }
+  section { background:#fff; border:1px solid #e3e6ec; border-radius:12px; padding:18px; }
+  .nums { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:12px 0; }
+  .nums div { background:#f7f8fa; border-radius:8px; padding:10px; } .nums b { display:block; font-size:22px; }
+  .nums span { font-size:12px; color:#5d6577; }
+  table { width:100%; border-collapse:collapse; font-size:13px; } td, th { text-align:left; padding:6px 4px; border-bottom:1px solid #eef0f4; }
+  .aviso { background:#fff6e5; border:1px solid #f2d39b; color:#7a4a00; padding:10px 12px; border-radius:8px; font-size:13.5px; margin-bottom:10px; }
+  button { font:inherit; border:1px solid #1f4fd1; background:#1f4fd1; color:#fff; border-radius:8px; padding:7px 14px; cursor:pointer; }
+  iframe { width:100%; height:640px; border:0; }
+  code { background:#f0f2f6; padding:1px 5px; border-radius:4px; font-size:12.5px; word-break:break-all; }
+  @media (max-width:860px) { main { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>EP-crm · sincronização</h1><p style="grid-column:1/-1;margin:-8px 0 0"><a id="voltaApp" href="/">← histórico de participantes</a></p>
+  <p class="sub">Escola Exemplo — histórico de inscrições por pessoa, ligado às conversas do Chatwoot.</p>
+  <section>
+    <div id="avisos"></div>
+    <strong>Base local</strong>
+    <div class="nums" id="nums"></div>
+    <p id="agora" style="font-size:13.5px;color:#5d6577"></p>
+    <button id="sinc">Sincronizar agora</button> <button id="imp" style="background:#fff;color:#1f4fd1">Importar planilhas do painel</button> <button id="simul" style="background:#fff;color:#1f4fd1">Criar conversas de teste</button>
+    <p id="simres" style="font-size:13px;color:#5d6577"></p>
+    <h3 style="font-size:15px;margin:20px 0 6px">Últimas sincronizações</h3>
+    <table id="hist"></table>
+    <h3 style="font-size:15px;margin:20px 0 6px">URL para o Dashboard App do Chatwoot</h3>
+    <p style="font-size:13.5px">Configurações → Integrações → Dashboard Apps → nome <i>Histórico na Escola</i>, URL:<br><code id="url"></code></p>
+  </section>
+  <section style="padding:0;overflow:hidden">
+    <iframe id="painel" title="Busca de pessoas"></iframe>
+  </section>
+</main>
+<script>
+const CHAVE = new URLSearchParams(location.search).get("chave") || "";
+const q = r => r + (r.includes("?") ? "&" : "?") + "chave=" + encodeURIComponent(CHAVE);
+document.getElementById("painel").src = q("/painel");
+document.getElementById("voltaApp").href = q("/");
+document.getElementById("url").textContent = location.origin + q("/painel");
+async function atualiza() {
+  const e = await fetch(q("/api/estado")).then(r => r.json());
+  const t = e.totais;
+  document.getElementById("nums").innerHTML =
+    [["pessoas", t.pessoas], ["eventos", t.eventos], ["inscrições", t.inscricoes], ["vínculos manuais", t.vinculos]]
+    .map(([n, v]) => `<div><b>${v}</b><span>${n}</span></div>`).join("");
+  const av = [];
+  if (e.exemplo) av.push("Usando <b>dados de exemplo</b>. Para ler o Sympla de verdade, preencha <code>SYMPLA_TOKEN</code> e ponha <code>SYMPLA_EXEMPLO=0</code> no arquivo .env, depois rode <code>./iniciar.sh</code>.");
+  if (!e.chatwoot) av.push("Sem <code>CHATWOOT_API_TOKEN</code>: os contatos ainda não estão sendo atualizados no Chatwoot.");
+  document.getElementById("avisos").innerHTML = av.map(a => `<div class="aviso">${a}</div>`).join("");
+  document.getElementById("agora").textContent = (e.agora.rodando ? "Sincronizando… " : "") + (e.agora.ultima ? `Última: ${e.agora.ultima} — ${e.agora.mensagem}` : (e.historico[0] ? `Última: ${e.historico[0].fim}` : e.agora.mensagem));
+  document.getElementById("hist").innerHTML = "<tr><th>início</th><th>eventos</th><th>inscrições</th><th>no Chatwoot</th><th>erro</th></tr>" +
+    e.historico.map(h => `<tr><td>${h.inicio}</td><td>${h.eventos}</td><td>${h.inscricoes}</td><td>${h.contatos_chatwoot}</td><td>${h.erro ? h.erro.slice(0,80).replace(/[<>&]/g, "") : ""}</td></tr>`).join("");
+}
+document.getElementById("sinc").onclick = async () => { await fetch(q("/api/sincronizar"), { method: "POST" }); setTimeout(atualiza, 1500); };
+document.getElementById("imp").onclick = async () => {
+  document.getElementById("simres").textContent = "Importando…";
+  const r = await fetch(q("/api/importar"), { method: "POST" }).then(r => r.json());
+  document.getElementById("simres").textContent = r.mensagem; atualiza();
+};
+document.getElementById("simul").onclick = async () => {
+  const r = await fetch(q("/api/simular"), { method: "POST" }).then(r => r.json());
+  document.getElementById("simres").textContent = r.mensagem;
+};
+atualiza(); setInterval(atualiza, 10000);
+</script>
+</body>
+</html>

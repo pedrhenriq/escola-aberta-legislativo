@@ -1,0 +1,56 @@
+{
+  "_nota": "Receita da trilha de Poema Concreto (derivada da do Riso-Dossiê). Ajuste depois do primeiro vídeo.",
+  "instrumento": "marimba",
+  "bpm": 116,
+  "acordes": [
+    [
+      48,
+      [
+        60,
+        64,
+        67,
+        72
+      ]
+    ],
+    [
+      53,
+      [
+        60,
+        65,
+        69,
+        72
+      ]
+    ],
+    [
+      45,
+      [
+        60,
+        64,
+        69,
+        72
+      ]
+    ],
+    [
+      55,
+      [
+        59,
+        62,
+        67,
+        71
+      ]
+    ]
+  ],
+  "baixo": true,
+  "shaker_depois_do_carimbo": true,
+  "musica_sob_a_voz": 0.4,
+  "musica_db_abaixo_da_voz": 13,
+  "efeitos": {
+    "folha": 0.55,
+    "marca": 1.0,
+    "caneta": 1.0,
+    "carimbo": 1.0,
+    "digitar": 1.0,
+    "tique": 1.0
+  },
+  "ar_de_sala": 0.012
+}

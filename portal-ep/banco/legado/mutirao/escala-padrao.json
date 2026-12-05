@@ -1,0 +1,294 @@
+{
+ "origem": "Escala Presencial - EP.xlsx (aba Escala Fixa)",
+ "escalaBase": {
+  "blocos": [
+   {
+    "id": "s-sub-10",
+    "grupo": "servidores",
+    "local": "1º subsolo",
+    "horario": "10h às 16h",
+    "dias": {
+     "1": [
+      "Pessoa Exemplo",
+      "Pessoa Exemplo",
+      "Pessoa Exemplo"
+     ],
+     "2": [
+      "Pessoa Exemplo",
+      "Pessoa Exemplo"
+     ],
+     "3": [
+      "Pessoa Exemplo",
+      "Pessoa Exemplo"
+     ],
+     "4": [
+      "Pessoa Exemplo",
+      "Pessoa Exemplo",
+      "Pessoa Exemplo"
+     ],
+     "5": [
+      "Pessoa Exemplo",
+      "Pessoa Exemplo"
+     ]
+    }
+   },
+   {
+    "id": "s-sub-13",
+    "grupo": "servidores",
+    "local": "1º subsolo",
+    "horario": "13h às 19h",
+    "dias": {
+     "1": [
+      "Pessoa Exemplo",
+      "Pessoa Exemplo",
+      "Pessoa Exemplo",
+      "Pessoa Exemplo"
+     ],
+     "2": [
+      "Pessoa Exemplo",
+      "Pessoa Exemplo",
+      "Pessoa Exemplo"
+     ],
+     "3": [
+      "Pessoa Exemplo",
+      "Pessoa Exemplo",
+      "Pessoa Exemplo",
+      "Pessoa Exemplo"
+     ],
+     "4": [
+      "Pessoa Exemplo",
+      "Pessoa Exemplo",
+      "Pessoa Exemplo"
+     ],
+     "5": [
+      "Pessoa Exemplo",
+      "Pessoa Exemplo"
+     ]
+    }
+   },
+   {
+    "id": "e-sub-10",
+    "grupo": "estagiarios",
+    "local": "1º subsolo",
+    "horario": "10h às 16h",
+    "dias": {
+     "1": [
+      "Pessoa Exemplo"
+     ],
+     "2": [
+      "Pessoa Exemplo"
+     ],
+     "3": [
+      "Pessoa Exemplo",
+      "Pessoa Exemplo"
+     ],
+     "4": [
+      "Pessoa Exemplo"
+     ],
+     "5": [
+      "Pessoa Exemplo"
+     ]
+    }
+   },
+   {
+    "id": "e-sub-12",
+    "grupo": "estagiarios",
+    "local": "1º subsolo",
+    "horario": "12h às 18h",
+    "dias": {
+     "1": [
+      "Pessoa Exemplo"
+     ],
+     "2": [
+      "Pessoa Exemplo"
+     ],
+     "3": [],
+     "4": [
+      "Pessoa Exemplo"
+     ],
+     "5": [
+      "Pessoa Exemplo"
+     ]
+    }
+   },
+   {
+    "id": "e-sub-12m",
+    "grupo": "estagiarios",
+    "local": "1º subsolo",
+    "horario": "12h30 às 18h30",
+    "dias": {
+     "1": [
+      "Pessoa Exemplo",
+      "Pessoa Exemplo"
+     ],
+     "2": [
+      "Pessoa Exemplo",
+      "Pessoa Exemplo"
+     ],
+     "3": [
+      "Pessoa Exemplo",
+      "Pessoa Exemplo"
+     ],
+     "4": [
+      "Pessoa Exemplo",
+      "Pessoa Exemplo"
+     ],
+     "5": [
+      "Pessoa Exemplo",
+      "Pessoa Exemplo"
+     ]
+    }
+   },
+   {
+    "id": "s-13-10",
+    "grupo": "servidores",
+    "local": "13º andar",
+    "horario": "10h às 16h",
+    "dias": {
+     "1": [
+      "Pessoa Exemplo",
+      "Pessoa Exemplo"
+     ],
+     "2": [
+      "Pessoa Exemplo",
+      "Pessoa Exemplo"
+     ],
+     "3": [
+      "Pessoa Exemplo",
+      "Pessoa Exemplo"
+     ],
+     "4": [
+      "Pessoa Exemplo"
+     ],
+     "5": [
+      "Pessoa Exemplo",
+      "Pessoa Exemplo"
+     ]
+    }
+   },
+   {
+    "id": "s-13-13",
+    "grupo": "servidores",
+    "local": "13º andar",
+    "horario": "13h às 19h",
+    "dias": {
+     "1": [
+      "Pessoa Exemplo",
+      "Pessoa Exemplo",
+      "Pessoa Exemplo"
+     ],
+     "2": [
+      "Pessoa Exemplo",
+      "Pessoa Exemplo"
+     ],
+     "3": [
+      "Pessoa Exemplo",
+      "Pessoa Exemplo",
+      "Pessoa Exemplo"
+     ],
+     "4": [
+      "Pessoa Exemplo"
+     ],
+     "5": [
+      "Pessoa Exemplo",
+      "Pessoa Exemplo"
+     ]
+    }
+   },
+   {
+    "id": "e-13-10",
+    "grupo": "estagiarios",
+    "local": "13º andar",
+    "horario": "10h às 16h",
+    "dias": {
+     "1": [
+      "Pessoa Exemplo"
+     ],
+     "2": [
+      "Pessoa Exemplo"
+     ],
+     "3": [
+      "Pessoa Exemplo"
+     ],
+     "4": [
+      "Pessoa Exemplo"
+     ],
+     "5": [
+      "Pessoa Exemplo"
+     ]
+    }
+   }
+  ]
+ },
+ "pessoas": [
+  {
+   "nome": "Pessoa Exemplo",
+   "vinculo": "estagiario"
+  },
+  {
+   "nome": "Pessoa Exemplo",
+   "vinculo": "servidor"
+  },
+  {
+   "nome": "Pessoa Exemplo",
+   "vinculo": "estagiario"
+  },
+  {
+   "nome": "Pessoa Exemplo",
+   "vinculo": "servidor"
+  },
+  {
+   "nome": "Pessoa Exemplo",
+   "vinculo": "servidor"
+  },
+  {
+   "nome": "Pessoa Exemplo",
+   "vinculo": "servidor"
+  },
+  {
+   "nome": "Pessoa Exemplo",
+   "vinculo": "servidor"
+  },
+  {
+   "nome": "Pessoa Exemplo",
+   "vinculo": "servidor"
+  },
+  {
+   "nome": "Pessoa Exemplo",
+   "vinculo": "servidor"
+  },
+  {
+   "nome": "Pessoa Exemplo",
+   "vinculo": "estagiario"
+  },
+  {
+   "nome": "Pessoa Exemplo",
+   "vinculo": "estagiario"
+  },
+  {
+   "nome": "Pessoa Exemplo",
+   "vinculo": "servidor"
+  },
+  {
+   "nome": "Pessoa Exemplo",
+   "vinculo": "servidor"
+  },
+  {
+   "nome": "Pessoa Exemplo",
+   "vinculo": "servidor"
+  },
+  {
+   "nome": "Pessoa Exemplo",
+   "vinculo": "servidor"
+  },
+  {
+   "nome": "Pessoa Exemplo",
+   "vinculo": "servidor"
+  },
+  {
+   "nome": "Pessoa Exemplo",
+   "vinculo": "estagiario"
+  }
+ ],
+ "nota": "Almoço entre 13 e 16 quando todos estiverem presentes. As posições podem ser substituídas temporariamente em caso de férias. "
+}

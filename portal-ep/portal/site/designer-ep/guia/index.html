@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Guia de uso · Designer EP</title>
+<link rel="icon" href="/ep-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+:root{
+  --azul:#25336F;--azul-2:#274B91;--ouro:#B7895A;--ouro-d:#8A6A3E;--papel:#F5F1E6;
+  --fg:#1C1E2B;--muted:#5A6275;--line:#DCD6C8;--surface:#FFFFFF;--bg:#F5F1E6;
+  --sans:'Source Sans 3','Segoe UI',Arial,sans-serif;--serif:'Source Serif 4',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.6}
+a{color:var(--azul-2)}
+a:focus-visible{outline:3px solid var(--azul-2);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 24px 56px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-bottom:20px;border-bottom:2px solid var(--azul)}
+.top img{height:64px;width:auto;display:block}
+.top nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:15px;font-weight:600}
+.top nav a{text-decoration:none}
+.top nav a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--azul);color:#fff;font-weight:700;text-decoration:none;padding:10px 16px;border-radius:8px}
+.btn:hover{background:var(--azul-2)}
+.hero{margin:40px 0 8px;max-width:760px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro-d)}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.6vw,46px);line-height:1.1;margin:6px 0 12px;color:var(--azul);text-wrap:balance}
+.lede{color:var(--muted);font-size:19px;margin:0 0 22px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;margin-top:40px;align-items:start}
+.toc{position:sticky;top:16px;font-size:15px;border-left:2px solid var(--line);padding-left:16px}
+.toc b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin:0 0 7px;line-height:1.35}
+.toc li::before{content:counter(t,decimal-leading-zero) " ";color:var(--ouro-d);font-weight:700;font-size:13px}
+.toc a{color:var(--fg);text-decoration:none}
+.toc a:hover{color:var(--azul-2);text-decoration:underline}
+main{max-width:760px;min-width:0}
+section{margin:0 0 52px}
+h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.2;color:var(--azul);margin:0 0 12px}
+h2::before{content:"";display:block;width:40px;height:3px;background:var(--ouro);margin-bottom:14px}
+h3{font-size:19px;font-weight:700;color:var(--fg);margin:28px 0 6px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 8px;padding:0;list-style:none}
+.steps li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0}
+.steps .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--azul);color:#fff;font-weight:700;font-size:14px;margin-bottom:8px}
+.steps b{display:block;color:var(--azul);font-size:17px;margin-bottom:4px}
+.steps span{color:var(--muted);font-size:15px;line-height:1.45;display:block}
+table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:15.5px;background:var(--surface);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+th{text-align:left;background:var(--azul);color:#fff;font-weight:600;padding:10px 12px;font-size:14px}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;color:var(--azul);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:14px 0 18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card b{display:block;color:var(--azul);margin-bottom:2px}
+.card span{color:var(--muted);font-size:15px;line-height:1.45;display:block}
+.card em{display:inline-block;margin-top:8px;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ouro-d)}
+.tip{background:#EAF0F9;border-left:4px solid var(--azul-2);padding:14px 16px;border-radius:0 10px 10px 0;margin:16px 0 20px;font-size:16px}
+.tip.warn{background:#F7EBDD;border-left-color:var(--ouro-d)}
+.tip b:first-child{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;color:var(--azul-2)}
+.tip.warn b:first-child{color:var(--ouro-d)}
+.tip p:last-child{margin:0}
+code,.code{font-family:'IBM Plex Mono',Consolas,monospace;font-size:.92em;background:#ECE6D8;padding:1px 6px;border-radius:4px}
+kbd{font-family:var(--sans);font-size:13px;font-weight:700;border:1px solid var(--line);border-bottom-width:2px;background:var(--surface);border-radius:5px;padding:1px 7px}
+details.faq{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0 16px;margin-bottom:10px}
+details.faq summary{cursor:pointer;font-weight:700;color:var(--azul);padding:13px 0;list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::before{content:"▸ ";color:var(--ouro-d)}
+details.faq[open] summary::before{content:"▾ "}
+details.faq p{margin:0 0 14px}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:860px){.layout{grid-template-columns:1fr;gap:24px}.toc{position:static}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}td:first-child{white-space:normal}table{display:block;overflow-x:auto}main{min-width:0}code{overflow-wrap:anywhere}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.toc,.top nav{display:none}.layout{grid-template-columns:1fr}body{background:#fff}}
+</style>
+<!-- login único do portal -->
+<script src="/mutirao/vendor/supabase.js"></script>
+<script src="/mutirao/config.js"></script>
+<script src="/ep-auth.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="/" aria-label="Serviços da Escola Exemplo — início"><img src="/ep-logo.svg" alt="Escola Exemplo"></a>
+    <nav aria-label="Atalhos">
+      <a href="/">Serviços da Escola Exemplo</a>
+      <a class="btn" href="/designer-ep/">Abrir o Designer EP <span aria-hidden="true">→</span></a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <span class="kicker">Guia de uso · versão 1.0</span>
+    <h1>Como usar o Designer EP</h1>
+    <p class="lede">O Designer EP monta as peças de divulgação da Escola a partir do texto. Você preenche as informações, escolhe uma composição e baixa as artes prontas, com as marcas oficiais aplicadas. Não é preciso diagramar.</p>
+  </div>
+
+  <div class="layout">
+    <aside class="toc" aria-label="Neste guia">
+      <b>Neste guia</b>
+      <ol>
+        <li><a href="#resumo">Em resumo</a></li>
+        <li><a href="#conteudo">Etapa 1 · Conteúdo</a></li>
+        <li><a href="#composicao">Etapa 2 · Composição</a></li>
+        <li><a href="#ajuste">Etapa 3 · Ajuste</a></li>
+        <li><a href="#baixar">Etapa 4 · Baixar e publicar</a></li>
+        <li><a href="#marcas">Logos e marcas</a></li>
+        <li><a href="#cuidados">O que a ferramenta cuida sozinha</a></li>
+        <li><a href="#codigo">Código de estilo e rascunho</a></li>
+        <li><a href="#duvidas">Dúvidas frequentes</a></li>
+      </ol>
+    </aside>
+
+    <main>
+      <section id="resumo">
+        <h2>Em resumo</h2>
+        <p>A tela tem quatro etapas, numeradas de cima para baixo e da esquerda para a direita. Cada mudança aparece na prévia na hora.</p>
+        <ol class="steps">
+          <li><span class="n">1</span><b>Preencha o conteúdo</b><span>Escolha o que a peça vai comunicar e preencha os campos. Só aparecem os campos que aquele tipo de peça usa.</span></li>
+          <li><span class="n">2</span><b>Escolha uma composição</b><span>A ferramenta propõe miniaturas com o seu texto já aplicado. Clique na que preferir.</span></li>
+          <li><span class="n">3</span><b>Ajuste</b><span>Troque cores, fundo, posição do texto, tamanho e fontes nas quatro abas.</span></li>
+          <li><span class="n">4</span><b>Baixe e publique</b><span>Baixe cada formato ou todos num .zip, com legenda, texto alternativo e links com UTM.</span></li>
+        </ol>
+        <p>Uma mesma peça sai em seis formatos: feed, story, banner do Sympla, cabeçalho de e-mail, header mailing e cartaz A3 em PDF. Você monta uma vez e baixa todos.</p>
+        <div class="tip"><b>Para começar</b><p>Use <b>Ver exemplo</b>, no alto da tela, para ver uma peça preenchida e entender o que cada campo faz. <b>Começar do zero</b> limpa tudo.</p></div>
+      </section>
+
+      <section id="conteudo">
+        <h2>Etapa 1 · Conteúdo</h2>
+        <h3>O que a peça vai comunicar</h3>
+        <p>É a primeira escolha, e ela define quais campos aparecem e como eles se chamam. Há sete tipos de peça:</p>
+        <table>
+          <thead><tr><th>Tipo</th><th>Para quê</th><th>Campos principais</th></tr></thead>
+          <tbody>
+            <tr><td>Atividade</td><td>Curso, seminário, oficina, palestra</td><td>Tipo de atividade, título, subtítulo, público, convidados, datas, horário, local, link de inscrição, certificado</td></tr>
+            <tr><td>Lembrete</td><td>O “É amanhã” na véspera</td><td>Nome da atividade, horário, local, link</td></tr>
+            <tr><td>Edital</td><td>Edital ou processo seletivo</td><td>Chapéu, título, quem pode participar, vagas, período de inscrições, resultado previsto, link do edital</td></tr>
+            <tr><td>Revista</td><td>Chamada de artigos da <i>Parlamento e Sociedade</i></td><td>Tema do dossiê, texto de apoio, prazo de envio, link de submissão</td></tr>
+            <tr><td>Drop de conhecimento</td><td>Conteúdo curto e explicativo, em série</td><td>Série ou chapéu, título ou pergunta, texto de apoio, fonte ou referência</td></tr>
+            <tr><td>Comunicado</td><td>Aviso institucional</td><td>Chapéu, título, texto, link</td></tr>
+            <tr><td>Citação</td><td>Frase ou depoimento</td><td>Citação, autor, função, contexto, data</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Os blocos do formulário</h3>
+        <p>Os campos estão agrupados em blocos que abrem e fecham. Ao lado do nome de cada bloco fechado aparece um resumo do que já foi preenchido.</p>
+        <ul>
+          <li><b>Texto da peça.</b> Título, subtítulo e público. O título tem um contador: acima de 45 caracteres ele fica pequeno demais nas peças menores.</li>
+          <li><b>Extras.</b> Campos que só entram em algumas composições: <b>Convidados</b> (nomes, instituições e fotos), <b>Número em destaque</b> e <b>Palavras em repetição</b>. Nas outras composições eles ficam de fora da arte, mas continuam guardados. Convidados só existe no tipo Atividade; Número em destaque não existe em Lembrete nem em Citação. O bloco abre sozinho quando você escolhe uma dessas composições.</li>
+          <li><b>Serviço.</b> Datas, horário, local, sala, endereço, inscrições até e link. O endereço some quando o local é on-line. O link vira QR code no cartaz e ganha versões com UTM.</li>
+          <li><b>Cards do carrossel.</b> Cada card vira uma imagem a mais no feed e no story, depois da capa. Sem cards, a peça é uma imagem só. O último card pode trazer o link.</li>
+          <li><b>Imagem.</b> Foto ou ilustração opcional, com duotone ou retícula. Sem imagem, as formas gráficas ocupam o lugar dela.</li>
+          <li><b>Logos no rodapé.</b> Faixa de marcas, versão da marca da Câmara, logos de parceiros e o logo da Escola no cabeçalho. Veja <a href="#marcas">Logos e marcas</a>.</li>
+        </ul>
+
+        <h3>Convidados</h3>
+        <ul>
+          <li>Escreva um convidado por linha, no formato <code>Nome — instituição</code>, até oito.</li>
+          <li>As fotos são opcionais e entram na ordem da lista. Para não errar a ordem, nomeie os arquivos <code>1.jpg</code>, <code>2.jpg</code> e assim por diante. Quem fica sem foto aparece com um círculo de cor.</li>
+          <li>Você escolhe se o nome vai embaixo ou ao lado da foto, ou deixa no automático, que escolhe o arranjo com a maior foto.</li>
+          <li>As fotos podem ter moldura fina ou grossa, na cor que você escolher.</li>
+        </ul>
+      </section>
+
+      <section id="composicao">
+        <h2>Etapa 2 · Composição</h2>
+        <p>A composição é o desenho da peça: onde ficam o título, as informações, as formas e a imagem. As miniaturas já mostram o seu texto, no formato selecionado acima delas. <b>Mostrar outras seis</b> traz novas propostas, e o filtro <b>Tipo</b> limita as miniaturas a uma composição.</p>
+        <div class="grid">
+          <div class="card"><b>Grade e formas</b><span>Módulos de cor e formas geométricas encaixados numa grade.</span></div>
+          <div class="card"><b>Tipográfica</b><span>O título grande é o elemento visual principal.</span></div>
+          <div class="card"><b>Repetição</b><span>Uma ou duas palavras repetidas em linhas alternadas.</span><em>Usa Extras</em></div>
+          <div class="card"><b>Manchete</b><span>Título em destaque, como capa de jornal.</span></div>
+          <div class="card"><b>Tarjas</b><span>O texto aparece sobre faixas de cor.</span></div>
+          <div class="card"><b>Foto e painel</b><span>A imagem ocupa uma parte e o texto vai num painel ao lado.</span></div>
+          <div class="card"><b>Editorial com fios</b><span>Diagramação de revista, com fios separando as informações.</span></div>
+          <div class="card"><b>Número em destaque</b><span>Um número grande, com legenda curta: vagas, encontros, horas.</span><em>Usa Extras</em></div>
+          <div class="card"><b>Citação</b><span>A frase em destaque, com autor e função.</span></div>
+          <div class="card"><b>Convidados</b><span>Fotos em círculo ou lista com nomes e instituições.</span><em>Usa Extras</em></div>
+          <div class="card"><b>Etiquetas</b><span>As informações em etiquetas, como pílulas.</span></div>
+        </div>
+        <p>Na prévia grande, <b>Nova composição</b> sorteia outra proposta, e as setas ‹ › andam pelas anteriores. No teclado: <kbd>N</kbd> para nova composição, <kbd>←</kbd> e <kbd>→</kbd> para voltar e avançar.</p>
+        <div class="tip"><b>Quando uma composição não aparece</b><p>Número em destaque, Convidados e Citação só são propostas quando o campo correspondente está preenchido. Se você escolher uma delas em <b>Tipo</b> com o campo vazio, a ferramenta usa outra composição no lugar. Repetição aparece sempre: sem palavras em Extras, ela repete o tipo da peça (por exemplo, “Curso”).</p><p>O <b>cabeçalho de e-mail</b> é estreito e só usa Grade e formas ou Tipográfica, qualquer que seja a composição escolhida.</p></div>
+      </section>
+
+      <section id="ajuste">
+        <h2>Etapa 3 · Ajuste</h2>
+        <p>Ao lado da prévia, quatro abas reúnem os ajustes.</p>
+        <h3>Cores</h3>
+        <ul>
+          <li><b>Combinações sugeridas</b> ou <b>monte a sua</b> com até três cores da paleta. Toque de novo numa cor para tirá-la.</li>
+          <li>Os três últimos círculos são <b>cores personalizadas</b>: o lápis abre o seletor, onde dá para colar o código exato da cor.</li>
+          <li><b>Fundo</b>: automático, papel, branco, uma das cores escolhidas, <b>foto</b> ou <b>textura</b>.</li>
+          <li>Com fundo <b>foto</b>, a imagem do bloco Imagem vai para trás de toda a composição. Você escolhe o tratamento (original, duotone, preto e branco ou pontilhado) e uma película escura ou clara para o texto ficar legível.</li>
+          <li>Com fundo <b>textura</b>, há oito famílias: degradê com grão, formas grandes, arcos de hemiciclo, curvas de nível, pontilhado, ladrilho, linhas de fluxo e distritos de São Paulo. Cada uma tem base escura ou clara, contraste sutil ou marcado, e o botão <b>Outra variação</b>.</li>
+        </ul>
+        <h3>Layout</h3>
+        <ul>
+          <li><b>Elementos gráficos</b>: mais ou menos formas na peça.</li>
+          <li><b>Posição do texto</b>: automática ou num dos quatro cantos. Esquerda e direita valem em todas as composições. Em cima e embaixo valem nas peças verticais (feed, story e cartaz), exceto em Repetição, Editorial com fios, Número em destaque, Citação e Convidados.</li>
+        </ul>
+        <h3>Texto</h3>
+        <ul>
+          <li><b>Tamanho do texto</b>, dentro dos limites de leitura de cada formato.</li>
+          <li><b>Fonte do título</b> e <b>fonte do texto</b>. “Da composição” usa a combinação que a composição sorteou. A fonte padrão do texto é a Atkinson Hyperlegible, desenhada para leitores com baixa visão.</li>
+        </ul>
+        <h3>Estilo</h3>
+        <p>O código de estilo da peça e os estilos salvos. Veja <a href="#codigo">Código de estilo e rascunho</a>.</p>
+      </section>
+
+      <section id="baixar">
+        <h2>Etapa 4 · Baixar e publicar</h2>
+        <table>
+          <thead><tr><th>Formato</th><th>Tamanho</th><th>Uso</th></tr></thead>
+          <tbody>
+            <tr><td>Feed</td><td>1080 × 1350 px</td><td>Instagram e Facebook. Com cards, sai em carrossel.</td></tr>
+            <tr><td>Story</td><td>1080 × 1920 px</td><td>Stories e status do WhatsApp. Com cards, sai em sequência.</td></tr>
+            <tr><td>Banner Sympla</td><td>1600 × 838 px</td><td>Página do evento no Sympla.</td></tr>
+            <tr><td>Cabeçalho de e-mail</td><td>1200 × 400 px</td><td>Faixa estreita no topo do mailing.</td></tr>
+            <tr><td>Header mailing</td><td>1200 × 675 px</td><td>Imagem de bloco do <a href="/mailing/">Gerador de mailing</a>.</td></tr>
+            <tr><td>Cartaz A3</td><td>PDF</td><td>Impressão, com QR code do link.</td></tr>
+          </tbody>
+        </table>
+        <p>Cada formato tem <b>Ver prévia</b> e <b>Baixar</b>. <b>Baixar todos (.zip)</b> junta os seis formatos. O nome de cada arquivo leva o código de estilo.</p>
+        <p>Junto com as artes, a ferramenta escreve três textos para copiar:</p>
+        <ul>
+          <li><b>Legenda sugerida</b> para a publicação, a partir dos campos.</li>
+          <li><b>Texto alternativo</b> da imagem, para leitores de tela. Cole no campo de texto alternativo do Instagram ou do site.</li>
+          <li><b>Links com UTM</b> para o Instagram e para o e-mail, para saber depois de onde vieram as inscrições. O QR code do cartaz já usa a sua própria versão.</li>
+        </ul>
+        <div class="tip warn"><b>Antes de publicar</b><p>Confira datas, horários e link na prévia de cada formato, principalmente no cabeçalho de e-mail e no banner, que têm menos espaço. A peça segue o fluxo de revisão de sempre: ninguém publica sem uma segunda leitura.</p></div>
+      </section>
+
+      <section id="marcas">
+        <h2>Logos e marcas</h2>
+        <p>As marcas da Câmara e da Escola estão embutidas em vetor, a partir dos arquivos oficiais. A ferramenta aplica as regras do manual da marca da Câmara Exemplo: área de proteção, proporção entre as marcas, tamanho mínimo e versão para cada fundo.</p>
+        <ul>
+          <li><b>Faixa de logos</b>: a faixa branca é a aplicação recomendada. “Na cor do fundo” tira a faixa e escolhe a versão das marcas pelo contraste. Se o contraste não for suficiente, a faixa branca volta.</li>
+          <li><b>Marca da Câmara</b>: horizontal (alternativa) ou vertical (principal), colorida ou em preto e branco, no tamanho padrão ou no mínimo permitido.</li>
+          <li><b>Banner do Sympla e header mailing</b>: por padrão, as marcas vão numa coluna à direita, apoiada na base. Também dá para usar a faixa inferior.</li>
+          <li><b>Logo da Escola no cabeçalho</b>: pode ser desligado. A peça se reorganiza sem ele.</li>
+          <li><b>Logos de parceiros</b>: envie PNG, de preferência com fundo transparente. Logos com fundo branco têm o branco removido automaticamente quando a peça vai sem faixa. Em fundo escuro, entram em versão branca. Escolha se a chancela diz Parceria, Apoio ou Correalização.</li>
+        </ul>
+        <p>As regras completas estão em <b>Regras aplicadas na faixa</b>, no fim do bloco Logos no rodapé.</p>
+      </section>
+
+      <section id="cuidados">
+        <h2>O que a ferramenta cuida sozinha</h2>
+        <ul>
+          <li><b>Legibilidade.</b> Cada formato tem um tamanho mínimo de texto, calculado para leitura em celular. Se o texto não cabe, ele é reduzido e a tela avisa, sugerindo encurtar o texto, passar detalhes para os cards ou trocar de composição. Nenhum texto é cortado.</li>
+          <li><b>Contraste.</b> A cor do texto é escolhida pelo contraste com o fundo.</li>
+          <li><b>Margens e marcas.</b> Margens, cabeçalho e faixa de logos seguem as mesmas medidas em todas as peças.</li>
+          <li><b>Formatos.</b> O mesmo conteúdo se reorganiza para cada proporção, do story vertical ao cabeçalho de e-mail.</li>
+        </ul>
+      </section>
+
+      <section id="codigo">
+        <h2>Código de estilo e rascunho</h2>
+        <p>Cada peça tem um código curto, na aba <b>Estilo</b>, que guarda as escolhas visuais: composição, cores, fundo, textura, fontes, tamanho e posição do texto. O código não guarda o conteúdo.</p>
+        <ul>
+          <li><b>Para fazer uma série</b> com o mesmo visual, copie o código de uma peça e cole em <b>Recriar um estilo</b> com o conteúdo novo. Também funciona colar o nome de um arquivo baixado.</li>
+          <li><b>Estilos salvos</b> guardam os códigos que você usa com frequência, com um nome.</li>
+          <li><b>Rascunho.</b> O que você preenche fica salvo sozinho neste navegador. Ao reabrir a ferramenta, o rascunho volta.</li>
+        </ul>
+        <div class="tip warn"><b>Atenção</b><p>Rascunho e estilos salvos ficam só no navegador e no computador em que foram feitos. Em outro computador, ou depois de limpar os dados do navegador, eles não aparecem. Para passar um estilo a um colega, mande o código.</p></div>
+      </section>
+
+      <section id="duvidas">
+        <h2>Dúvidas frequentes</h2>
+        <details class="faq"><summary>Apareceu o aviso de que o texto foi reduzido. O que faço?</summary><p>O texto não coube no tamanho de leitura de algum formato. Encurte o título ou o subtítulo, passe detalhes para os cards do carrossel ou experimente outra composição. O aviso diz em quais formatos isso aconteceu.</p></details>
+        <details class="faq"><summary>Coloquei fotos dos convidados e elas não aparecem.</summary><p>As fotos só entram na composição <b>Convidados</b>. Escolha essa composição em <b>Tipo</b>, ou use o botão <b>Ver na composição Convidados</b>, que aparece no bloco Extras depois de enviar as fotos.</p></details>
+        <details class="faq"><summary>As fotos dos convidados saíram fora de ordem.</summary><p>A ordem das fotos segue o nome dos arquivos. Renomeie como <code>1.jpg</code>, <code>2.jpg</code>… na mesma ordem da lista de nomes e envie de novo.</p></details>
+        <details class="faq"><summary>Escolhi “na cor do fundo” e a faixa branca voltou.</summary><p>Ou o contraste entre as marcas e o fundo não é suficiente, ou algum logo de parceiro tem fundo opaco que não pôde ser removido. Troque a cor de fundo ou envie o logo do parceiro em PNG com fundo transparente.</p></details>
+        <details class="faq"><summary>A posição do texto não muda.</summary><p>Em cima e embaixo só valem nas peças verticais e não valem em Repetição, Editorial com fios, Número em destaque, Citação e Convidados. Esquerda e direita valem sempre.</p></details>
+        <details class="faq"><summary>As fontes estão diferentes do esperado.</summary><p>As fontes vêm da internet. Sem conexão, ou com bloqueio de rede, o navegador usa fontes parecidas. Recarregue a página com a internet funcionando antes de baixar as peças.</p></details>
+        <details class="faq"><summary>Perdi o rascunho.</summary><p>O rascunho fica no navegador em que foi feito. Se você abriu em outro navegador ou computador, ele não está lá. Com o código de estilo e o texto, dá para refazer a peça em poucos minutos.</p></details>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <span>Escola Exemplo · Câmara Exemplo</span>
+    <span>Designer EP · guia da versão 1.0 · uso interno</span>
+  </footer>
+</div>
+</body>
+</html>

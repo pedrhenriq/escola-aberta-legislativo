@@ -1,0 +1,79 @@
+{
+ "slug": "pj-rosa",
+ "nome": "Mangá Riso Fluorescente",
+ "descricao_curta": "Uma página de mangá impressa em duas tintas de risografia, rosa fluorescente e azul, fora de registro.",
+ "bom_para": [
+  "Chamadas do Parlamento Jovem",
+  "divulgação em escolas",
+  "Reels e Stories"
+ ],
+ "evitar_para": [],
+ "formatos": [
+  "1080x1920"
+ ],
+ "duracao_s": {
+  "min": 15,
+  "max": 90,
+  "recomendada": 35
+ },
+ "fps": 24,
+ "lemo_base": [
+  "manga-panels",
+  "caption-news",
+  "risograph"
+ ],
+ "motor": "riso",
+ "status": "aprovado",
+ "miniatura": "miniatura.jpg",
+ "referencias": [
+  "referencia/painel-0.jpg",
+  "referencia/painel-1.jpg",
+  "referencia/painel-2.jpg"
+ ],
+ "som": "som.json",
+ "grao_mux": 0,
+ "codigo_painel": "OUSADA 07",
+ "familia": "ousada",
+ "ordem": 18,
+ "status_painel": "Ousada",
+ "formula": [
+  {
+   "slug": "manga-panels",
+   "nome": "Painéis de mangá",
+   "papel": "Os estudantes como protagonistas, em quadros que abrem na batida.",
+   "descricao": "Página de mangá em preto e branco que se move: pena G, retícula, uma cor de destaque, quadros que abrem na batida, onomatopeias letra a letra."
+  },
+  {
+   "slug": "caption-news",
+   "nome": "Legendas de notícia",
+   "papel": "Legendas grandes para quem assiste sem som.",
+   "descricao": "Notícia de rede social que se entende sem som: imagem real ao fundo, legendas enormes batidas em blocos, uma palavra-chave em fundo amarelo, cortes secos."
+  },
+  {
+   "slug": "risograph",
+   "nome": "Risografia",
+   "papel": "Paleta de duas ou três tintas para dar unidade com as peças impressas.",
+   "descricao": "Animação que parece impressa num duplicador: duas ou três tintas translúcidas sobrepostas, retícula, grão e registro desalinhado."
+  }
+ ],
+ "essencia": "Uma página de mangá impressa em duas tintas de risografia, rosa fluorescente e azul, fora de registro. Mãos levantadas, a tribuna com linhas de velocidade, onomatopeias, e a informação prática em legenda de notícia por cima.",
+ "uso": "Chamadas do Parlamento Jovem, divulgação em escolas, Reels e Stories.",
+ "dna": "O rosa fluorescente fala com o público jovem sem remeter a nenhum partido; os estudantes são os protagonistas e o plenário aparece como cenário. É a versão mais solta do Zine do Parlamento Jovem.",
+ "lbl": "Por que cabe na Escola",
+ "frames": [
+  {
+   "legenda": "A página de mangá em riso",
+   "img": "referencia/painel-0.jpg"
+  },
+  {
+   "legenda": "A legenda de notícia sobre o quadro",
+   "img": "referencia/painel-1.jpg"
+  },
+  {
+   "legenda": "O fecho com a data",
+   "img": "referencia/painel-2.jpg"
+  }
+ ],
+ "maturidade": "novo",
+ "fundido_em": "zine-pj"
+}

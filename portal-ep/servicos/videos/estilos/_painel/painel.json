@@ -1,0 +1,73 @@
+{
+ "intro": "Estilos novos, nascidos da mistura de estilos do Lemo-Opuscar. O primeiro é o Riso-Dossiê, que já rendeu vários vídeos; a base dele é a Risografia. Os outros nasceram como propostas no painel de estilos, desenhadas como quadros-chave para ver como podem ficar. Os doze primeiros compartilham o mesmo DNA, para que, mesmo diferentes, pareçam vídeos da mesma Escola. Os oito últimos são mais ousados e guardam só o essencial.",
+ "dna_titulo": "DNA da Escola",
+ "dna_lead": "O que se repete em toda mixagem, seja qual for o estilo de base.",
+ "paleta": [
+  [
+   "#2E4884",
+   "azul"
+  ],
+  [
+   "#F7BE28",
+   "amarelo"
+  ],
+  [
+   "#EE6052",
+   "coral"
+  ],
+  [
+   "#F6F0E4",
+   "papel"
+  ]
+ ],
+ "dna": [
+  [
+   "Paleta de três tintas + papel",
+   "Azul institucional #2E4884 domina; amarelo #F7BE28 marca o que importa; coral #EE6052 é a mão que comenta. Papel creme #F6F0E4. Nunca cores de partido."
+  ],
+  [
+   "Folha numerada",
+   "Cabeçalho datilografado com o nome do caso e “FL. 0X” no canto. Cada ideia é uma folha, mesmo quando o estilo é outro."
+  ],
+  [
+   "O marca-texto",
+   "O gesto que se repete em todos: a regra, o conceito ou o dado central ganha uma faixa amarela antes de ser lido."
+  ],
+  [
+   "Carimbo e caneta",
+   "Veredito em carimbo (SANCIONADA, NÃO, PJ 2027) e círculos de caneta coral. Nunca cobrem nomes."
+  ],
+  [
+   "Hemiciclo",
+   "O pequeno plenário em blocos aparece como ícone, cenário ou assinatura de página."
+  ],
+  [
+   "Fonte visível",
+   "Todo número ou trecho de lei leva “FONTE:” em Courier e entra no FACTS.md antes de ir para a tela."
+  ],
+  [
+   "Tipografia",
+   "Bricolage Grotesque 800 para a palavra grande; Courier Prime para registros; Jost 600 para legendas em tira de papel."
+  ],
+  [
+   "Som e voz",
+   "Voz Mariana; som seco de papel, marca-texto e carimbo; trilha esparsa (marimba, baixo abafado)."
+  ],
+  [
+   "Assinatura",
+   "Fecho em azul chapado: parceiros em cima, Escola e Câmara na mesma linha, como no manual da marca."
+  ]
+ ],
+ "assinatura": {
+  "img": "assinatura.webp",
+  "legenda": "Assinatura comum · fecho do vídeo “1936”"
+ },
+ "ousadas_titulo": "Fora da caixa",
+ "ousadas_texto": "Oito mixagens mais ousadas. Não seguem a paleta nem a folha do dossiê, mas cada uma se apoia em algo que combina com uma escola de política e democracia, pública e suprapartidária. O que não muda nem aqui:",
+ "dna_min": [
+  "Nenhuma cor, símbolo ou gesto associado a partido; nenhum rosto de político.",
+  "Texto de lei e número sempre com fonte, conferidos antes de ir para a tela.",
+  "O hemiciclo aparece ao menos uma vez.",
+  "A mesma assinatura final: Escola e Câmara na mesma linha."
+ ]
+}

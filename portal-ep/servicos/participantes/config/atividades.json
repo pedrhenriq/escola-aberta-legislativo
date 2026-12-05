@@ -1,0 +1,13 @@
+{
+ "_como_usar": "Opções de 'público prioritário' e 'programa ou série' das atividades. Edite à vontade: acrescente ou renomeie linhas. 'segmentos' liga cada público aos segmentos do histórico, para medir se a atividade chegou a quem pretendia (deixe vazio quando não houver correspondência).",
+ "publicos": [
+  {"nome": "Profissionais da educação", "segmentos": ["Educadores(as)"]},
+  {"nome": "Assessores e equipes do Legislativo", "segmentos": ["Legislativo"]},
+  {"nome": "Servidores públicos", "segmentos": ["Servidores(as) e gestores(as) públicos", "Legislativo"]},
+  {"nome": "Universitários e pesquisadores", "segmentos": ["Estudantes e pesquisadores(as)"]},
+  {"nome": "Lideranças e organizações da sociedade civil", "segmentos": ["Sociedade civil organizada"]},
+  {"nome": "Jovens", "segmentos": []},
+  {"nome": "Aberta a todos", "segmentos": []}
+ ],
+ "programas": ["Parlamento Jovem", "Oficinas do Câmara na Rua", "Repórter do Futuro", "Lançamentos da Revista Parlamento e Sociedade"]
+}

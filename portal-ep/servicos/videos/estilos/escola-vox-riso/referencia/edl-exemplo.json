@@ -1,0 +1,333 @@
+{
+ "versao": 1,
+ "pessoa": {
+  "take": "IMG_2741",
+  "lado": "direita"
+ },
+ "selo": "SISTEMA CENTRAL DE DIREITOS HUMANOS",
+ "correcoes": {
+  "ganqueudo": "conteúdo",
+  "município": "munícipe",
+  "compensar": "condensar"
+ },
+ "blocos": [
+  {
+   "tipo": "trecho",
+   "take": "IMG_2741",
+   "de": 25.0,
+   "ate": 29.5,
+   "tela": "cheia",
+   "gancho": {
+    "rotulo": "Emendas parlamentares · Direitos Humanos",
+    "linha1": "Do e-mail à",
+    "destaque": "plataforma"
+   },
+   "letreiro": {
+    "nome": "Paloma Cavalcante de Moraes",
+    "cargo": "Secretaria Municipal de Direitos Humanos e Cidadania (SMDHC)"
+   }
+  },
+  {
+   "tipo": "trecho",
+   "take": "IMG_2741",
+   "de": 29.5,
+   "ate": 32.98,
+   "tela": "dividida",
+   "cena": "antes"
+  },
+  {
+   "tipo": "trecho",
+   "take": "IMG_2741",
+   "de": 33.06,
+   "ate": 39.32,
+   "tela": "dividida",
+   "cena": "antes"
+  },
+  {
+   "tipo": "trecho",
+   "take": "IMG_2741",
+   "de": 39.32,
+   "ate": 44.36,
+   "tela": "dividida",
+   "cena": "unico"
+  },
+  {
+   "tipo": "trecho",
+   "take": "IMG_2741",
+   "de": 48.08,
+   "ate": 54.4,
+   "tela": "dividida",
+   "cena": "tela"
+  },
+  {
+   "tipo": "trecho",
+   "take": "IMG_2741",
+   "de": 54.72,
+   "ate": 56.0,
+   "tela": "dividida",
+   "cena": "tela"
+  },
+  {
+   "tipo": "trecho",
+   "take": "IMG_2741",
+   "de": 56.2,
+   "ate": 60.12,
+   "tela": "dividida",
+   "cena": "tela"
+  },
+  {
+   "tipo": "cartao",
+   "modelo": "pergunta",
+   "dur": 2.8,
+   "rotulo": "Pergunta da Alícia · Escola Exemplo",
+   "texto": "Por que apresentar a ferramenta aqui, na Câmara, para vereadores, servidores e organizações?",
+   "destaque": "na Câmara,"
+  },
+  {
+   "tipo": "trecho",
+   "take": "IMG_2741",
+   "de": 77.22,
+   "ate": 81.16,
+   "tela": "cheia"
+  },
+  {
+   "tipo": "trecho",
+   "take": "IMG_2741",
+   "de": 81.16,
+   "ate": 86.76,
+   "tela": "cheia"
+  },
+  {
+   "tipo": "trecho",
+   "take": "IMG_2741",
+   "de": 86.76,
+   "ate": 93.58,
+   "tela": "dividida",
+   "cena": "ponta"
+  },
+  {
+   "tipo": "cartao",
+   "modelo": "fim",
+   "dur": 4.0,
+   "rotulo": "Seminário · 17/11/2026",
+   "titulo": "Direitos Humanos e Emendas Parlamentares",
+   "creditos": [
+    "Entrevista: Alícia, estagiária da Escola Exemplo",
+    "Entrevistada: Paloma Cavalcante de Moraes,",
+    "Secretaria Municipal de Direitos Humanos e Cidadania",
+    "Câmara Exemplo"
+   ],
+   "logos": [
+    "ep_neg"
+   ]
+  }
+ ],
+ "cenas": {
+  "antes": {
+   "modelo": "cartoes",
+   "fundo": "coral",
+   "rotulo": "Antes do sistema",
+   "titulo": "Tudo por e-mail e telefone",
+   "destaque": "e-mail",
+   "destaque_em": {
+    "palavra": "troca",
+    "apos": 30
+   },
+   "itens": [
+    {
+     "icone": "email",
+     "linha1": "troca de",
+     "linha2": "e-mail",
+     "em": {
+      "palavra": "troca",
+      "apos": 30
+     }
+    },
+    {
+     "icone": "documento",
+     "linha1": "perda de",
+     "linha2": "informações",
+     "em": {
+      "palavra": "perda",
+      "apos": 31
+     }
+    },
+    {
+     "icone": "telefone",
+     "linha1": "telefones",
+     "linha2": "não trocados",
+     "em": {
+      "palavra": "telefones",
+      "apos": 33
+     }
+    },
+    {
+     "icone": "dados",
+     "linha1": "dados perdidos",
+     "linha2": "entre áreas",
+     "alerta": true,
+     "em": {
+      "palavra": "perdidas",
+      "apos": 36.5
+     }
+    }
+   ],
+   "carimbo": {
+    "texto": "INFORMAÇÃO SE PERDIA",
+    "em": {
+     "palavra": "perdidas",
+     "apos": 36.5,
+     "atraso": 0.7
+    }
+   }
+  },
+  "unico": {
+   "modelo": "janela",
+   "fundo": "azul",
+   "rotulo": "A plataforma",
+   "titulo": "Tudo em um único lugar",
+   "destaque": "único lugar",
+   "destaque_em": {
+    "palavra": "único",
+    "apos": 43.5
+   },
+   "janela": "Sistema Central",
+   "em": {
+    "palavra": "plataforma",
+    "apos": 39.5
+   },
+   "itens": [
+    {
+     "icone": "email",
+     "texto": "e-mail"
+    },
+    {
+     "icone": "telefone",
+     "texto": "telefone"
+    },
+    {
+     "icone": "documento",
+     "texto": "documentos"
+    },
+    {
+     "icone": "dados",
+     "texto": "informações"
+    }
+   ]
+  },
+  "tela": {
+   "modelo": "checklist",
+   "fundo": "amarelo",
+   "rotulo": "Na prática",
+   "titulo": "Tudo numa única tela",
+   "destaque": "única tela",
+   "janela": "Sistema Central · celebração da parceria",
+   "itens": [
+    {
+     "texto": "Preenchimento de documentos",
+     "em": {
+      "palavra": "preenchimento",
+      "apos": 50
+     }
+    },
+    {
+     "texto": "Entrega de documentos",
+     "em": {
+      "palavra": "entrega",
+      "apos": 52
+     }
+    },
+    {
+     "texto": "Preenchimento de informações",
+     "em": {
+      "palavra": "preenchimento",
+      "apos": 53
+     }
+    },
+    {
+     "texto": "Análise e retorno",
+     "em": {
+      "palavra": "análise",
+      "apos": 56
+     }
+    }
+   ],
+   "carimbo": {
+    "texto": "CELEBRAÇÃO DA PARCERIA",
+    "em": {
+     "palavra": "rapidamente",
+     "apos": 59
+    }
+   }
+  },
+  "ponta": {
+   "modelo": "fluxo",
+   "fundo": "papel",
+   "rotulo": "Quem usa",
+   "titulo": "Quem está na ponta",
+   "destaque": "na ponta",
+   "destaque_em": {
+    "palavra": "ponta",
+    "apos": 91.5
+   },
+   "nos": [
+    {
+     "icone": "grupo",
+     "nome": "Organizações",
+     "sub": "da sociedade civil",
+     "destaque": "os atores na ponta",
+     "em": {
+      "palavra": "organizações",
+      "apos": 88
+     },
+     "destaque_em": {
+      "palavra": "atores",
+      "apos": 89.5
+     }
+    },
+    {
+     "icone": "pessoa",
+     "nome": "Munícipe",
+     "sub": "atendido por elas",
+     "em": {
+      "palavra": "ponta",
+      "apos": 91.5,
+      "atraso": 0.5
+     }
+    }
+   ]
+  }
+ },
+ "adesivos": [
+  {
+   "modelo": "balao",
+   "texto": "feedback",
+   "em": {
+    "palavra": "feedbacks",
+    "apos": 82
+   }
+  }
+ ],
+ "fora": [
+  {
+   "de": 0,
+   "ate": 25.0,
+   "motivo": "apresentações e pergunta da entrevistadora"
+  },
+  {
+   "de": 44.36,
+   "ate": 48.08,
+   "motivo": "“dinamicidade na celebração”: repete a ideia seguinte"
+  },
+  {
+   "de": 60.12,
+   "ate": 77.22,
+   "motivo": "pergunta da Alícia (vira cartão) e “publicizado”"
+  },
+  {
+   "de": 93.66,
+   "ate": 106,
+   "motivo": "repetição sobre “todo mundo saber”"
+  }
+ ]
+}

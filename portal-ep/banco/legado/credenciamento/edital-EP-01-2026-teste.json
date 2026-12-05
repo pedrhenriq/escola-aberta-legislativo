@@ -1,0 +1,274 @@
+{
+  "modelo": "pontos",
+  "objeto": "o credenciamento de facilitadores de aprendizagem e avaliadores para as Oficinas de Preparação para Participação Qualificada no Projeto Câmara na Rua",
+  "prazoPend": "",
+  "docs": [
+    {
+      "k": "cv",
+      "nome": "Curriculum vitae (PDF ou link do Lattes)",
+      "art": "art. 8º, II, “a”",
+      "sanavel": false,
+      "motivos": [
+        "Currículo não apresentado (sem link do Lattes nem PDF)",
+        "Currículo inacessível"
+      ]
+    },
+    {
+      "k": "id",
+      "nome": "Documento de identificação com foto, dentro da validade",
+      "art": "art. 8º, II, “b”",
+      "sanavel": false,
+      "motivos": [
+        "Documento de identidade ilegível",
+        "Documento de identidade com CPF ilegível",
+        "Documento de identificação fora do prazo de validade",
+        "Documento de identificação sem foto"
+      ]
+    },
+    {
+      "k": "cpf",
+      "nome": "CPF (só se não constar no documento de identificação)",
+      "art": "art. 8º, II, “c”",
+      "sanavel": false,
+      "motivos": [
+        "CPF não apresentado e não consta no documento de identificação",
+        "CPF ilegível"
+      ]
+    },
+    {
+      "k": "dip",
+      "nome": "Diploma de graduação reconhecido pelo MEC (frente e verso)",
+      "art": "art. 8º, II, “d”, e art. 9º",
+      "sanavel": false,
+      "motivos": [
+        "Diploma de graduação não apresentado",
+        "Diploma de graduação apresentado sem o verso",
+        "Apresentou atestado de conclusão em lugar do diploma de graduação",
+        "Apresentou diploma de pós-graduação em lugar do diploma de graduação",
+        "Apresentou ata de defesa em lugar do diploma de graduação"
+      ]
+    },
+    {
+      "k": "aut",
+      "nome": "Declaração de autenticidade dos documentos (Anexo II)",
+      "art": "art. 8º, II, “e”",
+      "sanavel": false,
+      "motivos": [
+        "Declaração de autenticidade não apresentada",
+        "Declaração de autenticidade não assinada",
+        "Documento substituto não supre a declaração de autenticidade"
+      ]
+    },
+    {
+      "k": "end",
+      "nome": "Comprovante de endereço emitido nos últimos 90 dias",
+      "art": "art. 8º, II, “f”",
+      "sanavel": false,
+      "motivos": [
+        "Comprovante de endereço com data superior a 90 dias",
+        "Comprovante de endereço sem data",
+        "Comprovante de endereço inacessível",
+        "Comprovante de endereço não comprova relação com o titular"
+      ]
+    }
+  ],
+  "minimo": 40,
+  "artMin": "art. 26, § 1º",
+  "desempIdade": true,
+  "criterios": [
+    {
+      "k": "tit",
+      "nome": "Titulação acadêmica",
+      "curto": "Titulação",
+      "teto": 20,
+      "minimo": null,
+      "modo": "maior",
+      "desemp": 3,
+      "subs": [
+        {
+          "k": "esp",
+          "nome": "Curso de Especialização",
+          "marca": "Curso de Especialização",
+          "tipo": "unidade",
+          "pts": 10,
+          "un": "título",
+          "teto": 10
+        },
+        {
+          "k": "mes",
+          "nome": "Mestrado",
+          "marca": "Mestrado",
+          "tipo": "unidade",
+          "pts": 15,
+          "un": "título",
+          "teto": 15
+        },
+        {
+          "k": "dou",
+          "nome": "Doutorado",
+          "marca": "Doutorado",
+          "tipo": "unidade",
+          "pts": 20,
+          "un": "título",
+          "teto": 20
+        }
+      ]
+    },
+    {
+      "k": "exp",
+      "nome": "Experiência profissional",
+      "curto": "Experiência",
+      "teto": 80,
+      "minimo": null,
+      "modo": "soma",
+      "desemp": 1,
+      "subs": [
+        {
+          "k": "ofi",
+          "nome": "Condução de oficinas, cursos ou formações participativas (últimos 10 anos, mín. 3h)",
+          "tipo": "unidade",
+          "pts": 4,
+          "un": "oficina",
+          "teto": 40
+        },
+        {
+          "k": "fac",
+          "nome": "Facilitação, mediação ou formação em processos participativos do poder público",
+          "tipo": "unidade",
+          "pts": 5,
+          "un": "processo",
+          "teto": 50
+        },
+        {
+          "k": "ins",
+          "nome": "Experiência institucional em participação social ou educação cidadã",
+          "tipo": "unidade",
+          "pts": 5,
+          "un": "semestre",
+          "teto": 40
+        }
+      ]
+    },
+    {
+      "k": "pro",
+      "nome": "Produção técnica ou acadêmica",
+      "curto": "Produção",
+      "teto": 40,
+      "minimo": null,
+      "modo": "soma",
+      "desemp": 2,
+      "subs": [
+        {
+          "k": "rel",
+          "nome": "Relatórios técnicos ou sistematizações de processos participativos",
+          "tipo": "unidade",
+          "pts": 10,
+          "un": "relatório",
+          "teto": 40
+        },
+        {
+          "k": "mat",
+          "nome": "Material pedagógico ou metodológico",
+          "tipo": "unidade",
+          "pts": 10,
+          "un": "material",
+          "teto": 40
+        },
+        {
+          "k": "art",
+          "nome": "Artigos em periódicos com ISSN classificados no Qualis",
+          "tipo": "unidade",
+          "pts": 5,
+          "un": "artigo",
+          "teto": 20
+        }
+      ]
+    }
+  ],
+  "motItem": [
+    "Sem comprovação documental (art. 8º, § 5º)",
+    "Comprovação parcial: reconhecida apenas a quantidade atestada",
+    "Atividade não se enquadra no subcritério",
+    "Atividade já pontuada em outro subcritério (a experiência institucional é residual)",
+    "Fora do período ou abaixo da carga horária mínima exigida",
+    "Declaração sem os elementos exigidos (arts. 19 e 20)"
+  ],
+  "crono": [
+    [
+      "Inscrições",
+      "13 a 24/02/2026"
+    ],
+    [
+      "Resultado de habilitação",
+      "27/02/2026"
+    ],
+    [
+      "Recursos da habilitação",
+      "27/02 a 03/03/2026"
+    ],
+    [
+      "Resultado dos recursos da habilitação",
+      "06/03/2026"
+    ],
+    [
+      "Resultado preliminar",
+      "11/03/2026"
+    ],
+    [
+      "Recursos do resultado",
+      "11 a 13/03/2026"
+    ],
+    [
+      "Resultado definitivo",
+      "16/03/2026"
+    ]
+  ],
+  "teste": true,
+  "mapa": {
+    "Carimbo de data/hora": "carimbo",
+    "Nome Completo": "nome",
+    "Data de Nascimento": "nasc",
+    "Nacionalidade": "resp",
+    "Documento de Identificação": "resp",
+    "Número do Documento": "",
+    "Órgão Emissor": "",
+    "Data de Emissão": "",
+    "CPF": "cpf",
+    "Nome da Mãe": "",
+    "Logradouro": "",
+    "Bairro": "",
+    "CEP": "",
+    "Cidade": "resp",
+    "UF": "",
+    "Telefone celular": "",
+    "Telefone 2": "",
+    "e-Mail": "email",
+    "Link para o Currículo Lattes": "doc:cv",
+    "Currículo - PDF (max 1 arquivo de 10MB)": "doc:cv",
+    "Documento de Identificação com foto - PDF (max 1 arquivo de 10MB)": "doc:id",
+    "CPF  caso não conste o número no documento de identificação PDF - (max 1 arquivo de 10MB)": "doc:cpf",
+    "Comprovante de Endereço em formato PDF (max 1 arquivo de 10MB)": "doc:end",
+    "Cópia de Diploma de Curso Superior (frente e verso) - PDF (max 1 arquivo de 10MB)": "doc:dip",
+    "Declaração de Autenticidade dos documentos apresentados (Anexo II do Edital) - PDF (max 1 arquivo de 10MB)": "doc:aut",
+    "Avaliação da Titulação Acadêmica": "esc:tit",
+    "Adicione aqui o documento de comprovação de sua titulação acadêmica  (max arquivo de 10MB)": "compcr:tit",
+    "Breve descrição da documentação comprobatória da titulação acadêmica": "desc:tit",
+    "Condução de oficinas, cursos ou formações participativas nos últimos 10 anos (mín. 3h), relacionadas à participação cidadã, educação política, escuta social ou processos participativos": "qtd:ofi",
+    "Atuação como facilitador(a), mediador(a) ou formador(a) em conferências, audiências públicas, consultas públicas, conselhos de políticas públicas ou processos participativos promovidos pelo poder público": "qtd:fac",
+    "Experiência institucional em projetos de participação social ou educação cidadã junto a órgãos públicos, escolas de governo ou organizações da sociedade civil que não configurem diretamente em condução de oficinas ou atuação de facilitador": "qtd:ins",
+    "Adicione aqui os documentos de comprovação de sua experiência profissional  (max arquivo de 10MB)": "compcr:exp",
+    "Breve descrição da documentação comprobatória da experiência profissional": "desc:exp",
+    "Relatórios técnicos ou sistematizações de processos participativos, conferências ou consultas públicas": "qtd:rel",
+    "Material pedagógico ou metodológico sobre participação social, educação política ou facilitação de grupos": "qtd:mat",
+    "Artigos acadêmicos sobre democracia, participação social ou políticas públicas publicados ou aceito para publicação em periódicos científicos com ISSN, classificados no sistema Qualis Periódicos da CAPES": "qtd:art",
+    "Insira aqui a comprovação da produção técnica ou acadêmica que deseja apresentar em um documento único (max. arquivo de 100MB)": "compcr:pro",
+    "Breve descrição da documentação comprobatória da produção acadêmica ou técnica": "desc:pro",
+    "PIS/PASEP": "",
+    "INSS/NIT": "",
+    "Regime previdenciário": "",
+    "Banco": "",
+    "Agência": "",
+    "Conta-Corrente": "",
+    "Número do Cadastro de Contribuinte Municipal - CCM (para residentes no munícipio)": ""
+  }
+}

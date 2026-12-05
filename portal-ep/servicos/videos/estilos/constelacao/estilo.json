@@ -1,0 +1,79 @@
+{
+  "slug": "constelacao",
+  "nome": "Constelação",
+  "descricao_curta": "Tela preta e milhares de pontos de luz.",
+  "bom_para": [
+    "Vídeo-manifesto sobre educação política",
+    "abertura de curso",
+    "encerramento de ano",
+    "peças mais poéticas"
+  ],
+  "evitar_para": [],
+  "formatos": [
+    "1080x1920"
+  ],
+  "duracao_s": {
+    "min": 15,
+    "max": 90,
+    "recomendada": 35
+  },
+  "fps": 24,
+  "lemo_base": [
+    "firefly-pointillism",
+    "one-line",
+    "flow-field"
+  ],
+  "motor": "canvas",
+  "status": "aprovado",
+  "miniatura": "miniatura.jpg",
+  "referencias": [
+    "referencia/painel-0.jpg",
+    "referencia/painel-1.jpg",
+    "referencia/painel-2.jpg"
+  ],
+  "som": "som.json",
+  "grao_mux": 0,
+  "codigo_painel": "OUSADA 03",
+  "familia": "ousada",
+  "ordem": 14,
+  "status_painel": "Ousada",
+  "formula": [
+    {
+      "slug": "firefly-pointillism",
+      "nome": "Pontilhismo de vaga-lumes",
+      "papel": "base: pontos de luz que nunca somem, só se reagrupam",
+      "descricao": "Milhares de pontos de luz que respiram no preto formam pessoas, bichos e palavras; nunca somem, se espalham e se reagrupam em outra coisa."
+    },
+    {
+      "slug": "one-line",
+      "nome": "Desenho de linha única",
+      "papel": "uma linha contínua que atravessa tudo",
+      "descricao": "Uma só linha de tinta que nunca sai do papel. As cenas não cortam: se transformam umas nas outras."
+    },
+    {
+      "slug": "flow-field",
+      "nome": "Linhas de vento (campo de fluxo)",
+      "papel": "o movimento coletivo como fluxo",
+      "descricao": "Um fluxo invisível (vento, corrente, trânsito) tornado visível em milhares de linhas finas gravadas em papel quente."
+    }
+  ],
+  "essencia": "Tela preta e milhares de pontos de luz. Cada ponto é uma pessoa; eles se espalham, voam e se reúnem em outra coisa: uma multidão, um plenário, uma palavra. Uma única linha atravessa o filme do “eu” ao “nós”.",
+  "uso": "Vídeo-manifesto sobre educação política, abertura de curso, encerramento de ano, peças mais poéticas.",
+  "dna": "Não há rosto, cor de partido nem símbolo: só gente como ponto de luz, todos do mesmo tamanho. É a imagem mais direta de igualdade política.",
+  "lbl": "Por que cabe na Escola",
+  "frames": [
+    {
+      "legenda": "Pontos dispersos",
+      "img": "referencia/painel-0.jpg"
+    },
+    {
+      "legenda": "Os pontos formam o plenário",
+      "img": "referencia/painel-1.jpg"
+    },
+    {
+      "legenda": "A linha única e o “nós”",
+      "img": "referencia/painel-2.jpg"
+    }
+  ],
+  "maturidade": "novo"
+}

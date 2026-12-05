@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Guia de uso · Vídeos EP</title>
+<link rel="icon" href="/ep-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Source+Code+Pro:wght@400;500&display=swap">
+<style>
+:root{
+  --azul:#25336F;--azul-2:#274B91;--ouro:#B7895A;--papel:#F5F1E6;
+  --fg:#1C1E2B;--muted:#5A6275;--line:#DCD6C8;--surface:#FFFFFF;--bg:#F5F1E6;--azul-soft:#E4E9F5;
+  --ok:#1F7A4D;--ok-soft:#E3F3EA;--warn:#8A5A12;--warn-soft:#F7ECD6;--bad:#B3261E;--bad-soft:#FBE7E5;
+  --sans:'Source Sans 3','Segoe UI',Arial,sans-serif;--serif:'Source Serif 4',Georgia,serif;--mono:'Source Code Pro',Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.6}
+a{color:var(--azul-2)}
+a:focus-visible{outline:3px solid var(--azul-2);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 24px 64px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:2px solid var(--azul)}
+.top img{height:56px;width:auto;display:block}
+.top nav{display:flex;gap:6px 14px;flex-wrap:wrap;font-weight:600}
+.top nav a{text-decoration:none}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:36px;align-items:start;margin-top:28px}
+@media (max-width:860px){.layout{grid-template-columns:1fr}.toc{position:static!important}}
+.toc{position:sticky;top:16px;font-size:15px;border-left:2px solid var(--line);padding-left:14px}
+.toc b{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.toc ol{margin:0;padding-left:18px;display:grid;gap:4px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4vw,42px);line-height:1.1;margin:0 0 10px;color:var(--azul);text-wrap:balance}
+h2{font-family:var(--serif);font-weight:600;font-size:26px;color:var(--azul);margin:44px 0 10px;scroll-margin-top:16px;text-wrap:balance}
+h3{font-size:18px;margin:22px 0 6px}
+p,li{max-width:70ch}
+.lede{font-size:19px;color:var(--muted);margin:0 0 8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:12px 0}
+.papeis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.papeis .card{margin:0}
+.papeis b{display:block;color:var(--azul);font-size:18px;margin-bottom:4px}
+.etapas{list-style:none;margin:12px 0;padding:0;display:grid;gap:10px;counter-reset:e}
+.etapas li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px 12px 58px;position:relative;max-width:none;counter-increment:e}
+.etapas li::before{content:counter(e);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--azul-soft);color:var(--azul);font-weight:700;display:grid;place-items:center}
+.etapas li.ap::before{background:var(--warn-soft);color:var(--warn)}
+.etapas b{color:var(--azul)}
+.quem{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-left:6px}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:1px 9px;background:var(--warn-soft);color:var(--warn)}
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.bom,.ruim{border-radius:10px;padding:14px 16px;border:1px solid var(--line);background:var(--surface)}
+.bom{border-left:4px solid var(--ok)}.ruim{border-left:4px solid var(--bad)}
+.bom b,.ruim b{display:block;margin-bottom:4px}
+.bom b{color:var(--ok)}.ruim b{color:var(--bad)}
+.exemplo{font-family:var(--mono);font-size:14.5px;white-space:pre-wrap;background:var(--papel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;line-height:1.55}
+.nota{border-left:3px solid var(--azul-2);background:var(--azul-soft);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0}
+.alerta{border-left:3px solid var(--bad);background:var(--bad-soft);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--muted)}
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 8px}
+code{font-family:var(--mono);font-size:.9em;background:var(--papel);padding:1px 5px;border-radius:4px}
+.check li{margin:4px 0}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:8px 0}
+summary{font-weight:700;cursor:pointer;color:var(--azul)}
+footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+</style>
+<!-- login único do portal -->
+<script src="/mutirao/vendor/supabase.js"></script>
+<script src="/mutirao/config.js"></script>
+<script src="/ep-auth.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/" aria-label="Serviços da Escola Exemplo — início"><img src="/ep-logo.svg" alt="Escola Exemplo"></a>
+  <nav aria-label="Vídeos EP"><a href="/videos/#novo">Pedir um vídeo</a><a href="/videos/">Pedidos</a><a href="/videos/#estilos">Estilos</a></nav>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="Neste guia"><b>Neste guia</b><ol>
+  <li><a href="#o-que-e">O que é</a></li>
+  <li><a href="#quem">Quem faz o quê</a></li>
+  <li><a href="#caminho">O caminho de um vídeo</a></li>
+  <li><a href="#briefing">Como escrever o briefing</a></li>
+  <li><a href="#estilo">Como escolher o estilo</a></li>
+  <li><a href="#aprovar">Como aprovar cada etapa</a></li>
+  <li><a href="#arquivos">Prazos e arquivos</a></li>
+  <li><a href="#regras">Regras que não mudam</a></li>
+  <li><a href="#problemas">Problemas comuns</a></li>
+</ol></nav>
+
+<main>
+<h1>Guia de uso dos Vídeos EP</h1>
+<p class="lede">Como pedir, acompanhar e aprovar um vídeo de divulgação feito com IA no portal de serviços da Escola.</p>
+
+<h2 id="o-que-e">1. O que é</h2>
+<p>O Vídeos EP faz vídeos curtos na vertical (para Reels e Stories) a partir de um briefing. A imagem é desenhada em código, num dos estilos visuais da Escola; a narração é feita com a voz Mariana, da ElevenLabs; a trilha e os efeitos são sintetizados no próprio computador, sem custo.</p>
+<p>A IA escreve o roteiro e confere cada fato em fonte oficial, mas <b>nada sai sem aprovação da equipe</b>: há cinco paradas para alguém revisar antes do vídeo final.</p>
+<div class="nota">O trabalho pesado roda num computador da Escola, o <b>operador</b>. Se ele estiver desligado, os pedidos ficam guardados e andam quando ele voltar. O topo da página de pedidos mostra se ele está ligado.</div>
+
+<h2 id="quem">2. Quem faz o quê</h2>
+<div class="papeis">
+  <div class="card"><b>Estagiário</b>Faz o pedido: escolhe o estilo, escreve o briefing, anexa o convite ou a fonte e lista os parceiros. Acompanha o andamento e baixa o vídeo pronto.</div>
+  <div class="card"><b>Revisor da equipe</b>Aprova cada parada ou pede ajuste: logos, fatos e locução, direção de voz, voz e prévia. Responde as perguntas da IA.</div>
+  <div class="card"><b>Operador (computador)</b>Prepara os logos, chama a IA, gera a voz, desenha o vídeo, faz a prévia e a versão final. Não precisa de ninguém na frente.</div>
+</div>
+<p>Para entrar, use o <b>mesmo e-mail e senha do Mutirão</b>. Cada pedido novo vira uma tarefa de autorização no Mutirão e só começa a rodar depois que o responsável autorizar.</p>
+
+<h2 id="caminho">3. O caminho de um vídeo</h2>
+<p>As etapas em amarelo esperam alguém da equipe aprovar. As outras correm sozinhas.</p>
+<ol class="etapas">
+  <li><b>Pedido</b><span class="quem">estagiário</span><br>Estilo, título, duração, briefing, fontes, anexos e parceiros.</li>
+  <li class="ap"><b>Logos de parceiros</b><span class="quem">operador · aprovação</span><br>O operador tira o fundo branco de cada logo e mostra uma prova sobre fundo claro e escuro. Se não houver parceiros, a etapa é pulada.</li>
+  <li class="ap"><b>Roteiro e fatos</b><span class="quem">IA · aprovação</span><br>A IA monta a tabela de fatos com as fontes, a locução (uma legenda por linha) e as perguntas que ficaram em aberto. Uns 5 a 10 minutos.</li>
+  <li class="ap"><b>Direção de voz</b><span class="quem">IA · aprovação</span><br>A IA marca onde a voz faz pausa, ganha peso ou se anima, com etiquetas que a ElevenLabs reconhece. 1 a 3 minutos.</li>
+  <li class="ap"><b>Voz</b><span class="quem">operador · aprovação</span><br>A ElevenLabs gera a narração. Ouça inteira antes de aprovar: esta é a etapa que gasta créditos.</li>
+  <li><b>Imagem</b><span class="quem">IA</span><br>A IA desenha o vídeo no estilo escolhido e confere os quadros. 20 a 40 minutos.</li>
+  <li class="ap"><b>Prévia</b><span class="quem">operador · aprovação</span><br>Versão em tamanho reduzido, com voz, trilha e efeitos. Poucos minutos.</li>
+  <li><b>Versão final</b><span class="quem">operador</span><br>1080×1920, legendas em .srt, capa e conferência automática de volume e duração.</li>
+  <li><b>Entregue</b><br>Baixe o vídeo, a legenda e a capa na página do pedido, <b>em até 24 horas</b>.</li>
+</ol>
+<p>Do pedido ao vídeo, conte com algo entre <b>1 e 2 horas</b> de máquina, mais o tempo que as aprovações levarem.</p>
+
+<h2 id="briefing">4. Como escrever o briefing</h2>
+<p>A IA só usa o que estiver no briefing, nos anexos e em páginas oficiais que ela consiga abrir. Tudo o que não tiver fonte fica fora do vídeo ou volta como pergunta.</p>
+<div class="duas">
+  <div class="bom"><b>Ajuda</b><ul>
+    <li>Dizer o objetivo: convidar, explicar, prestar contas.</li>
+    <li>Dizer para quem é: estudantes, professores, público geral.</li>
+    <li>Dizer a chamada final: inscrição, data, link.</li>
+    <li>Anexar o convite ou o post do evento (é a fonte de data, hora e local).</li>
+    <li>Colar o link oficial da lei ou da página da Câmara.</li>
+    <li>Escrever os nomes dos parceiros como devem aparecer.</li>
+  </ul></div>
+  <div class="ruim"><b>Atrapalha</b><ul>
+    <li>Data, horário ou local só no texto, sem anexo ou página oficial.</li>
+    <li>Pedir que a voz "seja" uma pessoa real.</li>
+    <li>Pedir fotos de pessoas, cores ou símbolos de partido.</li>
+    <li>Pedir muita informação para pouca duração.</li>
+    <li>Dizer "gratuito": eventos da Escola são sempre gratuitos e não precisa.</li>
+  </ul></div>
+</div>
+<h3>Exemplo</h3>
+<div class="exemplo">Objetivo: convidar para a aula aberta "Como ler o orçamento da cidade".
+Público: estudantes de ensino médio e professores da rede pública.
+O que precisa dizer: o que é o orçamento municipal (LOA), que a aula
+ensina a ler o documento, data, horário e local (estão no convite anexo).
+Chamada final: inscrições pelo link da bio.
+Tom: convidativo, sem exagero.</div>
+<p><b>Duração:</b> conte umas 2,5 palavras por segundo de narração e deixe 3 segundos para a assinatura. Um vídeo de 30 segundos comporta umas 65 palavras, ou seja, umas 4 ou 5 frases curtas.</p>
+
+<h2 id="estilo">5. Como escolher o estilo</h2>
+<p>A página <a href="/videos/#estilos">Estilos</a> mostra os 20 estilos com três quadros de exemplo, a fórmula de cada um e para que serve.</p>
+<ul>
+  <li><b>Família Escola Exemplo</b> (MIX 01 a 12): seguem o mesmo DNA do Riso-Dossiê, com papel creme, azul, amarelo e coral, folha numerada, marca-texto e carimbo. São a escolha segura para quase tudo.</li>
+  <li><b>Fora da caixa</b> (OUSADA 01 a 08): visuais mais livres, para públicos e temas específicos. Mantêm só o essencial: neutralidade, fonte visível, hemiciclo e a mesma assinatura final.</li>
+  <li><span class="tag">novo · ainda sem vídeo</span> quer dizer que o estilo ainda não rendeu um vídeo. Funciona, mas conte com uma rodada de ajuste a mais na prévia. Os marcados como <b>já usado em vídeo</b> são os mais previsíveis.</li>
+  <li>O <b>Cordel da Democracia</b> narra em versos. A rima nunca muda um fato; datas e locais vão em cartela, não em verso.</li>
+</ul>
+
+<h2 id="aprovar">6. Como aprovar cada etapa</h2>
+<p>Em toda parada você aprova ou pede ajuste. Nas etapas de texto (roteiro e direção de voz), há três jeitos de corrigir, que podem ser usados juntos:</p>
+<ul>
+  <li><b>Editar direto nas linhas.</b> Clique na linha e reescreva. Os botões <b>+</b> e <b>×</b> ao lado inserem uma linha abaixo ou apagam a linha. O que você mudar fica em amarelo; "Desfazer minhas edições" volta ao texto da IA.</li>
+  <li><b>Responder as perguntas da IA</b>, no campo abaixo de cada uma.</li>
+  <li><b>Escrever um pedido</b> no campo "Pedir revisão à IA", para o que não dá para fazer editando uma linha (encurtar, mudar a ordem, mudar o tom).</li>
+</ul>
+<p>Depois, escolha:</p>
+<ul>
+  <li><b>Aprovar com as minhas edições:</b> quando o que está na tela já está bom. As suas edições valem como estão e o vídeo segue. Não precisa explicar o que mudou.</li>
+  <li><b>Enviar para a IA revisar:</b> quando você respondeu perguntas ou quer que a IA ajuste mais coisas. Ela recebe sozinha a lista das linhas que você mudou, mantém as suas edições e atualiza a tabela de fatos. Leva alguns minutos.</li>
+</ul>
+<h3>Mudar o texto depois de ter avançado</h3>
+<p>Ouviu a voz ou viu a prévia e percebeu uma informação errada? Não precisa fazer um pedido novo:</p>
+<ul>
+  <li><b>Na etapa de voz:</b> o texto da voz aparece embaixo do áudio. Edite a linha (texto, pronúncia depois de "||" ou etiqueta) e clique em <b>Gerar a voz de novo com as minhas edições</b>.</li>
+  <li><b>Em qualquer etapa depois da direção de voz:</b> abra <b>Mudar o texto, a direção de voz ou refazer o vídeo</b>, no alto da página do pedido, e escolha <b>Reabrir o roteiro</b> (para mudar informação, frase ou ordem) ou <b>Reabrir a direção de voz</b> (para mudar uma palavra, a pronúncia ou o jeito de falar). Faça as mudanças e aprove de novo: as etapas seguintes são refeitas. Se o vídeo já tinha sido desenhado, ele é ajustado à nova voz.</li>
+  <li><b>Na prévia ou depois:</b> se o desenho ficou ruim (fora de sincronia, feio, confuso), use <b>Refazer o vídeo do zero</b>, no mesmo quadro. O roteiro e a voz aprovados ficam; só o desenho é refeito.</li>
+</ul>
+<p>Nas outras paradas (logos, prévia), descreva o ajuste no campo de texto. A etapa de logos não usa IA: ela só reprocessa os arquivos. Para trocar um logo ruim, use <b>Trocar ou acrescentar logo de parceiro</b>, no alto da página do pedido (veja abaixo).</p>
+
+<h3>Logos de parceiros</h3>
+<ul class="check">
+  <li>Nenhum logo com sobra de fundo branco.</li>
+  <li>Todos legíveis no tamanho da prova. "Usar pequeno" quer dizer arquivo fraco; "escrever o nome" troca um logo ilegível pelo nome em texto.</li>
+  <li>Na coluna azul da prova, o logo precisa aparecer inteiro e legível, sem caixa branca. Se não aparecer, peça ao parceiro a versão para fundo escuro (letras brancas).</li>
+  <li>Se o arquivo enviado for ruim, peça o logo em melhor qualidade ao parceiro antes de aprovar.</li>
+</ul>
+<p><b>Fundo da régua de logos.</b> No pedido (item 7) e depois em <b>Logos e fundo da assinatura final</b>, no alto da página do pedido, escolha se a assinatura do fim tem fundo <b>claro</b>, <b>escuro</b> ou se <b>o estilo decide</b>. A escolha define quais versões entram: no claro, os logos coloridos da Câmara e da Escola e a versão para fundo claro dos parceiros; no escuro, os logos em branco e a versão para fundo escuro. Se um parceiro não tiver a versão para o fundo escolhido, o relatório dos logos avisa e o logo entra com uma caixa atrás. Mudar o fundo da prévia em diante refaz só a assinatura.</p>
+<p><b>Logo da Prefeitura de São Paulo.</b> Nunca entra por padrão. No pedido (item 8) ou na mesma caixa do alto da página, escolha <b>Incluir junto com os parceiros</b> ou <b>Só a Prefeitura</b>. A segunda opção serve, por exemplo, para um evento com uma secretaria municipal em que a assinatura deve mostrar só a Prefeitura: a secretaria não aparece na assinatura, nem logo nem nome, mas a voz e a tela podem citá-la. A versão do logo (colorida para fundo claro ou com letras brancas para fundo escuro) segue o fundo escolhido.</p>
+<p><b>Trocar um logo em qualquer etapa.</b> No alto da página do pedido, abra <b>Logos e fundo da assinatura final</b>, vá a “Trocar ou acrescentar logo de parceiro”, escolha o parceiro (ou escreva o nome de um novo) e envie o arquivo. Há dois campos: <b>logo para fundo claro</b> e <b>logo para fundo escuro</b>; mande os dois quando o parceiro tiver as duas versões. Até o vídeo ser desenhado, o logo novo só substitui o anterior. Da prévia em diante, a IA troca só os logos no vídeo (10 a 30 minutos) e sai uma prévia nova para aprovar. O arquivo antigo fica guardado no computador do operador.</p>
+
+<h3>Roteiro e fatos</h3>
+<ul class="check">
+  <li>Cada afirmação tem fonte. <b>Conferido</b> = fonte oficial; <b>só no convite</b> = dado do próprio evento; <b>sem fonte</b> = não pode ir para o vídeo.</li>
+  <li>Responda as <b>perguntas da IA</b> no campo de cada uma e use "Enviar para a IA revisar". Sem resposta, o dado fica de fora. Um dado do próprio evento informado por você (ano, horário, local) passa a valer como fonte.</li>
+  <li>O número ao lado de cada linha é a contagem de caracteres: acima de 45, a legenda fica longa demais.</li>
+  <li>Para a voz pronunciar diferente do que aparece na legenda, escreva "texto || fala". Ex.: <code>OSCs || ó-ésse-cês</code>.</li>
+</ul>
+
+<h3>Direção de voz</h3>
+<ul class="check">
+  <li>Etiquetas em <b>roxo</b> são reconhecidas pela ElevenLabs. Em <b>vermelho</b>, não são, e a voz poderia lê-las em voz alta. O botão de aprovar não funciona enquanto houver vermelho.</li>
+  <li>"texto || fala": na tela aparece o texto; a voz lê a fala. Serve para números, horários e siglas ("14h || às quatorze horas").</li>
+</ul>
+
+<h3>Voz</h3>
+<ul class="check">
+  <li>Ouça inteira. Confira nomes, siglas e números, e se a última palavra não saiu cortada.</li>
+  <li>Se a voz leu uma etiqueta ou pronunciou algo errado, peça ajuste dizendo a linha.</li>
+</ul>
+
+<h3>Prévia</h3>
+<ul class="check">
+  <li>Assista com som. A legenda acompanha a voz?</li>
+  <li>Algum dado na tela que não estava no roteiro aprovado?</li>
+  <li>Logos legíveis, sem fundo branco, e a assinatura completa no fim?</li>
+  <li>Para pedir ajuste, diga o segundo e o que mudar: "aos 12 s, a folha troca antes de a frase acabar".</li>
+</ul>
+
+<h2 id="arquivos">7. Prazos e arquivos</h2>
+<div class="alerta"><b>Baixe o vídeo final em até 24 horas.</b> Para não lotar o servidor, os arquivos de cada pedido saem de lá 24 horas depois da última atualização.</div>
+<ul>
+  <li>Depois disso, a página do pedido mostra o botão <b>Gerar os links de novo</b>. O operador publica tudo outra vez a partir da cópia guardada no computador, e o prazo recomeça.</li>
+  <li>O servidor aceita arquivos de até 50 MB. Vídeos mais longos (perto de 2 minutos ou mais) vão para o portal numa <b>cópia leve</b>, com a mesma resolução e taxa de bits menor. A conferência do pedido avisa quando isso acontece. O original, em qualidade máxima, fica no computador do operador; peça a quem cuida dele.</li>
+  <li>Os logos e anexos que você envia saem do servidor assim que o operador os baixa. A cópia fica com ele.</li>
+</ul>
+<div class="tbl"><table>
+  <thead><tr><th>Arquivo</th><th>O que é</th></tr></thead>
+  <tbody>
+    <tr><td><code>&lt;nome&gt;.mp4</code></td><td>Vídeo final, 1080×1920, volume no padrão das redes (−14 LUFS)</td></tr>
+    <tr><td><code>&lt;nome&gt;.srt</code></td><td>Legendas, para subir junto no Instagram ou no YouTube</td></tr>
+    <tr><td><code>capa.jpg</code></td><td>Quadro para a capa do post</td></tr>
+    <tr><td><code>conferencia.txt</code></td><td>Duração, volume, trechos pretos e tamanho, conferidos automaticamente</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="regras">8. Regras que não mudam</h2>
+<p>Valem para todos os estilos e a IA segue sozinha, mas a revisão é a última barreira:</p>
+<ul>
+  <li>Só fatos com fonte; textos de lei com até umas 14 palavras e a grafia da fonte.</li>
+  <li>Nenhuma cor, símbolo ou gesto de partido; nenhum rosto de político; nenhuma foto de pessoa.</li>
+  <li>Voz sintética nunca se passa por pessoa real.</li>
+  <li>Linguagem para público adulto, sem celebração institucional.</li>
+  <li>Assinatura final com as marcas oficiais da Câmara e da Escola, conforme o manual de identidade visual.</li>
+</ul>
+
+<h2 id="problemas">9. Problemas comuns</h2>
+<details><summary>O pedido está parado em "Na fila"</summary><p>O operador está desligado ou ocupado com outro pedido. O topo da página mostra "operador ligado" ou "operador desligado". Fale com quem cuida do computador.</p></details>
+<details><summary>Apareceu "Erro em …"</summary><p>A mensagem do erro aparece na etapa. Clique em <b>Tentar de novo</b>. Se o erro se repetir, mande a mensagem a quem cuida do operador.</p></details>
+<details><summary>A IA fez perguntas no roteiro</summary><p>Responda no campo abaixo de cada pergunta e clique em <b>Enviar para a IA revisar</b>. A IA refaz o roteiro com as respostas e mantém as linhas que você já editou.</p></details>
+<details><summary>Não consigo aprovar a direção de voz</summary><p>Há etiqueta em vermelho. Corrija a linha direto na tela (apague a etiqueta ou troque por uma reconhecida) ou peça ajuste.</p></details>
+<details><summary>O vídeo saiu, mas os links não abrem</summary><p>Passaram as 24 horas. Clique em <b>Gerar os links de novo</b> no alto da página do pedido e espere um minuto.</p></details>
+<details><summary>Quero mudar algo depois da versão final</summary><p>Use <b>Mudar o texto, a direção de voz ou refazer o vídeo</b>, no alto da página do pedido. Para mudar o estilo ou o tema, faça um pedido novo.</p></details>
+
+<footer>Vídeos EP · Escola Exemplo · Câmara Exemplo · guia da versão de teste, novembro de 2026</footer>
+</main>
+</div>
+</div>
+</body>
+</html>

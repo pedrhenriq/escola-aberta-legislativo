@@ -1,0 +1,35 @@
+# Segredos e ambiente. Nunca versionar valores reais.
+.env
+.env.*
+!.env.example
+!.env.exemplo
+*.env
+!*.env.example
+operador.env
+*credentials*.json
+*service-account*.json
+*.pem
+*.p12
+*.pfx
+*.key
+
+# Dependências e saídas de build
+node_modules/
+dist/
+build/
+.next/
+out/
+coverage/
+__pycache__/
+*.pyc
+.netlify/
+
+# Dados locais, dumps e mídia de usuário
+*.log
+*.bak
+*.sqlite
+*.sql.gz
+*.dump
+*.mp4
+*.wav
+.DS_Store

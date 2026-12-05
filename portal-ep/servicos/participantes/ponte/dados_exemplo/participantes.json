@@ -1,0 +1,1628 @@
+{
+ "_aviso": "DADOS FICTÍCIOS para teste",
+ "data": [
+  {
+   "id": 50001,
+   "event_id": 2911001,
+   "order_id": 80001,
+   "first_name": "Carla",
+   "last_name": "Menezes",
+   "email": "carla.menezes@exemplo.com",
+   "ticket_number": "T50001",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": true,
+     "check_in_date": "2025-03-10 19:00:00"
+    }
+   ],
+   "ticket_created_at": "2025-03-10 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0001"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Estudante"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "E-mail da Escola"
+    }
+   ]
+  },
+  {
+   "id": 50002,
+   "event_id": 2911001,
+   "order_id": 80002,
+   "first_name": "Gabriela",
+   "last_name": "Prado",
+   "email": "gabi.prado@exemplo.com",
+   "ticket_number": "T50002",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": true,
+     "check_in_date": "2025-03-10 19:00:00"
+    }
+   ],
+   "ticket_created_at": "2025-03-10 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0002"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Professora"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Instagram"
+    }
+   ]
+  },
+  {
+   "id": 50003,
+   "event_id": 2911001,
+   "order_id": 80003,
+   "first_name": "Ana",
+   "last_name": "Ribeiro Lopes",
+   "email": "ana.ribeiro@exemplo.com",
+   "ticket_number": "T50003",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": true,
+     "check_in_date": "2025-03-10 19:00:00"
+    }
+   ],
+   "ticket_created_at": "2025-03-10 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0003"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Professora"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Instagram"
+    }
+   ]
+  },
+  {
+   "id": 50004,
+   "event_id": 2911001,
+   "order_id": 80004,
+   "first_name": "Heitor",
+   "last_name": "Lima",
+   "email": "heitor.lima@exemplo.com",
+   "ticket_number": "T50004",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": false,
+     "check_in_date": null
+    }
+   ],
+   "ticket_created_at": "2025-03-10 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0004"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Estudante"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Instagram"
+    }
+   ]
+  },
+  {
+   "id": 50005,
+   "event_id": 2911001,
+   "order_id": 80005,
+   "first_name": "Elaine",
+   "last_name": "Souza",
+   "email": "elaine.souza@exemplo.com",
+   "ticket_number": "T50005",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": false,
+     "check_in_date": null
+    }
+   ],
+   "ticket_created_at": "2025-03-10 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0005"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Conselheira tutelar"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Instagram"
+    }
+   ]
+  },
+  {
+   "id": 50006,
+   "event_id": 2911002,
+   "order_id": 80006,
+   "first_name": "João",
+   "last_name": "Pereira",
+   "email": "joao.pereira@exemplo.com",
+   "ticket_number": "T50006",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": true,
+     "check_in_date": "2025-05-22 18:30:00"
+    }
+   ],
+   "ticket_created_at": "2025-05-22 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0006"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Servidor público"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Instagram"
+    }
+   ]
+  },
+  {
+   "id": 50007,
+   "event_id": 2911002,
+   "order_id": 80007,
+   "first_name": "Gabriela",
+   "last_name": "Prado",
+   "email": "gabi.prado@exemplo.com",
+   "ticket_number": "T50007",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": true,
+     "check_in_date": "2025-05-22 18:30:00"
+    }
+   ],
+   "ticket_created_at": "2025-05-22 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0007"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Professora"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "E-mail da Escola"
+    }
+   ]
+  },
+  {
+   "id": 50008,
+   "event_id": 2911002,
+   "order_id": 80008,
+   "first_name": "Ana",
+   "last_name": "Ribeiro Lopes",
+   "email": "ana.ribeiro@exemplo.com",
+   "ticket_number": "T50008",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": true,
+     "check_in_date": "2025-05-22 18:30:00"
+    }
+   ],
+   "ticket_created_at": "2025-05-22 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0008"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Professora"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "E-mail da Escola"
+    }
+   ]
+  },
+  {
+   "id": 50009,
+   "event_id": 2911002,
+   "order_id": 80009,
+   "first_name": "Bruno",
+   "last_name": "Takahashi",
+   "email": "bruno.t@exemplo.com",
+   "ticket_number": "T50009",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": true,
+     "check_in_date": "2025-05-22 18:30:00"
+    }
+   ],
+   "ticket_created_at": "2025-05-22 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0009"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Servidor público"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Instagram"
+    }
+   ]
+  },
+  {
+   "id": 50010,
+   "event_id": 2911002,
+   "order_id": 80010,
+   "first_name": "Heitor",
+   "last_name": "Lima",
+   "email": "heitor.lima@exemplo.com",
+   "ticket_number": "T50010",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": true,
+     "check_in_date": "2025-05-22 18:30:00"
+    }
+   ],
+   "ticket_created_at": "2025-05-22 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0010"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Estudante"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Site da Câmara"
+    }
+   ]
+  },
+  {
+   "id": 50011,
+   "event_id": 2911002,
+   "order_id": 80011,
+   "first_name": "Elaine",
+   "last_name": "Souza",
+   "email": "elaine.souza@exemplo.com",
+   "ticket_number": "T50011",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": false,
+     "check_in_date": null
+    }
+   ],
+   "ticket_created_at": "2025-05-22 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0011"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Conselheira tutelar"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Site da Câmara"
+    }
+   ]
+  },
+  {
+   "id": 50012,
+   "event_id": 2911002,
+   "order_id": 80012,
+   "first_name": "Isabela",
+   "last_name": "Rocha",
+   "email": "isa.rocha@exemplo.com",
+   "ticket_number": "T50012",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": false,
+     "check_in_date": null
+    }
+   ],
+   "ticket_created_at": "2025-05-22 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0012"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Jornalista"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Site da Câmara"
+    }
+   ]
+  },
+  {
+   "id": 50013,
+   "event_id": 2911003,
+   "order_id": 80013,
+   "first_name": "Heitor",
+   "last_name": "Lima",
+   "email": "heitor.lima@exemplo.com",
+   "ticket_number": "T50013",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": true,
+     "check_in_date": "2025-08-04 19:00:00"
+    }
+   ],
+   "ticket_created_at": "2025-08-04 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0013"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Estudante"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Indicação"
+    }
+   ]
+  },
+  {
+   "id": 50014,
+   "event_id": 2911003,
+   "order_id": 80014,
+   "first_name": "Fábio",
+   "last_name": "Oliveira",
+   "email": "fabio.oli@exemplo.com",
+   "ticket_number": "T50014",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": false,
+     "check_in_date": null
+    }
+   ],
+   "ticket_created_at": "2025-08-04 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0014"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Liderança comunitária"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Indicação"
+    }
+   ]
+  },
+  {
+   "id": 50015,
+   "event_id": 2911003,
+   "order_id": 80015,
+   "first_name": "Elaine",
+   "last_name": "Souza",
+   "email": "elaine.souza@exemplo.com",
+   "ticket_number": "T50015",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": true,
+     "check_in_date": "2025-08-04 19:00:00"
+    }
+   ],
+   "ticket_created_at": "2025-08-04 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0015"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Conselheira tutelar"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Site da Câmara"
+    }
+   ]
+  },
+  {
+   "id": 50016,
+   "event_id": 2911003,
+   "order_id": 80016,
+   "first_name": "Bruno",
+   "last_name": "Takahashi",
+   "email": "bruno.t@exemplo.com",
+   "ticket_number": "T50016",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": true,
+     "check_in_date": "2025-08-04 19:00:00"
+    }
+   ],
+   "ticket_created_at": "2025-08-04 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0016"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Servidor público"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Site da Câmara"
+    }
+   ]
+  },
+  {
+   "id": 50017,
+   "event_id": 2911003,
+   "order_id": 80017,
+   "first_name": "Gabriela",
+   "last_name": "Prado",
+   "email": "gabi.prado@exemplo.com",
+   "ticket_number": "T50017",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": false,
+     "check_in_date": null
+    }
+   ],
+   "ticket_created_at": "2025-08-04 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0017"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Professora"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Instagram"
+    }
+   ]
+  },
+  {
+   "id": 50018,
+   "event_id": 2911003,
+   "order_id": 80018,
+   "first_name": "Isabela",
+   "last_name": "Rocha",
+   "email": "isa.rocha@exemplo.com",
+   "ticket_number": "T50018",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": false,
+     "check_in_date": null
+    }
+   ],
+   "ticket_created_at": "2025-08-04 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0018"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Jornalista"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Indicação"
+    }
+   ]
+  },
+  {
+   "id": 50019,
+   "event_id": 2911003,
+   "order_id": 80019,
+   "first_name": "Ana",
+   "last_name": "Ribeiro Lopes",
+   "email": "ana.ribeiro@exemplo.com",
+   "ticket_number": "T50019",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": true,
+     "check_in_date": "2025-08-04 19:00:00"
+    }
+   ],
+   "ticket_created_at": "2025-08-04 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0019"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Professora"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Site da Câmara"
+    }
+   ]
+  },
+  {
+   "id": 50020,
+   "event_id": 2911004,
+   "order_id": 80020,
+   "first_name": "Heitor",
+   "last_name": "Lima",
+   "email": "heitor.lima@exemplo.com",
+   "ticket_number": "T50020",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": false,
+     "check_in_date": null
+    }
+   ],
+   "ticket_created_at": "2025-10-16 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0020"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Estudante"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Indicação"
+    }
+   ]
+  },
+  {
+   "id": 50021,
+   "event_id": 2911004,
+   "order_id": 80021,
+   "first_name": "Bruno",
+   "last_name": "Takahashi",
+   "email": "bruno.t@exemplo.com",
+   "ticket_number": "T50021",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": false,
+     "check_in_date": null
+    }
+   ],
+   "ticket_created_at": "2025-10-16 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0021"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Servidor público"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Site da Câmara"
+    }
+   ]
+  },
+  {
+   "id": 50022,
+   "event_id": 2911004,
+   "order_id": 80022,
+   "first_name": "Isabela",
+   "last_name": "Rocha",
+   "email": "isa.rocha@exemplo.com",
+   "ticket_number": "T50022",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": true,
+     "check_in_date": "2025-10-16 09:00:00"
+    }
+   ],
+   "ticket_created_at": "2025-10-16 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0022"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Jornalista"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Indicação"
+    }
+   ]
+  },
+  {
+   "id": 50023,
+   "event_id": 2911004,
+   "order_id": 80023,
+   "first_name": "Carla",
+   "last_name": "Menezes",
+   "email": "carla.menezes@exemplo.com",
+   "ticket_number": "T50023",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": true,
+     "check_in_date": "2025-10-16 09:00:00"
+    }
+   ],
+   "ticket_created_at": "2025-10-16 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0023"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Estudante"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "E-mail da Escola"
+    }
+   ]
+  },
+  {
+   "id": 50024,
+   "event_id": 2911004,
+   "order_id": 80024,
+   "first_name": "Diego",
+   "last_name": "Alves Nunes",
+   "email": "diego.nunes@exemplo.com",
+   "ticket_number": "T50024",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": true,
+     "check_in_date": "2025-10-16 09:00:00"
+    }
+   ],
+   "ticket_created_at": "2025-10-16 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0024"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Assessor parlamentar"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "E-mail da Escola"
+    }
+   ]
+  },
+  {
+   "id": 50025,
+   "event_id": 2911004,
+   "order_id": 80025,
+   "first_name": "Ana",
+   "last_name": "Ribeiro Lopes",
+   "email": "ana.ribeiro@exemplo.com",
+   "ticket_number": "T50025",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": false,
+     "check_in_date": null
+    }
+   ],
+   "ticket_created_at": "2025-10-16 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0025"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Professora"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "E-mail da Escola"
+    }
+   ]
+  },
+  {
+   "id": 50026,
+   "event_id": 2911004,
+   "order_id": 80026,
+   "first_name": "Elaine",
+   "last_name": "Souza",
+   "email": "elaine.souza@exemplo.com",
+   "ticket_number": "T50026",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": false,
+     "check_in_date": null
+    }
+   ],
+   "ticket_created_at": "2025-10-16 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0026"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Conselheira tutelar"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Site da Câmara"
+    }
+   ]
+  },
+  {
+   "id": 50027,
+   "event_id": 2911005,
+   "order_id": 80027,
+   "first_name": "Heitor",
+   "last_name": "Lima",
+   "email": "heitor.lima@exemplo.com",
+   "ticket_number": "T50027",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": true,
+     "check_in_date": "2026-03-14 09:00:00"
+    }
+   ],
+   "ticket_created_at": "2026-03-14 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0027"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Estudante"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Site da Câmara"
+    }
+   ]
+  },
+  {
+   "id": 50028,
+   "event_id": 2911005,
+   "order_id": 80028,
+   "first_name": "Bruno",
+   "last_name": "Takahashi",
+   "email": "bruno.t@exemplo.com",
+   "ticket_number": "T50028",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": false,
+     "check_in_date": null
+    }
+   ],
+   "ticket_created_at": "2026-03-14 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0028"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Servidor público"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Indicação"
+    }
+   ]
+  },
+  {
+   "id": 50029,
+   "event_id": 2911005,
+   "order_id": 80029,
+   "first_name": "Carla",
+   "last_name": "Menezes",
+   "email": "carla.menezes@exemplo.com",
+   "ticket_number": "T50029",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": false,
+     "check_in_date": null
+    }
+   ],
+   "ticket_created_at": "2026-03-14 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0029"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Estudante"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Indicação"
+    }
+   ]
+  },
+  {
+   "id": 50030,
+   "event_id": 2911005,
+   "order_id": 80030,
+   "first_name": "Diego",
+   "last_name": "Alves Nunes",
+   "email": "diego.nunes@exemplo.com",
+   "ticket_number": "T50030",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": false,
+     "check_in_date": null
+    }
+   ],
+   "ticket_created_at": "2026-03-14 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0030"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Assessor parlamentar"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Site da Câmara"
+    }
+   ]
+  },
+  {
+   "id": 50031,
+   "event_id": 2911005,
+   "order_id": 80031,
+   "first_name": "Gabriela",
+   "last_name": "Prado",
+   "email": "gabi.prado@exemplo.com",
+   "ticket_number": "T50031",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": false,
+     "check_in_date": null
+    }
+   ],
+   "ticket_created_at": "2026-03-14 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0031"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Professora"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "E-mail da Escola"
+    }
+   ]
+  },
+  {
+   "id": 50032,
+   "event_id": 2911005,
+   "order_id": 80032,
+   "first_name": "Elaine",
+   "last_name": "Souza",
+   "email": "elaine.souza@exemplo.com",
+   "ticket_number": "T50032",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": true,
+     "check_in_date": "2026-03-14 09:00:00"
+    }
+   ],
+   "ticket_created_at": "2026-03-14 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0032"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Conselheira tutelar"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "E-mail da Escola"
+    }
+   ]
+  },
+  {
+   "id": 50033,
+   "event_id": 2911006,
+   "order_id": 80033,
+   "first_name": "Heitor",
+   "last_name": "Lima",
+   "email": "heitor.lima@exemplo.com",
+   "ticket_number": "T50033",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": true,
+     "check_in_date": "2026-06-02 19:00:00"
+    }
+   ],
+   "ticket_created_at": "2026-06-02 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0033"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Estudante"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Indicação"
+    }
+   ]
+  },
+  {
+   "id": 50034,
+   "event_id": 2911006,
+   "order_id": 80034,
+   "first_name": "Carla",
+   "last_name": "Menezes",
+   "email": "carla.menezes@exemplo.com",
+   "ticket_number": "T50034",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": true,
+     "check_in_date": "2026-06-02 19:00:00"
+    }
+   ],
+   "ticket_created_at": "2026-06-02 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0034"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Estudante"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "E-mail da Escola"
+    }
+   ]
+  },
+  {
+   "id": 50035,
+   "event_id": 2911006,
+   "order_id": 80035,
+   "first_name": "Elaine",
+   "last_name": "Souza",
+   "email": "elaine.souza@exemplo.com",
+   "ticket_number": "T50035",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": false,
+     "check_in_date": null
+    }
+   ],
+   "ticket_created_at": "2026-06-02 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0035"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Conselheira tutelar"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Instagram"
+    }
+   ]
+  },
+  {
+   "id": 50036,
+   "event_id": 2911007,
+   "order_id": 80036,
+   "first_name": "Isabela",
+   "last_name": "Rocha",
+   "email": "isa.rocha@exemplo.com",
+   "ticket_number": "T50036",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": true,
+     "check_in_date": "2026-09-18 18:00:00"
+    }
+   ],
+   "ticket_created_at": "2026-09-18 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0036"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Jornalista"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "E-mail da Escola"
+    }
+   ]
+  },
+  {
+   "id": 50037,
+   "event_id": 2911007,
+   "order_id": 80037,
+   "first_name": "Gabriela",
+   "last_name": "Prado",
+   "email": "gabi.prado@exemplo.com",
+   "ticket_number": "T50037",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": true,
+     "check_in_date": "2026-09-18 18:00:00"
+    }
+   ],
+   "ticket_created_at": "2026-09-18 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0037"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Professora"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "E-mail da Escola"
+    }
+   ]
+  },
+  {
+   "id": 50038,
+   "event_id": 2911007,
+   "order_id": 80038,
+   "first_name": "João",
+   "last_name": "Pereira",
+   "email": "joao.pereira@exemplo.com",
+   "ticket_number": "T50038",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": true,
+     "check_in_date": "2026-09-18 18:00:00"
+    }
+   ],
+   "ticket_created_at": "2026-09-18 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0038"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Servidor público"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Instagram"
+    }
+   ]
+  },
+  {
+   "id": 50039,
+   "event_id": 2911007,
+   "order_id": 80039,
+   "first_name": "Diego",
+   "last_name": "Alves Nunes",
+   "email": "diego.nunes@exemplo.com",
+   "ticket_number": "T50039",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": true,
+     "check_in_date": "2026-09-18 18:00:00"
+    }
+   ],
+   "ticket_created_at": "2026-09-18 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0039"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Assessor parlamentar"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Instagram"
+    }
+   ]
+  },
+  {
+   "id": 50040,
+   "event_id": 2911007,
+   "order_id": 80040,
+   "first_name": "Heitor",
+   "last_name": "Lima",
+   "email": "heitor.lima@exemplo.com",
+   "ticket_number": "T50040",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": false,
+     "check_in_date": null
+    }
+   ],
+   "ticket_created_at": "2026-09-18 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0040"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Estudante"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Instagram"
+    }
+   ]
+  },
+  {
+   "id": 50041,
+   "event_id": 2911007,
+   "order_id": 80041,
+   "first_name": "Ana",
+   "last_name": "Ribeiro Lopes",
+   "email": "ana.ribeiro@exemplo.com",
+   "ticket_number": "T50041",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": true,
+     "check_in_date": "2026-09-18 18:00:00"
+    }
+   ],
+   "ticket_created_at": "2026-09-18 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0041"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Professora"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Site da Câmara"
+    }
+   ]
+  },
+  {
+   "id": 50042,
+   "event_id": 2911008,
+   "order_id": 80042,
+   "first_name": "Elaine",
+   "last_name": "Souza",
+   "email": "elaine.souza@exemplo.com",
+   "ticket_number": "T50042",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": false,
+     "check_in_date": null
+    }
+   ],
+   "ticket_created_at": "2026-11-24 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0042"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Conselheira tutelar"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Site da Câmara"
+    }
+   ]
+  },
+  {
+   "id": 50043,
+   "event_id": 2911008,
+   "order_id": 80043,
+   "first_name": "Fábio",
+   "last_name": "Oliveira",
+   "email": "fabio.oli@exemplo.com",
+   "ticket_number": "T50043",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": false,
+     "check_in_date": null
+    }
+   ],
+   "ticket_created_at": "2026-11-24 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0043"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Liderança comunitária"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Site da Câmara"
+    }
+   ]
+  },
+  {
+   "id": 50044,
+   "event_id": 2911008,
+   "order_id": 80044,
+   "first_name": "Isabela",
+   "last_name": "Rocha",
+   "email": "isa.rocha@exemplo.com",
+   "ticket_number": "T50044",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": false,
+     "check_in_date": null
+    }
+   ],
+   "ticket_created_at": "2026-11-24 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0044"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Jornalista"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Indicação"
+    }
+   ]
+  },
+  {
+   "id": 50045,
+   "event_id": 2911008,
+   "order_id": 80045,
+   "first_name": "Diego",
+   "last_name": "Alves Nunes",
+   "email": "diego.nunes@exemplo.com",
+   "ticket_number": "T50045",
+   "ticket_name": "Inscrição gratuita",
+   "sale_price": 0,
+   "checkin": [
+    {
+     "id": 1,
+     "check_in": false,
+     "check_in_date": null
+    }
+   ],
+   "ticket_created_at": "2026-11-24 10:00:00",
+   "custom_form": [
+    {
+     "id": 1,
+     "name": "Telefone (WhatsApp)",
+     "value": "(11) 90000-0045"
+    },
+    {
+     "id": 2,
+     "name": "Ocupação",
+     "value": "Assessor parlamentar"
+    },
+    {
+     "id": 3,
+     "name": "Como soube do evento?",
+     "value": "Instagram"
+    }
+   ]
+  }
+ ],
+ "pagination": {
+  "has_next": false
+ }
+}

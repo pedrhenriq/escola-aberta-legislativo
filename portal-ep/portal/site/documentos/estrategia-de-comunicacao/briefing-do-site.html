@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefing do site (v0.2) — Escola Exemplo</title>
+<link rel="stylesheet" href="styles.css">
+<!-- login único do portal -->
+<script src="/mutirao/vendor/supabase.js"></script>
+<script src="/mutirao/config.js"></script>
+<script src="/ep-auth.js"></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Ir para o conteúdo principal</a>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="/" class="brand">
+      Escola Exemplo
+      <small>Câmara Exemplo</small>
+    </a>
+    <div class="doc-meta">Comunicação institucional · v0.2</div>
+  </div>
+</header>
+
+<nav class="doc-nav" aria-label="Documentos da comunicação institucional">
+  <div class="doc-nav-inner">
+    <span class="doc-nav-label">Documentos</span>
+    <a href="./">1 · Documento estratégico</a><a href="manual-operacional.html">2 · Manual operacional</a><a href="briefing-do-site.html" class="current">3 · Briefing do site</a>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="cover">
+    <div class="cover-eyebrow">Versão 0.2 · outubro de 2026 · documento 3 de 3 · uso interno</div>
+    <h1>Briefing do site da <em>Escola Exemplo</em></h1>
+    <p class="cover-subtitle">Função, arquitetura, home, modelos de página, requisitos técnicos e de gestão de cursos, conteúdo e mudanças sobre a proposta em homologação.</p>
+    <dl class="cover-meta">
+      <div><dt>Destinatário</dt><dd>Diretoria de Comunicação Externa (DCE), responsável pelo desenvolvimento do site</dd></div>
+      <div><dt>Responsável</dt><dd>Admin Exemplo, Coordenador</dd></div>
+      <div><dt>Sobre</dt><dd>Complementa a leitura crítica da proposta em homologação (outubro de 2026).</dd></div>
+    </dl>
+  </div>
+
+  <div class="layout-two-col">
+    <aside class="toc" aria-label="Sumário do documento">
+      <span class="toc-label">Neste documento</span>
+      <ol class="toc-plain">
+        <li><a href="#s1">Contexto e função do site</a></li>
+        <li><a href="#s2">Avaliação da proposta em homologação</a></li>
+        <li><a href="#s3">Arquitetura</a></li>
+        <li><a href="#s4">Home</a></li>
+        <li><a href="#s5">Modelos de página</a></li>
+        <li><a href="#s6">Gestão de cursos, inscritos e certificados</a></li>
+        <li><a href="#s7">Requisitos técnicos</a></li>
+        <li><a href="#s8">Identidade visual</a></li>
+        <li><a href="#s9">Transição</a></li>
+        <li><a href="#s10">Conteúdo: o que entra e onde está</a></li>
+        <li><a href="#s11">Prioridades</a></li>
+      </ol>
+    </aside>
+
+    <article class="chapter-content doc2">
+<h2 id="s1"><span class="n">1</span> Contexto e função do site</h2>
+<p>A Escola Exemplo é o órgão da Câmara Exemplo dedicado à educação política e à produção de conhecimento sobre o Legislativo, a participação cidadã e a gestão democrática da cidade. Foi criada pelo Ato nº 1.131/2011 e tem estrutura definida pela Lei nº 15.506/2011.</p>
+<p>O site é a <b>casa da identidade institucional e do acervo permanente</b> da Escola. Ele precisa:</p>
+<ul>
+<li>apresentar a Escola em três camadas: mandato legal, campo de conhecimento e prática;</li>
+<li>dar acesso ao acervo: <i>Revista Parlamento e Sociedade</i>, publicações, cursos realizados, pós-graduação, credenciamento;</li>
+<li>informar a oferta de cursos e atividades e levar à inscrição;</li>
+<li>continuar parecendo cuidado mesmo meses sem atualização, porque a equipe é pequena e não tem rotina editorial dedicada (princípio da degradação digna);</li>
+<li>ser acessível (WCAG 2.2 AA) e escrito em linguagem simples.</li>
+</ul>
+<p>Os públicos do site são o interno (servidores do Legislativo, assessores parlamentares, vereadores, professores e educadores) e o externo (organizações do terceiro setor, ativistas, lideranças comunitárias, agentes de incidência política, movimentos sociais e partidos; pesquisadores; parceiros institucionais; cidadãos interessados).</p>
+<h2 id="s2"><span class="n">2</span> Avaliação da proposta em homologação</h2>
+<p>A proposta tem boa base técnica, mas organiza o site como portal de matrícula. Isso inverte a função descrita acima. O conteúdo da homologação é experimental e não foi avaliado; ele será substituído pelo conteúdo real (seção 10).</p>
+<div class="box"><h4>Manter</h4>
+<ul>
+<li>Tema próprio com variáveis CSS de cor e fonte.</li>
+<li>Barra de acessibilidade nativa (A−, A, A+, alto contraste), link para pular ao conteúdo, foco visível, <code>prefers-reduced-motion</code>.</li>
+<li>Página de curso com dados estruturados e botão de inscrição evidente.</li>
+<li>Formulário com nome social, recurso de acessibilidade e consentimento LGPD.</li>
+<li>Validação pública de certificado por código.</li>
+<li>Menu em capitalização normal; datas brasileiras.</li>
+</ul></div>
+<div class="box"><h4>Mudar</h4>
+<ul>
+<li>Arquitetura e menu (seção 3).</li>
+<li>Home: sem estatísticas, com blocos estáveis (seção 4).</li>
+<li>Lugar para Revista, publicações, pós-graduação, credenciamento, programas, parcerias, acessibilidade, acesso à informação e contato.</li>
+<li>Status de curso calculado pela data; encontros como registros (seções 5 e 6).</li>
+<li>Identidade visual: sair da paleta e do brasão do portal da Câmara (seção 8).</li>
+<li>VLibras, busca, título "Hotsite", URLs com "-2", página de turma que devolve a home (seção 7).</li>
+</ul></div>
+<h2 id="s3"><span class="n">3</span> Arquitetura</h2>
+<table>
+<thead><tr><th>Item de menu</th><th>Páginas</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Início</td><td>Home (seção 4)</td><td>—</td></tr>
+<tr><td>A Escola</td><td>Apresentação; Missão e base legal; Quem somos (equipe); Programas (seis, cada um com página); Oficinas participativas; Parcerias; Gestões anteriores; Transparência</td><td>Parcerias inclui atividades de outros setores em que a Escola colabora, como o Parlamento Jovem (CCI.1).</td></tr>
+<tr><td>Cursos</td><td>Catálogo com filtros; página de cada curso; Pós-graduação (acervo); Cursos a distância (ENAP e ABEL)</td><td>Um só catálogo, com filtro por tipo. A pós aparece como acervo, sem oferta vigente.</td></tr>
+<tr><td>Publicações</td><td>Hub; <i>Revista Parlamento e Sociedade</i> (índice por número); Escola Exemplo, Escola de Política; Cadernos e relatórios; Livros; Pesquisas</td><td>Mantém as cinco categorias atuais.</td></tr>
+<tr><td>Agenda</td><td>Próximos eventos; eventos realizados</td><td>Eventos com página própria. Encontros de curso aparecem como camada filtrável.</td></tr>
+<tr><td>Credenciamento</td><td>Apresentação; edital vigente; editais anteriores; normas; documentos</td><td>—</td></tr>
+<tr><td>Menu utilitário (topo e rodapé)</td><td>Busca; Certificados; Acessibilidade; Acesso à Informação; Contato</td><td>"Inscrição" não fica no menu; a inscrição parte da página de cada curso.</td></tr>
+</tbody></table>
+<p class="small">Notícias, biblioteca audiovisual (incluindo a série de vídeos educativos da Escola) e página de egressos podem entrar depois do lançamento.</p>
+<h2 id="s4"><span class="n">4</span> Home</h2>
+<table>
+<thead><tr><th>#</th><th>Bloco</th><th>Conteúdo e regra</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Identidade</td><td>Frase-síntese institucional; imagem real de atividade ou do Edifício Exemplo; dois botões: "Conhecer a Escola" e "Cursos".</td></tr>
+<tr><td>2</td><td>Cursos em destaque</td><td>Até quatro cursos com inscrições abertas. Sem abertos: "Próximos cursos". Sem previstos: cursos realizados como "Veja também". Cartões com o nome do curso, não da turma.</td></tr>
+<tr><td>3</td><td>Programas</td><td>Os seis programas, em cartões permanentes.</td></tr>
+<tr><td>4</td><td>Publicações</td><td>Último número da Revista com capa e mais dois ou três itens recentes do acervo.</td></tr>
+<tr><td>5</td><td>Formação e território</td><td>Oficinas participativas e atividades em parceria, com texto curto e link.</td></tr>
+<tr><td>6</td><td>Agenda</td><td>Até três eventos próximos. Sem eventos: eventos realizados em destaque.</td></tr>
+<tr><td>7</td><td>Notícias</td><td>Depois do lançamento, quando houver produção regular.</td></tr>
+<tr><td>8</td><td>Faixa institucional</td><td>Marca composta Escola + Câmara; endereço; telefone e redes próprias da Escola; acesso à informação; acessibilidade.</td></tr>
+</tbody></table>
+<div class="box"><h4>Não entram na home</h4>
+<p>Contadores ("turmas abertas", "vagas disponíveis", "cursos no catálogo", "publicações no acervo"); destaque principal orientado a turmas ou ao próximo evento; carrossel; atalhos que só repetem o menu.</p></div>
+<h2 id="s5"><span class="n">5</span> Modelos de página</h2>
+<table>
+<thead><tr><th>Modelo</th><th>Campos e regras</th></tr></thead>
+<tbody>
+<tr><td>Institucional</td><td>300 a 600 palavras; H1 único; sumário lateral quando houver subseções; links para normas; data da última revisão.</td></tr>
+<tr><td>Curso</td><td>Nome; tipo (livre, extensão, aperfeiçoamento, especialização); modalidade; público; "Gratuito"; carga horária; período; <b>encontros</b> (data, horário, local); vagas; objetivos; ementa; docentes (nome e minicurrículo); critério de certificação; acessibilidade do local; contato; botão de inscrição; exportação ICS.</td></tr>
+<tr><td>Pós-graduação (acervo)</td><td>Apresentação; cursos realizados, com projeto pedagógico, estrutura curricular, corpo docente, período e atos de autorização do CEE-SP; produção dos egressos quando houver. Sem chamada para inscrição.</td></tr>
+<tr><td>Revista</td><td>Índice por número, do mais recente ao mais antigo; capa; volume, número, data, dossiê; sumário com link por artigo; página de artigo com resumo, autoria, palavras-chave e PDF; DOI em fase posterior; política editorial, estrato Qualis (B2) e chamadas abertas.</td></tr>
+<tr><td>Publicação</td><td>Título, autoria, ano, categoria, resumo, PDF com tamanho.</td></tr>
+<tr><td>Evento</td><td>Título, data, horário, local, modalidade, descrição, inscrição, acessibilidade, ICS. Passa para "realizados" no dia seguinte.</td></tr>
+<tr><td>Oficina participativa</td><td>Data, território, tema, relatório (PDF), fotos autorizadas.</td></tr>
+<tr><td>Credenciamento</td><td>Síntese do edital em linguagem simples; PDF integral; prazos; formulário ou instruções; editais anteriores.</td></tr>
+<tr><td>Acessibilidade</td><td>Compromisso; recursos do site; o que ainda não está pronto; canal para relatar barreiras; data de revisão.</td></tr>
+</tbody></table>
+<h3>Status de curso</h3>
+<p>Quatro estados, calculados pela data e não editados à mão: <b>Próximos cursos</b> (antes da abertura das inscrições), <b>Inscrições abertas</b>, <b>Em andamento</b> (do primeiro ao último encontro) e <b>Realizados</b>. A mesma fonte alimenta a home, o catálogo e a página do curso.</p>
+<h3>Validações no cadastro de curso</h3>
+<ul>
+<li>Início e término derivados dos encontros cadastrados, ou alerta quando não coincidirem.</li>
+<li>Carga presencial calculada a partir dos encontros; diferença declarada como atividade a distância.</li>
+<li>Encontros do calendário lidos do mesmo registro do curso.</li>
+</ul>
+<h2 id="s6"><span class="n">6</span> Gestão de cursos, inscritos e certificados</h2>
+<p>A proposta mostra telas de inscrição, contagem de vagas, regra de certificação por presença e consulta de certificados. Não está claro se existe um sistema de gestão por trás delas. Hoje a Escola usa o Sympla para inscrições e certificados. Para deixar a plataforma, o site precisa cobrir o que ela oferece e resolver o que ela não resolve.</p>
+<h3>6.1 Requisito prioritário: presença por encontro</h3>
+<p>O Sympla registra um check-in por evento. Nos cursos com vários encontros, a Escola exporta a lista a cada encontro, apaga os registros e calcula a frequência em planilha. O requisito é:</p>
+<ul>
+<li>encontros cadastrados como registros (data, horário, duração, local);</li>
+<li>presença marcada por inscrito em cada encontro, sem apagar as anteriores;</li>
+<li>marcação por lista em tela (celular ou tablet), por QR code do encontro com janela de tempo, ou por importação de planilha;</li>
+<li>cálculo automático do percentual e indicação de quem atinge o critério do curso;</li>
+<li>correções e justificativas com registro de quem alterou e quando;</li>
+<li>relatórios exportáveis por encontro e por participante;</li>
+<li>lista de certificáveis gerada direto da consolidação.</li>
+</ul>
+<h3>6.2 Funções mínimas para substituir o Sympla</h3>
+<table>
+<thead><tr><th>Função</th><th>Requisito</th></tr></thead>
+<tbody>
+<tr><td>Formulário</td><td>Campos configuráveis por curso, além dos fixos (nome, nome social, e-mail, telefone, vínculo, acessibilidade, consentimento).</td></tr>
+<tr><td>Vagas</td><td>Contagem em tempo real; encerramento automático por lotação ou data; lista de espera com chamada.</td></tr>
+<tr><td>Mensagens</td><td>Confirmação por e-mail; lembrete antes do primeiro encontro; mensagem por turma; aviso de certificado.</td></tr>
+<tr><td>Cancelamento</td><td>Pelo inscrito (libera a vaga) e pela equipe; transferência de turma.</td></tr>
+<tr><td>Lista de inscritos</td><td>Consulta, filtro, edição e exportação (CSV ou planilha).</td></tr>
+<tr><td>Certificado</td><td>Modelo editável (frente e verso, conteúdo programático, carga horária, assinaturas); numeração e registro; nome social quando informado; envio em massa; PDF em lote.</td></tr>
+<tr><td>Validação</td><td>Terceiros validam só pelo código. O participante recupera seus certificados com CPF e um segundo fator (data de nascimento ou link enviado ao e-mail cadastrado). A consulta só por CPF permite descobrir em que cursos uma pessoa esteve.</td></tr>
+<tr><td>Histórico</td><td>Inscrições e certificados de cada participante acessíveis a ele.</td></tr>
+<tr><td>Relatórios</td><td>Inscritos, presentes no primeiro encontro e concluintes por turma; perfil por vínculo; série histórica.</td></tr>
+<tr><td>Equipe</td><td>Perfis: coordenação, secretaria, docente (só presença).</td></tr>
+</tbody></table>
+<h3>6.3 Perguntas à DCE</h3>
+<ol>
+<li>O registro de cursos foi pensado como sistema de gestão (com módulo administrativo de inscritos, presença e certificados) ou só como exibição com formulário? É plugin próprio, de mercado ou integração com outro sistema da Câmara?</li>
+<li>Onde ficam os dados de inscrição? Há separação entre dados pessoais e conteúdo público?</li>
+<li>O módulo está no escopo contratado, com especificação, testes e aceite?</li>
+<li>Os encontros já são registros? Se não, qual é o custo de incluir o requisito 6.1?</li>
+<li>LGPD: quem é o controlador e quem é o operador? Qual o prazo de retenção? Há registro de acessos? O encarregado de dados da Câmara aprovou o fluxo?</li>
+<li>Segurança: autenticação da equipe; armazenamento de CPF; proteção contra robôs e contra a enumeração de CPFs.</li>
+<li>Escala: suporta centenas de inscrições simultâneas na abertura de uma turma?</li>
+<li>Eventos e atividades usarão o mesmo módulo?</li>
+<li>Quem mantém o módulo depois da garantia? Há documentação para a equipe?</li>
+<li>Backup e continuidade: os certificados emitidos continuam verificáveis se o site for refeito?</li>
+<li>É possível importar o histórico do Sympla?</li>
+</ol>
+<div class="box"><h4>Decisão conforme as respostas</h4>
+<p><b>(a) O módulo cobre as funções de 6.1 e 6.2:</b> migração com uma turma piloto em paralelo ao Sympla.</p>
+<p><b>(b) Cobertura parcial:</b> o site informa e o botão "Inscrever-se" leva ao Sympla; "Certificados" mantém só a validação por código, se viável.</p>
+<p><b>(c) Gestão como sistema à parte:</b> especificado e contratado separadamente, com integração ao site, sem atrasar o lançamento.</p></div>
+<h2 id="s7"><span class="n">7</span> Requisitos técnicos</h2>
+<table>
+<thead><tr><th>Requisito</th><th>Na homologação</th><th>O que se pede</th></tr></thead>
+<tbody>
+<tr><td>WCAG 2.2 AA</td><td>Sem evidência</td><td>Relatório de auditoria como condição de aceite; teste com leitor de tela em 5 páginas.</td></tr>
+<tr><td>e-MAG</td><td>Sem evidência</td><td>Declaração de aderência.</td></tr>
+<tr><td>VLibras</td><td>Ausente</td><td>Integrar (o site atual já tem).</td></tr>
+<tr><td>Barra de acessibilidade nativa</td><td>Atende</td><td>Manter; compactar no celular.</td></tr>
+<tr><td><code>prefers-reduced-motion</code></td><td>Atende</td><td>Manter.</td></tr>
+<tr><td>LGPD</td><td>Parcial</td><td>Política de privacidade; aviso e gestão de cookies se houver estatísticas de acesso; salvaguardas de 6.2.</td></tr>
+<tr><td>Estatísticas de acesso</td><td>Inexistente</td><td>A Escola nunca mediu o uso do site. Pede-se à DCE que indique e configure uma ferramenta compatível com a LGPD, com acesso da Escola a: páginas mais visitadas, termos da busca interna, downloads de PDFs (Revista e publicações) e origem dos acessos (incluindo UTM).</td></tr>
+<tr><td>Celular (375 px)</td><td>Parcial</td><td>Cabeçalho mais curto antes do conteúdo.</td></tr>
+<tr><td>Desempenho</td><td>Não medido</td><td>LCP &lt; 2,5 s e CLS &lt; 0,1 em 4G; remover scripts de emoji do WordPress e outros não essenciais.</td></tr>
+<tr><td>Navegadores</td><td>Não verificado</td><td>Chrome, Firefox, Safari e Edge dos últimos dois anos.</td></tr>
+<tr><td>Tema próprio documentado</td><td>Atende</td><td>Documentação de componentes e tipos de conteúdo para a equipe.</td></tr>
+<tr><td>Domínio</td><td>Atende</td><td>Manter <code>/escolaexemplo/</code>.</td></tr>
+<tr><td>Busca</td><td>Sem campo</td><td>Campo no cabeçalho, com indexação de PDFs.</td></tr>
+<tr><td>Perfis de edição</td><td>Não verificado</td><td>Administrador, editor de páginas, editor de cursos, editor de agenda.</td></tr>
+<tr><td>Correções</td><td>—</td><td>Título "Escola Exemplo – Câmara Exemplo" (não "Hotsite"); slugs sem "-2"; template próprio para turma; downloads com link; H2 antes de H3 no rodapé; remover <code>noindex</code> no lançamento.</td></tr>
+</tbody></table>
+<h3>Linguagem e rótulos</h3>
+<ul>
+<li>Capitalização normal em menus, botões, selos e sobretítulos; nada de <code>text-transform: uppercase</code>.</li>
+<li>Datas por extenso sem zero à esquerda ("3 de novembro de 2026") ou numéricas ("03/11/2026"); horários em 24h ("14h30").</li>
+<li>Um status por curso, sem duplicações ("Inscrições encerradas" + "Turma completa").</li>
+<li>Termos do WordPress traduzidos ("Post" → "Notícia"; "Tag" → "Tema").</li>
+</ul>
+<h2 id="s8"><span class="n">8</span> Identidade visual</h2>
+<p>A identidade visual da Escola está em discussão com a comunicação institucional da Câmara, incluindo um novo logotipo. Até a definição:</p>
+<ul>
+<li><b>Não usar a paleta e o brasão do portal da Câmara como identidade da Escola.</b> O site deve ser reconhecível como da Escola, vinculada à Câmara.</li>
+<li><b>Paleta provisória</b>, derivada do logotipo atual: azul #214373 e #16304F; ocre #BB9573 só decorativo; #8E6C50 ou mais escuro quando houver texto; fundos #FBF9F4 e #F3EFE6; texto #1A1A1A.</li>
+<li><b>Logotipo:</b> marca composta Escola + Câmara, em SVG. Enquanto o novo não estiver pronto, usar o atual vetorizado.</li>
+<li><b>Contraste:</b> toda combinação verificada (texto 4,5:1; texto grande e foco 3:1). O ocre #BB9573 tem 2,61:1 sobre fundo claro e não serve para texto nem para foco.</li>
+</ul>
+<p><b>Requisito técnico:</b> cores, fontes e logotipo em variáveis e arquivos substituíveis, para que a identidade definitiva entre sem retrabalho.</p>
+<h2 id="s9"><span class="n">9</span> Transição</h2>
+<p>Há dois caminhos, e a escolha depende do que for viável para a DCE.</p>
+<p><b>Se for possível migrar o conteúdo do site antigo para o novo</b>, a transição segue o desenho abaixo, para que nenhum endereço citado ou consultado se perca.</p>
+<p><b>Se a migração não for possível</b>, o site antigo é mantido no ar, sem alterações, como arquivo, e o site novo começa do zero, com o conteúdo inserido pela Escola (seção 10). Nesse caso, o site novo deve trazer um link visível para o antigo, ao menos até que a Revista e as publicações estejam republicadas.</p>
+<h3>Desenho da transição, se houver migração</h3>
+<ul>
+<li>Mapa de URLs antigas e novas, com redirecionamentos 301 e verificação manual dos 50 mais importantes.</li>
+<li><b>PDFs da Revista</b> em <code>/wp-content/uploads/sites/5/…</code> mantidos ou redirecionados um a um, porque são citados em artigos.</li>
+<li>Estrutura de URL de cursos que não colida com a atual (<code>/cursos/previstos/</code>, <code>/cursos/em-andamento/</code> etc.). Sugestão: <code>/cursos/</code> para o catálogo e <code>/curso/&lt;slug&gt;/</code> para o detalhe.</li>
+<li>Destinos para as páginas atuais: <code>/a-escola/</code> e subpáginas; <code>/pos-graduacao/</code> e os quatro cursos; <code>/cursos/</code> e os quatro status; <code>/parcerias/</code>; <code>/publicacoes/</code> e as cinco categorias; <code>/credenciamento/</code> e editais anteriores; <code>/a-escola/credenciamento-docente/</code>; <code>/fale-conosco/</code>.</li>
+<li>Sitemap, <code>robots.txt</code> e remoção do <code>noindex</code>; backup do site antigo; plano de retorno em caso de falha.</li>
+<li>Treinamento da equipe no tema e manual de uso.</li>
+</ul>
+<h2 id="s10"><span class="n">10</span> Conteúdo: o que entra e onde está</h2>
+<p>A Escola fornece o conteúdo. A tabela indica a fonte de cada seção.</p>
+<table>
+<thead><tr><th>Seção</th><th>Fonte</th></tr></thead>
+<tbody>
+<tr><td>Frase-síntese</td><td>Documento estratégico (documento 1), após ratificação.</td></tr>
+<tr><td>Missão e base legal</td><td>Página "Missão" do site atual (alíneas da Lei nº 15.506/2011, Lei nº 17.153/2019, Regimento Interno – Ato nº 1.459/2020, Ato nº 1.388/2017); texto em linguagem simples no Manual operacional.</td></tr>
+<tr><td>Quem somos</td><td>Página "Quem somos" do site atual (direção, coordenação, equipe e estagiários), atualizada.</td></tr>
+<tr><td>Programas</td><td>Os seis programas da página "Programas da Escola Exemplo".</td></tr>
+<tr><td>Parcerias</td><td>Página "Parcerias" atual; termos de cooperação; parceria no Parlamento Jovem (CCI.1).</td></tr>
+<tr><td>Gestões anteriores e transparência</td><td>Páginas atuais.</td></tr>
+<tr><td>Cursos</td><td>Programação da Escola; histórico nas páginas de cursos do site atual.</td></tr>
+<tr><td>Pós-graduação (acervo)</td><td>Quatro páginas de pós do site atual; projetos pedagógicos; atos do CEE-SP.</td></tr>
+<tr><td>Revista</td><td>PDFs do site atual (25 números e especial de 2024); sumários e metadados com a editoria.</td></tr>
+<tr><td>Demais publicações</td><td>Cinco categorias do site atual.</td></tr>
+<tr><td>Credenciamento</td><td>Páginas atuais de credenciamento e editais anteriores.</td></tr>
+<tr><td>Oficinas participativas</td><td>Relatórios internos da Escola.</td></tr>
+<tr><td>Contato</td><td>E-mail contato@example.com; telefone (11) 0000-0000; Instagram @escolaexemplo (instagram.com/escolaexemplo); Facebook facebook.com/escolaexemplo; salas atuais no Edifício Exemplo: 1º subsolo (1S-10-C) e 13º andar (1302A). Está prevista a mudança da Escola para outro espaço: endereço e informações de acesso devem ficar num único lugar editável, para atualização sem retrabalho.</td></tr>
+</tbody></table>
+<h2 id="s11"><span class="n">11</span> Prioridades</h2>
+<table>
+<thead><tr><th>#</th><th>Prioridade</th><th>Item</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Antes da revisão interna</td><td>Respostas às perguntas de 6.3.</td></tr>
+<tr><td>2</td><td>Antes da revisão interna</td><td>Arquitetura e menu (seção 3) e home (seção 4).</td></tr>
+<tr><td>3</td><td>Antes da revisão interna</td><td>Modelos da Revista, publicações, pós (acervo) e credenciamento com download funcionando.</td></tr>
+<tr><td>4</td><td>Antes da revisão interna</td><td>Paleta e marca provisórias (seção 8).</td></tr>
+<tr><td>5</td><td>Antes da revisão interna</td><td>Correções técnicas da seção 7 (título, slugs, turma, links).</td></tr>
+<tr><td>6</td><td>Antes do lançamento</td><td>Status calculado e validações (seção 5); encontros como registros (6.1), se o módulo for adotado.</td></tr>
+<tr><td>7</td><td>Antes do lançamento</td><td>Páginas de acessibilidade, acesso à informação e contato; VLibras; busca.</td></tr>
+<tr><td>8</td><td>Antes do lançamento</td><td>Auditoria WCAG e desempenho; redirecionamentos (seção 9).</td></tr>
+<tr><td>9</td><td>Antes do lançamento</td><td>Conteúdo real inserido e revisado pela Escola (seção 10).</td></tr>
+<tr><td>10</td><td>Depois do lançamento</td><td>Notícias; biblioteca audiovisual; DOI da Revista.</td></tr>
+</tbody></table>
+
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div>Escola Exemplo · Câmara Exemplo · <a href="/">Serviços da Escola Exemplo</a></div>
+    <div>Documento de trabalho interno · v0.2</div>
+  </div>
+</footer>
+
+</body>
+</html>

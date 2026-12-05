@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title data-inst="titulo">Serviços da Escola Exemplo</title>
+<link rel="icon" href="/ep-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/ep-tema.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--ep-papel);color:var(--ep-tinta);font-family:var(--ep-texto);font-size:16px;line-height:1.5}
+a{color:var(--ep-azul)}
+.topo{background:var(--ep-azul);color:#fff}
+.topo .in{max-width:1120px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px}
+.topo .nome{font-family:var(--ep-titulo);font-weight:800;font-size:18px;color:#fff;text-decoration:none}
+.topo .nome small{font-family:var(--ep-rotulo);font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#F7C4BB;margin-left:10px}
+.topo .eu{margin-left:auto;font-size:14px;color:#DDE3F0}.topo .eu a{color:#fff}
+.topo-linha{height:4px;background:var(--ep-coral)}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 24px 56px}
+.rot{font-family:var(--ep-rotulo);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ep-coral-tinta)}
+h1{font-family:var(--ep-titulo);font-weight:800;color:var(--ep-azul);margin:4px 0 8px;line-height:1.1}
+@media (max-width:700px){
+ .topo .nome small{display:none}.wrap{padding:20px 16px 40px}
+ .grade,.blocos,.grupos{grid-template-columns:1fr!important}
+ .mut .chips{margin-left:0}
+ .lista a{grid-template-columns:1fr 20px!important}.lista a span{grid-column:1}.lista a i{grid-row:1/3;grid-column:2}
+ h1{font-size:28px!important}
+}
+
+h1{font-size:32px}
+.hoje{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr)) auto;align-items:center;gap:0;background:var(--ep-azul);color:#fff;border-radius:10px;overflow:hidden;margin-top:14px}
+.hoje .tit{padding:18px 24px}.hoje .tit b{font-family:var(--ep-titulo);font-weight:800;font-size:26px;display:block}.hoje .tit .rot{color:#F7C4BB}
+.hoje a.n{display:block;padding:16px 20px;border-left:1px solid #46609E;color:#fff;text-decoration:none;height:100%}
+.hoje a.n strong{font-family:var(--ep-titulo);font-weight:800;font-size:30px;line-height:1;display:block}.hoje a.n strong.c{color:var(--ep-coral)}
+.hoje a.n span{font-size:14px;color:#DDE3F0}
+.hoje a.n:hover{background:#3A5699}
+.hoje .ir{padding:0 24px}.hoje .ir a{display:inline-block;background:var(--ep-coral);color:var(--ep-tinta);font-weight:700;text-decoration:none;padding:10px 16px;border-radius:6px;white-space:nowrap}
+.servs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sv{background:#FFFDF8;border:1px solid var(--ep-linha);border-radius:10px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:6px}
+.sv .ic{width:46px;height:46px;border-radius:9px;display:grid;place-items:center;margin-bottom:6px}.ic.az{background:var(--ep-azul)}.ic.co{background:var(--ep-coral)}.ic.am{background:var(--ep-amarelo)}
+.sv h3{font-family:var(--ep-titulo);font-weight:600;font-size:22px;line-height:1.15;color:var(--ep-azul);margin:0}
+.sv p{margin:0 0 12px;color:var(--ep-suave);font-size:15px}
+.sv .ac{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:10px;font-size:15px;font-weight:600}.sv .ac .ln{display:flex;gap:14px;flex-wrap:wrap;min-height:22px;font-size:14.5px}
+.sv .ac a.b{background:var(--ep-azul);color:#fff;text-decoration:none;padding:8px 13px;border-radius:6px;box-shadow:3px 3px 0 var(--ep-coral)}
+.secao{font-family:var(--ep-rotulo);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ep-coral-tinta);margin:34px 0 12px;display:flex;gap:12px;align-items:center}.secao::after{content:"";flex:1;height:1px;background:var(--ep-linha)}
+.mais{margin-top:22px;display:flex;gap:8px 22px;flex-wrap:wrap;align-items:baseline;font-size:15px}
+@media (max-width:980px){.servs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.servs{grid-template-columns:1fr}}
+@media (max-width:980px){.hoje{grid-template-columns:repeat(3,1fr)}.hoje .tit,.hoje .ir{grid-column:1/-1}.hoje .ir{padding:0 24px 18px}.hoje a.n{border-left:0;border-top:1px solid #46609E}}
+.outros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ot{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:8px;border:1px solid var(--ep-linha);border-top:3px solid var(--ep-coral);text-decoration:none;color:inherit;background:transparent}
+.ot:nth-child(2n){border-top-color:var(--ep-azul)}
+.ot:hover{background:#FFFDF8;border-color:var(--ep-azul)}
+.ot b{font-family:var(--ep-titulo);font-weight:600;font-size:18px;color:var(--ep-azul)}
+.ot b::after{content:" →";color:var(--ep-coral-tinta)}
+.ot span{font-size:14.5px;color:var(--ep-suave)}
+.ot small{margin-top:auto;padding-top:6px;font-family:var(--ep-rotulo);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ep-coral-tinta)}
+@media (max-width:980px){.outros{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.outros{grid-template-columns:1fr}}
+.hoje .ir{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.hoje .ir small{font-size:12px;color:#BAC4E0}
+.hoje.vazio a.n strong{color:#BAC4E0}
+.rodape-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.docs{list-style:none;margin:0;padding:0}.docs li{padding:8px 0;border-bottom:1px solid var(--ep-linha);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15.5px}
+.docs li a{font-weight:600}.docs li span{color:var(--ep-suave);font-size:13.5px}.docs.nov li{display:block;color:var(--ep-tinta)}.docs.nov b{color:var(--ep-azul)}
+footer.pe{margin-top:44px;padding-top:16px;border-top:1px solid var(--ep-linha);color:var(--ep-suave);font-size:13.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+a:focus-visible{outline:3px solid var(--ep-coral);outline-offset:3px;border-radius:4px}
+@media (max-width:760px){.rodape-grade{grid-template-columns:1fr}}
+.prep{margin-top:16px;background:#FFFDF8;border:1px solid var(--ep-linha);border-left:4px solid var(--ep-coral);border-radius:10px;padding:16px 20px}
+.prep h2{font-family:var(--ep-titulo);font-weight:600;font-size:20px;color:var(--ep-azul);margin:0 0 4px}.prep>p{margin:0 0 10px;color:var(--ep-suave);font-size:14.5px}
+.prep ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.prep li{border:1px solid var(--ep-linha);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;background:#fff}
+.prep li b{font-size:15.5px;color:var(--ep-tinta)}.prep li span{font-size:14px;color:var(--ep-suave)}
+.prep li .st{font-family:var(--ep-rotulo);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ep-coral-tinta)}
+.prep li.ok{border-color:#bfe3cb;background:#F3FBF5}.prep li.ok .st{color:#17803d}
+.prep button,.prep a.bt{align-self:flex-start;margin-top:auto;font:inherit;font-size:14.5px;font-weight:700;background:var(--ep-azul);color:#fff;border:0;border-radius:6px;padding:8px 13px;cursor:pointer;text-decoration:none;box-shadow:3px 3px 0 var(--ep-coral)}
+.prep li.ok button,.prep li.ok a.bt{background:#fff;color:var(--ep-azul);border:1px solid var(--ep-linha);box-shadow:none}
+.prep .rodape{display:flex;justify-content:flex-end;margin-top:8px}.prep .rodape button{background:none;border:0;box-shadow:none;color:var(--ep-suave);text-decoration:underline;font-weight:400;padding:0}
+.pronto{margin-top:10px;font-size:13.5px;color:var(--ep-suave)}.pronto button{background:none;border:0;color:var(--ep-azul);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+@media (max-width:860px){.prep ol{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<!-- login único do portal -->
+<script src="/instituicao.js"></script>
+<script src="/mutirao/vendor/supabase.js"></script>
+<script src="/mutirao/config.js"></script>
+<script src="/ep-auth.js"></script>
+<script src="/ep-pecas.js"></script>
+</head>
+<body>
+<header class="topo"><div class="in"><a class="nome" href="/"><span data-inst="nome">Escola Exemplo</span><small>serviços internos</small></a><span class="eu" id="ep-quem">uso da equipe</span></div></header><div class="topo-linha"></div>
+<main id="main">
+<div class="wrap">
+<span class="rot" id="hoje-data">&nbsp;</span><h1 id="ola">Serviços da <span data-inst="nome">Escola Exemplo</span></h1>
+<section class="hoje" id="hoje" data-modulo="mutirao"><div class="tit"><span class="rot">seu trabalho</span><b><svg width="30" height="30" aria-hidden="true" style="vertical-align:-6px;margin-right:8px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#2E4884"/><g transform="translate(24 24)"><circle r="12" fill="none" stroke="#F6F0E4" stroke-width="1.6" stroke-dasharray="3 4" opacity=".6"/><circle cx="0" cy="-12" r="4.3" fill="#EE6052"/><circle cx="11.4" cy="-3.7" r="4.3" fill="#F6F0E4"/><circle cx="7" cy="9.7" r="4.3" fill="#F7BE28"/><circle cx="-7" cy="9.7" r="4.3" fill="#F6F0E4"/><circle cx="-11.4" cy="-3.7" r="4.3" fill="#EE6052"/></g></svg>Mutirão</b></div>
+<a class="n" href="/mutirao/#aprovacoes"><strong class="c" id="r-aprov">–</strong><span id="r-aprov-t">aprovações esperando você</span></a>
+<a class="n" href="/mutirao/#minhas-tarefas"><strong id="r-tar">–</strong><span id="r-tar-t">tarefas suas até a próxima semana</span></a>
+<a class="n" href="/mutirao/#agenda"><strong id="r-prox">–</strong><span id="r-prox-t">próxima atividade da Escola</span></a>
+<div class="ir"><a href="/mutirao/">Abrir o Mutirão →</a><small id="r-em"></small></div></section>
+<section class="prep" id="prep" hidden aria-labelledby="prep-t"></section><div class="pronto" id="pronto" hidden></div>
+<div class="secao">serviços da Escola</div>
+<div class="servs">
+<section class="sv" data-modulo="videos"><span class="ic co"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1C2340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></span><h3>Vídeos</h3><p>Vídeos curtos a partir de um briefing, ou edição de falas gravadas pela equipe.</p><div class="ac"><a class="b" href="/videos/#novo">Pedir um vídeo</a><span class="ln"><a href="/videos/">Pedidos</a><a href="/videos/#estilos">Estilos</a></span></div></section>
+<section class="sv" data-modulo="designer"><span class="ic az"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#FBF7EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5"/><circle cx="15" cy="16" r="2"/></svg></span><h3>Designer</h3><p>Artes de divulgação a partir do texto, com as marcas oficiais e cartaz animado.</p><div class="ac"><a class="b" href="/designer-ep/">Fazer uma arte</a><span class="ln"><a href="/designer-ep/guia/">Guia</a></span></div></section>
+<section class="sv" data-modulo="mailing"><span class="ic am"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1C2340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 8l9 6 9-6"/></svg></span><h3>Gerador de mailing</h3><p>E-mail de divulgação em HTML, aprovado no Mutirão e enviado à base de participantes.</p><div class="ac"><a class="b" href="/mailing/">Montar o mailing</a><span class="ln"></span></div></section>
+<section class="sv" data-modulo="participantes"><span class="ic co"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1C2340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14c2.8 0 5 2 5 5"/></svg></span><h3>Portal de participantes</h3><p>Check-in pelo celular, histórico, certificados, avaliação e avisos aos alunos.</p><div class="ac"><a class="b" href="/participantes/">Abrir o portal</a><span class="ln"><a href="/participantes/#/certificados">Certificados</a></span></div></section>
+</div>
+<div class="secao">outras ferramentas e documentos</div>
+<div class="outros">
+<a class="ot" href="/credenciamento/" data-modulo="credenciamento"><b>Credenciamento</b><span>Inscrições e avaliação dos candidatos dos editais de credenciamento de profissionais, pauta da CAC e memorandos para o Diário Oficial.</span><small>uso da coordenação e da CAC</small></a>
+<a class="ot" href="/certificado/" data-modulo="certificado"><b>Validar um certificado</b><span>Página aberta ao público onde qualquer pessoa confere, pelo código, um certificado emitido pela Escola.</span><small>página pública</small></a>
+<a class="ot" href="#documentos" data-modulo="documentos"><b>Documentos da escola</b><span>Estratégia e manual de comunicação, briefing do site e os materiais de apoio ao Parlamento Jovem.</span><small>6 documentos</small></a>
+<a class="ot" href="#novidades"><b>Novidades</b><span>O que mudou nos serviços: o que entrou, o que saiu e o que ainda está em teste.</span><small>atualizado em 20/11</small></a>
+</div>
+
+<div class="rodape-grade">
+<section id="documentos"><div class="secao">documentos da Escola</div><ul class="docs">
+<li><a href="/documentos/estrategia-de-comunicacao/">Documento estratégico de comunicação</a><span>versão 0.2 · outubro de 2026</span></li>
+<li><a href="/documentos/estrategia-de-comunicacao/manual-operacional.html">Manual operacional de comunicação</a><span>versão 0.2 · outubro de 2026</span></li>
+<li><a href="/documentos/estrategia-de-comunicacao/briefing-do-site.html">Briefing do site</a><span>versão 0.2 · outubro de 2026</span></li>
+<li><a href="/documentos/parlamento-jovem/">Apoio ao Parlamento Jovem</a><span>edição 2026</span></li>
+<li><a href="/documentos/parlamento-jovem/debriefing.html">Debriefing do Parlamento Jovem</a><span>edição 2026</span></li>
+<li><a href="/documentos/parlamento-jovem/jogo-do-orcamento.html">Jogo do orçamento</a><span>materiais em PDF</span></li>
+</ul></section>
+<section id="novidades"><div class="secao">novidades</div><ul class="docs nov">
+<li><b>20/11/2026 · Visual comum.</b> Os serviços passam a usar as mesmas tintas dos vídeos da Escola: azul, coral e amarelo, sempre juntos.</li>
+<li><b>20/11/2026 · Participantes.</b> Certificados próprios da Escola, mailing pelo Outlook em lotes, formulário de avaliação e avisos aos alunos.</li>
+<li><b>20/11/2026 · Mutirão.</b> Agenda para Outlook e Teams, ligação com o credenciamento e lixeira de 90 dias.</li>
+<li><b>Novembro de 2026 · Login único.</b> A mesma conta do Mutirão abre todos os serviços. Os Vídeos ainda pedem também o código de acesso da equipe.</li>
+</ul></section>
+</div>
+<footer class="pe"><span data-inst="rodape">Escola Exemplo · Câmara Exemplo · Rua Exemplo, 100</span><span>Ambiente interno · não divulgar</span></footer>
+</div>
+</main>
+<script>
+(function(){
+  var D=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"],M=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  var n=new Date(); document.getElementById("hoje-data").textContent=D[n.getDay()]+", "+n.getDate()+" de "+M[n.getMonth()];
+  var h=n.getHours(), saud=h<12?"Bom dia":h<18?"Boa tarde":"Boa noite";
+  function dm(s){var p=String(s||"").split("-");return p.length===3?p[2]+"/"+p[1]:"–";}
+  function resumo(uid){
+    var r=null; try{ r=JSON.parse(localStorage.getItem("ep-resumo-mutirao")||"null"); }catch(e){}
+    var box=document.getElementById("hoje");
+    if(!r || (uid && r.me && r.me!==uid) || (Date.now()-Date.parse(r.em))>36*3600e3){
+      box.classList.add("vazio");
+      document.getElementById("r-aprov-t").textContent="aprovações: abra o Mutirão para atualizar";
+      document.getElementById("r-tar-t").textContent="tarefas: abra o Mutirão para atualizar";
+      document.getElementById("r-prox-t").textContent="próxima atividade: abra o Mutirão para atualizar";
+      return; }
+    document.getElementById("r-aprov").textContent=r.aprov;
+    document.getElementById("r-aprov-t").textContent=r.aprov===1?"aprovação esperando você":"aprovações esperando você";
+    document.getElementById("r-tar").textContent=r.tarefas;
+    document.getElementById("r-tar-t").textContent=(r.tarefas===1?"tarefa sua":"tarefas suas")+" até a próxima semana";
+    if(r.prox){ document.getElementById("r-prox").textContent=dm(r.prox.date); document.getElementById("r-prox-t").textContent="próxima atividade: "+(r.prox.ini?r.prox.ini+" · ":"")+r.prox.title; }
+    else { document.getElementById("r-prox-t").textContent="nenhuma atividade marcada na agenda"; }
+    var e=new Date(r.em); document.getElementById("r-em").textContent="atualizado às "+String(e.getHours()).padStart(2,"0")+":"+String(e.getMinutes()).padStart(2,"0")+(e.toDateString()===n.toDateString()?"":" de "+e.getDate()+"/"+(e.getMonth()+1));
+  }
+  if(window.EPAuth) EPAuth.pronto.then(function(A){
+    var nome=(A.nome||"").split(" ")[0]; if(nome) document.getElementById("ola").textContent=saud+", "+nome;
+    var el=document.getElementById("ep-quem"); el.textContent=""; el.append((A.nome||"")+" · "); var b=document.createElement("a"); b.href="#"; b.textContent="Sair"; b.onclick=function(ev){ev.preventDefault();A.sair();}; el.append(b);
+    resumo(A.user && A.user.id);
+  }); else resumo(null);
+})();
+</script>
+<script>
+/* preparar este computador (20/11/2026): entrar no SharePoint da Escola, ligar a pasta da Escola sincronizada pelo OneDrive
+   e entrar no Claude. O portal não consegue entrar nessas contas pela pessoa; ele convida, abre cada uma e lembra o que já foi feito. */
+(function(){
+  var P=window.EPPecas, box=document.getElementById("prep"), pr=document.getElementById("pronto"); if(!box) return;
+  var celular=!(P&&P.temPasta)||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  var CHAVE="ep-prep-";
+  function marca(k){ try{ localStorage.setItem(CHAVE+k, new Date().toISOString()); }catch(e){} }
+  function feito(k){ try{ var v=localStorage.getItem(CHAVE+k); if(!v) return false; return k!=="dispensado"||Date.now()-Date.parse(v)<7*864e5; }catch(e){ return false; } }   /* “fazer depois” volta a aparecer em 7 dias */
+  function desenha(){
+    var sp=feito("sharepoint"), cl=feito("claude");
+    (P&&!celular?P.estadoPasta():Promise.resolve("navegador")).then(function(pasta){
+      var okPasta=pasta==="ok", tudo=sp&&cl&&(okPasta||celular);
+      if(tudo||feito("dispensado")){ box.hidden=true; pr.hidden=false;
+        pr.innerHTML=(tudo?"Este computador está pronto: SharePoint, pasta da Escola"+(celular?" (só no computador)":"")+" e Claude. ":"Preparação do computador dispensada. ")+'<button type="button" id="prep-ver">Ver os passos</button>';
+        document.getElementById("prep-ver").onclick=function(){ try{ localStorage.removeItem(CHAVE+"dispensado"); }catch(e){} box.hidden=false; pr.hidden=true; mostra(sp,cl,pasta); };
+        return; }
+      box.hidden=false; pr.hidden=true; mostra(sp,cl,pasta);
+    });
+  }
+  function mostra(sp,cl,pasta){
+    var okPasta=pasta==="ok";
+    var passoPasta=celular
+      ? '<li><span class="st">só no computador</span><b>Pasta da Escola</b><span>No celular dá para consultar, aprovar e fazer check-in. Para guardar artes, vídeos e mailings na pasta da Escola, use o Chrome ou o Edge do computador.</span></li>'
+      : '<li class="'+(okPasta?"ok":"")+'"><span class="st">'+(okPasta?"ligada":pasta==="permissao"?"falta liberar":"a fazer")+'</span><b>2. Ligar a pasta da Escola</b><span>'+
+        (okPasta?"Pasta “"+(P.pastaNome()||"")+"” ligada. O portal guarda tudo por iniciativa e o OneDrive sobe os arquivos."
+          :pasta==="permissao"?"A pasta já está escolhida; o navegador pede licença de novo a cada sessão. Libere agora para não ser interrompido depois."
+          :"Sincronize os Documentos Compartilhados da Escola pelo OneDrive e escolha essa pasta aqui. É uma vez por computador.")+'</span>'+
+        (okPasta?'<button type="button" data-p="trocar">Trocar a pasta</button>':pasta==="permissao"?'<button type="button" data-p="liberar">Liberar a pasta</button>':'<button type="button" data-p="escolher">Escolher a pasta</button>')+'</li>';
+    box.innerHTML='<h2 id="prep-t">Prepare este '+(celular?"aparelho":"computador")+'</h2><p>Três contas fazem o portal funcionar sem tropeços. Cada passo abre a conta certa; o portal lembra o que já foi feito neste navegador.</p><ol>'+
+      '<li class="'+(sp?"ok":"")+'"><span class="st">'+(sp?"feito":"a fazer")+'</span><b>1. Entrar no SharePoint da Escola</b><span>Com o e-mail da Câmara. É onde ficam as pastas das iniciativas e os links que o Mutirão abre para quem aprova.</span><a class="bt" data-p="sp" href="'+(P?P.raizUrl:"https://internal.example.test/sites/escola-exemplo")+'" target="_blank" rel="noopener">'+(sp?"Abrir de novo":"Abrir o SharePoint")+'</a></li>'+
+      passoPasta+
+      '<li class="'+(cl?"ok":"")+'"><span class="st">'+(cl?"feito":"a fazer")+'</span><b>3. Entrar no Claude</b><span>Com a sua conta pessoal do Claude. É ela que faz funcionar o “Pedir à IA” do Mutirão.</span><a class="bt" data-p="claude" href="https://claude.ai" target="_blank" rel="noopener">'+(cl?"Abrir de novo":"Abrir o Claude")+'</a></li>'+
+      '</ol><div class="rodape"><button type="button" data-p="dispensar">Fazer depois</button></div>';
+  }
+  box.addEventListener("click",function(e){ var b=e.target.closest("[data-p]"); if(!b) return; var k=b.dataset.p;
+    if(k==="sp"){ marca("sharepoint"); setTimeout(desenha,300); return; }
+    if(k==="claude"){ marca("claude"); setTimeout(desenha,300); return; }
+    if(k==="dispensar"){ marca("dispensado"); desenha(); return; }
+    if(k==="liberar"){ P.liberarPasta().then(desenha); return; }
+    if(k==="escolher"||k==="trocar"){ P.configurar().then(desenha); return; }
+  });
+  if(window.EPAuth) EPAuth.pronto.then(desenha); else desenha();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Não receber mais e-mails · Escola Exemplo</title>
+<link rel="icon" href="/ep-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<!-- página pública: abre sem login. Só grava o pedido de descadastro; não mostra nada da base. -->
+<script src="/mutirao/vendor/supabase.js"></script>
+<script src="/mutirao/config.js"></script>
+<style>
+  body{margin:0;background:#EDEAE1;font-family:'Source Sans 3','Segoe UI',Arial,sans-serif;color:#1C1E2B;font-size:16px;line-height:1.5}
+  .barra{max-width:640px;margin:0 auto;padding:18px 20px}.barra img{height:44px}
+  .caixa{max-width:560px;margin:10px auto 40px;background:#fff;border:1px solid #DCD6C8;border-radius:14px;padding:26px}
+  h1{font-family:'Source Serif 4',Georgia,serif;color:#25336F;font-size:26px;margin:0 0 8px;font-weight:600}
+  p{color:#5A6275;margin:0 0 14px}label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+  input{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1px solid #BDB6A6;border-radius:8px}
+  button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:8px;padding:10px 16px;background:#25336F;color:#fff;cursor:pointer;margin-top:14px}
+  button:disabled{opacity:.6}
+  .ok{background:#E2F3EA;color:#1f6b47;border-radius:10px;padding:14px;margin-top:14px}.nao{background:#FCE8E6;color:#A3261C;border-radius:10px;padding:14px;margin-top:14px}
+  :focus-visible{outline:3px solid #274B91;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="barra"><img src="/ep-logo.svg" alt="Escola Exemplo"></div>
+<main class="caixa">
+  <h1>Não receber mais e-mails da Escola</h1>
+  <p>Informe o e-mail em que você recebe as mensagens da Escola Exemplo. Ele sai da lista de divulgação. Inscrições que você fizer em atividades continuam valendo, e você segue recebendo os avisos dessas atividades.</p>
+  <form id="f" novalidate>
+    <label for="em">Seu e-mail</label>
+    <input id="em" type="email" autocomplete="email" required>
+    <button id="bt" type="submit">Não quero mais receber</button>
+  </form>
+  <div id="r" role="status" aria-live="polite"></div>
+</main>
+<script>
+(function(){
+  var CFG = window.MUTIRAO_CONFIG || {}, sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, {auth:{persistSession:false}});
+  var f = document.getElementById("f"), em = document.getElementById("em"), bt = document.getElementById("bt"), r = document.getElementById("r");
+  var q = new URLSearchParams(location.search).get("e"); if(q) em.value = q;
+  f.addEventListener("submit", function(ev){ ev.preventDefault(); var v = em.value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ r.className = "nao"; r.textContent = "Confira o e-mail digitado."; em.focus(); return; }
+    bt.disabled = true; r.className = ""; r.textContent = "Enviando…";
+    sb.rpc("mail_descadastrar", {p_email:v}).then(function(x){
+      if(x.error || x.data !== true) throw x.error || new Error("e-mail não aceito");
+      f.hidden = true; r.className = "ok"; r.textContent = "Pronto. Este e-mail não vai mais receber a divulgação da Escola Exemplo. Se mudar de ideia, é só se inscrever de novo no mailing.";
+    }).catch(function(){ bt.disabled = false; r.className = "nao"; r.textContent = "Não foi possível registrar agora. Tente de novo em alguns minutos ou escreva para a Escola."; });
+  });
+})();
+</script>
+</body>
+</html>

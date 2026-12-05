@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal de Vídeos EP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: barra superior com as quatro áreas; cada área é uma coluna de trabalho. O pedido abre como linha do tempo de 9 etapas + painel da etapa atual. */
+:root{
+  --ink:#16213a; --muted:#5b6478; --line:#d9dde6; --paper:#f4f5f8; --card:#ffffff;
+  --accent:#23468f; --accent-soft:#e6ecf8;
+  --ok:#1f7a4d; --ok-soft:#e3f3ea; --warn:#9a5b00; --warn-soft:#fbf0dc; --bad:#b3261e; --bad-soft:#fbe7e5; --ai:#5b3fa6; --ai-soft:#efeafb;
+  --f-display:"Archivo", "Helvetica Neue", Arial, sans-serif; --f-body:"IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --ink:#e6e9f2; --muted:#a0a8bb; --line:#2f3648; --paper:#121722; --card:#1a2030; --accent:#8fb0f0; --accent-soft:#22304f;
+  --ok:#6cd39b; --ok-soft:#183427; --warn:#f0b75c; --warn-soft:#3a2c14; --bad:#f2928b; --bad-soft:#3b1d1b; --ai:#b9a4f2; --ai-soft:#2b2343; color-scheme: dark; } }
+:root[data-theme="dark"]{
+  --ink:#e6e9f2; --muted:#a0a8bb; --line:#2f3648; --paper:#121722; --card:#1a2030; --accent:#8fb0f0; --accent-soft:#22304f;
+  --ok:#6cd39b; --ok-soft:#183427; --warn:#f0b75c; --warn-soft:#3a2c14; --bad:#f2928b; --bad-soft:#3b1d1b; --ai:#b9a4f2; --ai-soft:#2b2343; color-scheme: dark; }
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 var(--f-body)}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:26px;font-weight:800} h2{font-size:19px;font-weight:700} h3{font-size:15px;font-weight:700}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;gap:10px;align-items:baseline}
+.brand b{font-family:var(--f-display);font-weight:800;font-size:17px}
+.brand span{color:var(--muted);font-size:13px}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{padding:7px 12px;border-radius:6px;text-decoration:none;color:var(--muted);font-weight:500}
+nav a.on{background:var(--accent-soft);color:var(--accent)}
+.op-chip{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);text-decoration:none}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
+.proto{background:var(--warn-soft);color:var(--warn);font-size:13px;text-align:center;padding:6px 16px}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px;display:grid;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.muted{color:var(--muted)} .small{font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.p-wait{background:var(--accent-soft);color:var(--accent)} .p-you{background:var(--warn-soft);color:var(--warn)} .p-ai{background:var(--ai-soft);color:var(--ai)} .p-ok{background:var(--ok-soft);color:var(--ok)} .p-bad{background:var(--bad-soft);color:var(--bad)}
+.btn{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:7px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn.pri{color:#0e1424}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .btn.pri{color:#0e1424} }
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;border-left:4px solid var(--accent)}
+.stat b{font-family:var(--f-display);font-size:26px;display:block;font-variant-numeric:tabular-nums}
+.stat.you{border-left-color:var(--warn)} .stat.ai{border-left-color:var(--ai)} .stat.ok{border-left-color:var(--ok)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--muted);font-weight:600}
+.tbl{overflow-x:auto}
+.prog{display:flex;gap:3px;min-width:140px}
+.prog i{flex:1;height:7px;border-radius:2px;background:var(--line)}
+.prog i.done{background:var(--ok)} .prog i.cur{background:var(--warn)} .prog i.ai{background:var(--ai)}
+.linkrow{cursor:pointer} .linkrow:hover td{background:var(--accent-soft)}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:20px;align-items:start}
+@media (max-width:820px){.layout{grid-template-columns:1fr}}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.steps li{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:8px;border-radius:7px;cursor:pointer}
+.steps li.sel{background:var(--accent-soft)}
+.steps .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;border:1.5px solid var(--line);color:var(--muted)}
+.steps li.done .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.steps li.you .n{border-color:var(--warn);color:var(--warn);background:var(--warn-soft)}
+.steps li.ai .n{border-color:var(--ai);color:var(--ai);background:var(--ai-soft)}
+.steps .t{font-weight:600;font-size:14px} .steps .s{font-size:12.5px;color:var(--muted)}
+.who{font-size:11.5px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:4px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:3px}
+input[type=text],input[type=date],select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:var(--card)}
+textarea{min-height:90px;resize:vertical}
+.field{display:grid;gap:2px}
+.form{display:grid;gap:16px}
+.styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.style{border:1.5px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;background:var(--card);display:grid;text-align:left;padding:0}
+.style.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.style.off{cursor:not-allowed;opacity:.6}
+.style .th{height:150px;background:var(--paper);display:grid;place-items:center;overflow:hidden}
+.style .th img{width:100%;height:100%;object-fit:cover}
+.style .bd{padding:10px 12px;display:grid;gap:4px}
+.mono{font-family:var(--f-mono);font-size:13px}
+.console{background:#0f1420;color:#cfd6e6;border-radius:8px;padding:12px 14px;font-family:var(--f-mono);font-size:12.5px;line-height:1.6;max-height:300px;overflow:auto;white-space:pre-wrap}
+.console .c{color:#7d8aa5} .console .g{color:#7fd6a2} .console .y{color:#f0c674} .console .v{color:#b9a4f2}
+.lines{display:grid;gap:6px}
+.line{display:grid;grid-template-columns:32px 1fr auto;gap:8px;align-items:start;padding:8px;border:1px solid var(--line);border-radius:7px}
+.line .k{font-family:var(--f-mono);color:var(--muted);font-size:12px;padding-top:2px}
+.tag{font-family:var(--f-mono);font-size:12.5px;padding:0 4px;border-radius:4px;background:var(--ai-soft);color:var(--ai)}
+.tag.bad{background:var(--bad-soft);color:var(--bad)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;counter-reset:f}
+.flow div{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--paper);font-size:13.5px}
+.flow div b{display:block;font-size:12px;color:var(--accent);margin-bottom:2px}
+.note{border-left:3px solid var(--accent);padding:6px 12px;background:var(--accent-soft);border-radius:0 7px 7px 0;font-size:14px}
+.preview{display:grid;grid-template-columns:200px 1fr;gap:16px}
+@media (max-width:560px){.preview{grid-template-columns:1fr}}
+.vid{aspect-ratio:9/16;background:#222;border-radius:8px;overflow:hidden;position:relative}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.vid span{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:2px 8px;border-radius:4px}
+.radio{display:flex;gap:8px;flex-wrap:wrap}
+.radio label{font-weight:500;border:1px solid var(--line);border-radius:7px;padding:7px 12px;cursor:pointer;display:flex;gap:6px;align-items:center;margin:0}
+.radio input:checked + span{font-weight:700;color:var(--accent)}
+.logo-box{width:90px;height:56px;border:1px dashed var(--line);border-radius:6px;display:grid;place-items:center;font-size:11px;color:var(--muted);text-align:center}
+.hidden{display:none}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;font-size:14px;z-index:20}
+@media (prefers-reduced-motion:no-preference){.spin{display:inline-block;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="brand"><b>Vídeos EP</b><span>Portal de serviços · Escola Exemplo</span></div>
+  <nav aria-label="Áreas">
+    <a href="#pedidos" data-v="pedidos">Pedidos</a>
+    <a href="#novo" data-v="novo">Novo pedido</a>
+    <a href="#estilos" data-v="estilos">Estilos</a>
+    <a href="#operador" data-v="operador">Operador</a>
+  </nav>
+  <a class="op-chip" href="#operador"><span class="dot" id="opdot"></span><span id="opchip">Operador online · máquina de exemplo</span></a>
+</div></header>
+<div class="proto">Protótipo sem login. Os dados são de exemplo (o pedido 1936 é real) e o operador é simulado nesta página. Nada é enviado.</div>
+<main id="app"></main>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+const MINI = "data:image/jpeg;base64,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";
+
+/* ---------- estilos: o portal leria isto de listar_estilos.py ---------- */
+const ESTILOS = [
+ {slug:"riso-dossie", nome:"Riso-Dossiê", status:"aprovado", mini:MINI,
+  descricao_curta:"Folhas de um dossiê sobre a mesa: três tintas, lei com marca-texto, carimbos e anotações à mão.",
+  bom_para:["explicar uma lei ou regra","fato histórico com documentos","evento com dados e agenda"],
+  evitar_para:["depoimentos de pessoas","temas que pedem fotos ou vídeo real"],
+  formatos:["1080x1920"], duracao_s:{min:25,max:150,recomendada:40}},
+ {slug:"mixagem-2", nome:"Mixagem em preparação", status:"rascunho", mini:null,
+  descricao_curta:"Estilo sendo concebido nas mixagens de estilo. Aparece aqui como opção quando o status virar aprovado.",
+  bom_para:[], evitar_para:[], formatos:["1080x1920"], duracao_s:{min:20,max:90,recomendada:30}},
+ {slug:"mixagem-3", nome:"Mixagem em preparação", status:"rascunho", mini:null,
+  descricao_curta:"Idem. O estagiário não consegue escolher um estilo em rascunho.",
+  bom_para:[], evitar_para:[], formatos:["1080x1920","1080x1080"], duracao_s:{min:20,max:90,recomendada:30}},
+];
+
+/* ---------- as 9 etapas ---------- */
+const ETAPAS = [
+ {id:"pedido",   nome:"Pedido",            quem:"estagiário", tipo:"humano", aprova:false, desc:"Briefing, estilo e parceiros enviados."},
+ {id:"logos",    nome:"Logos de parceiros", quem:"operador (sem IA)", tipo:"maquina", aprova:true, desc:"preparar_logos.py tira fundo branco e mede legibilidade."},
+ {id:"roteiro",  nome:"Roteiro e fatos",   quem:"IA · agente roteiro", tipo:"ia", aprova:true, desc:"FACTS.md com fontes oficiais, locução e perguntas."},
+ {id:"direcao",  nome:"Direção de voz",    quem:"IA · agente direção de voz", tipo:"ia", aprova:true, desc:"Etiquetas do Eleven v4, pausas e pronúncia."},
+ {id:"voz",      nome:"Voz",               quem:"operador · ElevenLabs", tipo:"maquina", aprova:true, desc:"voz.py gera a locução e mede os tempos com Whisper."},
+ {id:"imagem",   nome:"Imagem",            quem:"IA · agente imagem", tipo:"ia", aprova:false, desc:"film.js no estilo escolhido, conferido quadro a quadro."},
+ {id:"previa",   nome:"Prévia",            quem:"operador (sem IA)", tipo:"maquina", aprova:true, desc:"previa.sh: 540×960, com voz, trilha e efeitos."},
+ {id:"final",    nome:"Versão final",      quem:"operador (sem IA)", tipo:"maquina", aprova:false, desc:"final.sh: 1080×1920, legendas, capa e conferência."},
+ {id:"entregue", nome:"Entregue",          quem:"—", tipo:"humano", aprova:false, desc:"Arquivos prontos para divulgação."},
+];
+const IDX = Object.fromEntries(ETAPAS.map((e,i)=>[e.id,i]));
+
+/* Etiquetas aceitas pelo Eleven v4 (mesma lista do voz.py) */
+const TAGS_OK = ["measured","lower, thoughtful","quiet, measured narration","quietly curious","gradually building energy","short pause","long pause","brief pause","thoughtful","warmly","curious","impressed","dramatically","surprised","sad","excited","delighted","softening, reflective","low, steady voice, restrained urgency","voice rising into firm resolve","warm, conversational tone, faint amusement","inhales deeply"];
+
+/* ---------- dados de exemplo ---------- */
+const FACTS_1936 = [
+ ["Em 1936, São Paulo elegeu 20 vereadores","ok","Câmara Exemplo, Biblioteca, Documentos da Câmara entre 1892 e 1937"],
+ ["Em novembro de 1937, a Constituição do Estado Novo dissolveu as Câmaras Municipais","ok","Constituição de 10/11/1937, art. 178 (Câmara dos Deputados, publicação original)"],
+ ["A TV Câmara produziu o documentário 1936 – O Parlamento Interrompido","ok","Câmara Exemplo, História e Memória"],
+ ["Debate sobre memória, democracia e comunicação pública","warn","Só no convite e no post da escola"],
+ ["Dia 24 de novembro, às 14h, na Câmara Municipal","warn","Convite; 24/11/2026 é terça (conferido no calendário)"],
+ ["Inscrições pelo link da bio","warn","Post da escola"],
+];
+const LOC_1936 = ["Em 1936, São Paulo elegeu 20 vereadores.","Em novembro do ano seguinte,","a Constituição do Estado Novo dissolveu as Câmaras Municipais.","Para entender essa história,","a TV Câmara produziu um documentário","que reconstitui essa legislatura interrompida,","a partir do acervo documental da Casa.","Após a exibição do filme,","faremos um debate sobre memória,","democracia e comunicação pública.","Com a participação dos Centros de Memória","da Câmara e do TRE São Paulo.","Dia 24 de novembro, às 14h, na Câmara Municipal.","Inscrições pelo link da bio."];
+const DIR_1936 = ["[measured] Em 1936, São Paulo elegeu 20 vereadores.","[Low, steady voice, restrained urgency] Em novembro do ano seguinte...","a Constituição do Estado Novo dissolveu as Câmaras Municipais.","[short pause] [quietly curious] Para entender essa história,","a TV Câmara produziu um documentário","que reconstitui essa legislatura interrompida,","a partir do acervo documental da Casa.","[warmly] Após a exibição do filme,","faremos um debate sobre memória,","democracia e comunicação pública.","Com a participação dos Centros de Memória","da Câmara e do TRE São Paulo.","[Voice rising into firm resolve] Dia 24 de novembro, às 14h || às quatorze horas, na Câmara Municipal.","[Warm, conversational tone, faint amusement] Inscrições pelo link da bio."];
+
+function novoLog(){return []}
+let PEDIDOS = [
+ {id:"1936", titulo:"1936 – O Parlamento Interrompido (chamada do evento)", estilo:"riso-dossie", quem:"Estagiária de comunicação", criado:"12/11", dur:40,
+  briefing:"Chamada de 30 a 40 s para a exibição do documentário da TV Câmara e debate, 24/11, 14h.",
+  parceiros:[{nome:"Centro de Memória Câmara Exemplo",st:"usar"},{nome:"CEMEL / TRE-SP",st:"usar pequeno"}],
+  etapa:IDX.previa, estado:"aprovar", ajustes:0,
+  facts:FACTS_1936, loc:LOC_1936, dir:DIR_1936,
+  hist:[["12/11 10:02","estagiário","Pedido enviado"],["12/11 10:03","operador","Logos preparados: 2 usar"],["12/11 10:20","revisor","Logos aprovados"],["12/11 10:21","IA","Roteiro: 16 afirmações, 9 conferidas, 7 só no convite · 6 min"],["12/11 11:05","revisor","Roteiro aprovado com edição na linha 4"],["12/11 11:06","IA","Direção de voz: 7 etiquetas, todas aceitas · 1 min"],["12/11 11:12","revisor","Direção aprovada"],["12/11 11:13","operador","Voz gerada: 612 caracteres, 38,6 s"],["12/11 11:30","revisor","Voz aprovada"],["12/11 11:31","IA","Imagem: film.js pronto, 14 quadros conferidos · 21 min"],["12/11 11:59","operador","Prévia pronta (7 min)"]]},
+ {id:"orcamento", titulo:"Aula aberta: como ler o orçamento da cidade (exemplo)", estilo:"riso-dossie", quem:"Estagiário de eventos", criado:"13/11", dur:35,
+  briefing:"Exemplo inventado para o protótipo. Divulgar uma aula aberta sobre o orçamento municipal.",
+  parceiros:[], etapa:IDX.roteiro, estado:"aprovar", ajustes:0,
+  facts:[["Data, horário e local da aula","bad","Nenhuma fonte enviada: falta o convite ou a página do evento"],["O que é o orçamento municipal (LOA)","ok","Lei Orgânica do Município, sem trecho na tela"]],
+  loc:["A cidade decide todo ano onde vai gastar.","Quer aprender a ler esse documento?","Venha para a aula aberta da Escola Exemplo."],
+  dir:null, perguntas:["Qual é a data, o horário e o local? O briefing não diz e nenhum anexo traz.","Há inscrição? Se houver, qual link aparece no fim?"],
+  hist:[["13/11 09:40","estagiário","Pedido enviado"],["13/11 09:41","operador","Sem parceiros: etapa de logos pulada"],["13/11 09:41","IA","Roteiro com 2 perguntas em aberto · 4 min"]]},
+ {id:"pj", titulo:"Parlamento Jovem 2027: abertura das inscrições (exemplo)", estilo:"riso-dossie", quem:"Estagiária do PJ", criado:"14/11", dur:40,
+  briefing:"Exemplo inventado para o protótipo.", parceiros:[{nome:"Secretaria parceira (logo enviado em JPG)",st:"revisar"}],
+  etapa:IDX.logos, estado:"fila", ajustes:0, facts:null, loc:null, dir:null,
+  hist:[["14/11 08:15","estagiário","Pedido enviado"]]},
+];
+
+/* ---------- operador simulado ---------- */
+const OP = {online:true, maquina:"máquina de exemplo (máquina de exemplo)", motor:"claude", modelo:"sonnet", ultimo:"agora",
+  log:[
+   ["c","# o operador pergunta à fila a cada 30 s se há trabalho"],
+   ["","GET /fila?operador=mac-ep → 1 tarefa: pj · logos"],
+  ]};
+const MOTORES = {
+ claude:{nome:"Claude Code · assinatura", cmd:(p,e)=>`claude -p "Siga o AGENTS.md desta pasta" --model sonnet --output-format json   # pasta projetos/${p}, etapa ${e}`, custo:"limites da assinatura Pro/Max"},
+ codex:{nome:"Codex CLI · assinatura ChatGPT", cmd:(p,e)=>`codex exec --sandbox workspace-write --json "Siga o AGENTS.md desta pasta"   # projetos/${p}, etapa ${e}`, custo:"limites do plano ChatGPT"},
+ opencode:{nome:"OpenCode · OpenRouter", cmd:(p,e)=>`opencode run --auto --model openrouter/openai/gpt-6.1 "Siga o AGENTS.md desta pasta"   # projetos/${p}, etapa ${e}, teto US$ 1,10`, custo:"pago por uso, teto por execução"},
+};
+
+/* ---------- utilidades ---------- */
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const agora = ()=>{const d=new Date();return `${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.remove("hidden");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.add("hidden"),2600)}
+function estiloDe(slug){return ESTILOS.find(e=>e.slug===slug)}
+function situacao(p){
+  const e=ETAPAS[p.etapa];
+  if(e.id==="entregue") return ["Entregue","p-ok"];
+  if(p.estado==="aprovar") return [`Aprovar: ${e.nome.toLowerCase()}`,"p-you"];
+  if(p.estado==="rodando") return [e.tipo==="ia"?`IA trabalhando: ${e.nome.toLowerCase()}`:`Operador: ${e.nome.toLowerCase()}`,"p-ai"];
+  if(p.estado==="ajuste") return [`Ajuste pedido: ${e.nome.toLowerCase()}`,"p-ai"];
+  return [`Na fila: ${e.nome.toLowerCase()}`,"p-wait"];
+}
+function prog(p){return `<div class="prog" aria-label="etapa ${p.etapa+1} de 9">${ETAPAS.map((e,i)=>`<i class="${i<p.etapa||ETAPAS[p.etapa].id==="entregue"?"done":i===p.etapa?(p.estado==="aprovar"?"cur":"ai"):""}"></i>`).join("")}</div>`}
+
+/* ---------- avanço do processo ---------- */
+function registrar(p,quem,txt){p.hist.push([agora(),quem,txt])}
+function avancar(p){
+  p.etapa++;
+  if(ETAPAS[p.etapa].id==="logos" && !p.parceiros.length){registrar(p,"operador","Sem parceiros: etapa de logos pulada");p.etapa++}
+  p.estado = ETAPAS[p.etapa].id==="entregue" ? "feito" : "fila";
+}
+function aprovar(p){registrar(p,"revisor",`${ETAPAS[p.etapa].nome} aprovado`);avancar(p);render();toast("Aprovado. O operador pega a próxima etapa.")}
+function pedirAjuste(p,txt){
+  if(!txt.trim()){toast("Escreva o que precisa mudar.");return}
+  p.ajustes++; registrar(p,"revisor",`Ajuste pedido: ${txt}`); p.estado="ajuste"; p.ajusteTxt=txt; render(); toast("Ajuste enviado ao operador.")
+}
+function oplog(cls,t){OP.log.push([cls,t]); if(OP.log.length>80) OP.log.shift()}
+function proximaTarefa(){return PEDIDOS.find(p=>p.estado==="fila"||p.estado==="ajuste")}
+function rodarOperador(){
+  const p=proximaTarefa(); if(!p){toast("A fila está vazia.");return}
+  const e=ETAPAS[p.etapa], aj=p.estado==="ajuste";
+  p.estado="rodando"; render();
+  oplog("c",`# ${agora()} tarefa: ${p.id} · ${e.nome}${aj?" (rodada de ajuste)":""}`);
+  oplog("","GET /pedidos/"+p.id+"/arquivos → pedido.md, parceiros/, aprovações");
+  if(e.tipo==="ia"){
+    oplog("",`python3 ferramentas/montar_projeto.py projetos/${p.id} --estilo ${p.estilo} --etapa ${e.id==="direcao"?"direcao-voz":e.id}`);
+    oplog("v",`python3 ferramentas/rodar_agente.py projetos/${p.id} --motor ${OP.motor}${aj?` --ajuste "${p.ajusteTxt}"`:""}`);
+    oplog("c","  → "+MOTORES[OP.motor].cmd(p.id,e.id));
+  } else {
+    const cmd={logos:"python3 ferramentas/preparar_logos.py",voz:"~/lemo-opuscar/.venv/bin/python ferramentas/voz.py",previa:"sh ferramentas/previa.sh",final:"sh ferramentas/final.sh"}[e.id];
+    oplog("",`${cmd} projetos/${p.id}`);
+  }
+  setTimeout(()=>{
+    oplog("g",`PUT /pedidos/${p.id} → arquivos enviados, estado: ${e.aprova?"aguardando aprovação":"pronto"}`);
+    concluir(p,e,aj); render();
+  }, 1400);
+}
+function concluir(p,e,aj){
+  const quem = e.tipo==="ia"?"IA":"operador";
+  if(e.id==="logos"){p.parceiros.forEach(x=>{if(x.st==="revisar")x.st="usar pequeno"});registrar(p,quem,"Logos preparados: fundo branco removido, prova gerada")}
+  if(e.id==="roteiro"){ if(!p.facts){p.facts=[["(o agente preencheria a partir do briefing e das fontes)","warn","—"]];p.loc=["(locução proposta pelo agente)"]} registrar(p,quem,aj?"Roteiro refeito com o ajuste":"Roteiro, fatos e perguntas prontos") }
+  if(e.id==="direcao"){ p.dir = p.dir || (p.loc||[]).map((l,i)=>(i===0?"[measured] ":"")+l); registrar(p,quem,"Direção de voz pronta") }
+  if(e.id==="voz") registrar(p,quem,`Voz gerada: ${caracteres(p)} caracteres`);
+  if(e.id==="imagem") registrar(p,quem,aj?"film.js ajustado":"film.js pronto, quadros conferidos");
+  if(e.id==="previa") registrar(p,quem,"Prévia pronta");
+  if(e.id==="final") registrar(p,quem,"Versão final, legendas e capa prontas");
+  if(e.aprova){p.estado="aprovar"} else {avancar(p)}
+  if(ETAPAS[p.etapa].id==="previa" && p.estado==="fila" && e.id==="imagem"){/* a prévia segue direto */}
+}
+function caracteres(p){return (p.dir||p.loc||[]).join(" ").replace(/\[[^\]]*\]/g,"").length}
+
+/* ---------- telas ---------- */
+function telaPedidos(){
+  const c={you:0,ai:0,fila:0,ok:0};
+  PEDIDOS.forEach(p=>{const s=situacao(p)[1]; if(s==="p-you")c.you++; else if(s==="p-ai")c.ai++; else if(s==="p-ok")c.ok++; else c.fila++});
+  return `
+  <div class="row" style="justify-content:space-between"><h1>Pedidos de vídeo</h1><a class="btn pri" href="#novo">Novo pedido</a></div>
+  <div class="stats">
+    <div class="stat you"><b>${c.you}</b>esperando aprovação</div>
+    <div class="stat ai"><b>${c.ai}</b>com a IA ou o operador</div>
+    <div class="stat"><b>${c.fila}</b>na fila</div>
+    <div class="stat ok"><b>${c.ok}</b>entregues</div>
+  </div>
+  <div class="card tbl"><table>
+   <thead><tr><th>Pedido</th><th>Estilo</th><th>Situação</th><th>Etapas</th><th>Enviado</th></tr></thead>
+   <tbody>${PEDIDOS.map(p=>{const [t,k]=situacao(p);return `<tr class="linkrow" tabindex="0" data-go="p-${p.id}">
+     <td><b>${esc(p.titulo)}</b><div class="small muted">${esc(p.quem)}</div></td>
+     <td>${esc(estiloDe(p.estilo).nome)}</td><td><span class="pill ${k}">${t}</span></td><td>${prog(p)}</td><td class="small">${p.criado}</td></tr>`}).join("")}</tbody>
+  </table></div>`;
+}
+
+function telaNovo(){
+  const ok=ESTILOS.filter(e=>e.status==="aprovado");
+  return `
+  <h1>Novo pedido de vídeo</h1>
+  <p class="muted" style="margin:0">O pedido vai para a fila do operador. Você acompanha e aprova cada etapa na página do pedido.</p>
+  <form class="form card" id="fnovo" novalidate>
+   <div class="field"><label>1. Estilo do vídeo</label><div class="hint">Só aparecem como opção os estilos aprovados. Veja exemplos em <a href="#estilos">Estilos</a>.</div>
+    <div class="styles" style="margin-top:8px">${ESTILOS.map(e=>`
+     <button type="button" class="style ${e.status!=="aprovado"?"off":""} ${e.slug===ok[0].slug?"sel":""}" data-estilo="${e.slug}" ${e.status!=="aprovado"?"disabled":""} aria-pressed="${e.slug===ok[0].slug}">
+      <div class="th">${e.mini?`<img src="${e.mini}" alt="">`:`<span class="small muted">sem miniatura</span>`}</div>
+      <div class="bd"><div class="row" style="justify-content:space-between"><b>${esc(e.nome)}</b><span class="pill ${e.status==="aprovado"?"p-ok":"p-wait"}">${e.status}</span></div>
+      <span class="small muted">${esc(e.descricao_curta)}</span>
+      ${e.bom_para.length?`<span class="small"><b>Bom para:</b> ${e.bom_para.join(", ")}</span>`:""}</div>
+     </button>`).join("")}</div>
+   </div>
+   <div class="grid2">
+    <div class="field"><label for="ftit">2. Título do pedido</label><input type="text" id="ftit" placeholder="ex.: Chamada da aula aberta sobre orçamento"></div>
+    <div class="field"><label for="ftipo">Tipo de vídeo</label><select id="ftipo"><option>Divulgação de evento</option><option>Explicação de lei ou regra</option><option>Fato histórico</option><option>Balanço de atividade</option></select></div>
+   </div>
+   <div class="field"><label for="fdur">3. Duração: <span id="fdurv">40</span> s</label><input type="range" id="fdur" min="25" max="150" value="40" step="5" style="width:100%"><div class="hint" id="fdurh">Este estilo aceita de 25 a 150 s. Recomendado: 40 s.</div></div>
+   <div class="field"><label for="fbri">4. Briefing</label><textarea id="fbri" placeholder="O que o vídeo precisa dizer, para quem, e qual é a chamada final (inscrição, data, link)."></textarea>
+    <div class="hint">A IA só usa o que estiver aqui e nos anexos. Datas, horários e locais precisam vir de um convite ou de uma página oficial.</div></div>
+   <div class="field"><label for="ffon">5. Fontes e anexos</label><input type="text" id="ffon" placeholder="links oficiais (Câmara Exemplo, leis, página do evento), um por linha">
+    <div class="row" style="margin-top:8px"><input type="file" id="fanex" multiple aria-label="anexar convite ou documentos"><span class="hint">convite, post, PDF da lei</span></div></div>
+   <div class="field"><label>6. Parceiros</label><div class="hint">Um por linha, com o logo se tiver. O operador tira o fundo branco e confere se o logo fica legível; você aprova a prova antes do vídeo.</div>
+    <div id="fparc" class="lines" style="margin-top:8px"></div>
+    <div><button type="button" class="btn ghost" id="addparc" style="margin-top:8px">Adicionar parceiro</button></div></div>
+   <div class="grid2">
+    <div class="field"><label for="fvoz">7. Voz</label><select id="fvoz"><option>Mariana (ElevenLabs)</option><option>Voz de teste local (VoiceStudio, só rascunho)</option></select></div>
+    <div class="field"><label for="fpra">Prazo desejado</label><input type="date" id="fpra"></div>
+   </div>
+   <div class="field"><label for="fquem">Seu nome</label><input type="text" id="fquem" placeholder="Nome do estagiário"></div>
+   <div class="row"><button class="btn pri" type="submit">Enviar pedido</button><span class="small muted">Revisor das aprovações: coordenação da escola</span></div>
+  </form>`;
+}
+
+function linhaParceiro(){return `<div class="line" style="grid-template-columns:1fr auto auto"><input type="text" placeholder="nome do parceiro" aria-label="nome do parceiro"><input type="file" accept="image/*,.pdf,.svg,.eps" aria-label="logo do parceiro"><button type="button" class="btn ghost" data-rmparc>Remover</button></div>`}
+
+function telaEstilos(){
+  return `<h1>Estilos</h1>
+  <p class="muted" style="margin:0;max-width:65ch">Cada estilo é uma pasta em <span class="mono">videos-ep/estilos/</span> com as regras visuais, o motor de desenho e a receita da trilha. O portal lê a ficha <span class="mono">estilo.json</span> de cada um e só oferece os aprovados.</p>
+  <div class="styles">${ESTILOS.map(e=>`<div class="style ${e.status!=="aprovado"?"off":""}" style="cursor:default">
+   <div class="th" style="height:220px">${e.mini?`<img src="${e.mini}" alt="quadro de exemplo do estilo ${esc(e.nome)}">`:`<span class="small muted">sem miniatura</span>`}</div>
+   <div class="bd"><div class="row" style="justify-content:space-between"><b>${esc(e.nome)}</b><span class="pill ${e.status==="aprovado"?"p-ok":"p-wait"}">${e.status}</span></div>
+   <span class="small">${esc(e.descricao_curta)}</span>
+   ${e.bom_para.length?`<span class="small"><b>Bom para:</b> ${e.bom_para.join("; ")}</span>`:""}
+   ${e.evitar_para.length?`<span class="small"><b>Evitar:</b> ${e.evitar_para.join("; ")}</span>`:""}
+   <span class="small muted">${e.formatos.join(", ")} · ${e.duracao_s.min}–${e.duracao_s.max} s</span></div></div>`).join("")}</div>
+  <div class="card"><h2>O que tem em cada pasta de estilo</h2>
+   <div class="tbl" style="margin-top:8px"><table><tbody>
+    <tr><td class="mono">estilo.json</td><td>A ficha que esta tela mostra: nome, miniatura, para que serve, formatos, duração, fontes, cores, status.</td></tr>
+    <tr><td class="mono">STYLE.md</td><td>As regras visuais que o agente de imagem segue.</td></tr>
+    <tr><td class="mono">base/</td><td>O motor de desenho e as fontes do estilo.</td></tr>
+    <tr><td class="mono">som.json</td><td>A receita da trilha e dos efeitos (instrumento, andamento, volume de cada efeito). Sem custo de IA.</td></tr>
+    <tr><td class="mono">referencia/</td><td>Quadros aprovados e um roteiro de exemplo.</td></tr>
+   </tbody></table></div></div>`;
+}
+
+function telaOperador(){
+  const fila=PEDIDOS.filter(p=>["fila","ajuste","rodando"].includes(p.estado));
+  return `<div class="row" style="justify-content:space-between"><h1>Operador</h1>
+   <button class="btn pri" id="oprun" ${proximaTarefa()?"":"disabled"}>Simular: operador pega a próxima tarefa</button></div>
+  <div class="grid2">
+   <div class="card" style="display:grid;gap:8px"><h2>Máquina</h2>
+    <div class="row"><span class="dot"></span><b>${OP.maquina}</b><span class="pill p-ok">online</span></div>
+    <div class="small muted">Última verificação: ${OP.ultimo}. O operador é um pequeno programa no Mac que pergunta à fila, a cada 30 s, se há trabalho. Ele só faz chamadas de saída: não abre porta nem precisa de IP fixo.</div>
+    <div class="field" style="margin-top:6px"><label>Motor de IA usado nas etapas de roteiro, direção de voz e imagem</label>
+     <div class="radio">${Object.entries(MOTORES).map(([k,m])=>`<label><input type="radio" name="motor" value="${k}" ${OP.motor===k?"checked":""}><span>${m.nome}</span></label>`).join("")}</div>
+     <div class="hint">${MOTORES[OP.motor].custo}. Os três leem o mesmo AGENTS.md de cada etapa.</div></div>
+   </div>
+   <div class="card"><h2>Fila</h2>${fila.length?`<ul class="small" style="padding-left:18px;margin:8px 0 0">${fila.map(p=>`<li><b>${esc(p.id)}</b> · ${ETAPAS[p.etapa].nome} ${p.estado==="ajuste"?"(ajuste)":p.estado==="rodando"?"(rodando)":""}</li>`).join("")}</ul>`:`<p class="muted">Nada na fila. Tudo está esperando aprovação ou entregue.</p>`}</div>
+  </div>
+  <div class="card"><h2>Como o portal conversa com o Mac</h2>
+   <div class="flow" style="margin-top:10px">
+    <div><b>1 · Portal</b>O estagiário envia o pedido. O site grava o pedido e os anexos na fila (por exemplo, no Supabase de exemplo).</div>
+    <div><b>2 · Fila</b>Cada pedido tem etapa e estado: na fila, rodando, aguardando aprovação, ajuste.</div>
+    <div><b>3 · Operador</b>O programa no Mac pergunta "tem trabalho?", baixa os arquivos e monta a pasta do projeto.</div>
+    <div><b>4 · IA</b>Ele chama <span class="mono">claude -p</span> (ou <span class="mono">codex exec</span>) dentro da pasta. É um comando que roda e termina, sem conversa.</div>
+    <div><b>5 · Volta</b>O operador envia os arquivos prontos (FACTS, locução, prévia) e muda o estado para aguardando aprovação.</div>
+    <div><b>6 · Aprovação</b>O revisor aprova ou pede ajuste no portal. O ajuste volta à fila e o operador retoma a mesma sessão.</div>
+   </div></div>
+  <div class="card"><h2>Registro do operador</h2><div class="console" id="console" style="margin-top:10px">${OP.log.map(([c,t])=>`<span class="${c}">${esc(t)}</span>`).join("\n")}</div></div>`;
+}
+
+function telaPedido(id){
+  const p=PEDIDOS.find(x=>x.id===id); if(!p) return `<p>Pedido não encontrado. <a href="#pedidos">Voltar</a></p>`;
+  const sel = p._ver ?? p.etapa; const [t,k]=situacao(p);
+  return `<div><a href="#pedidos" class="small">← Pedidos</a></div>
+  <div class="row" style="justify-content:space-between"><div><h1>${esc(p.titulo)}</h1><div class="small muted">${esc(estiloDe(p.estilo).nome)} · ${p.dur} s · ${esc(p.quem)} · ${p.ajustes} ajuste(s)</div></div><span class="pill ${k}">${t}</span></div>
+  <div class="layout">
+   <div class="card"><ol class="steps">${ETAPAS.map((e,i)=>{
+     const cls = i<p.etapa||ETAPAS[p.etapa].id==="entregue"?"done":i===p.etapa?(p.estado==="aprovar"?"you":"ai"):"";
+     const sub = i<p.etapa?"feito":i===p.etapa?situacao(p)[0]:e.quem;
+     return `<li class="${cls} ${i===sel?"sel":""}" data-ver="${i}" tabindex="0"><span class="n">${i<p.etapa?"✓":i+1}</span><span><span class="t">${e.nome}</span><br><span class="s">${esc(sub)}</span></span></li>`}).join("")}</ol></div>
+   <div style="display:grid;gap:16px">${painel(p,sel)}
+    <div class="card"><h2>Histórico</h2><div class="tbl"><table style="margin-top:6px"><tbody>${p.hist.slice().reverse().map(h=>`<tr><td class="small mono" style="white-space:nowrap">${h[0]}</td><td><span class="who">${h[1]}</span></td><td class="small">${esc(h[2])}</td></tr>`).join("")}</tbody></table></div></div>
+   </div>
+  </div>`;
+}
+
+function botoesAprovacao(p,rotulo){
+  return `<div class="field" style="margin-top:14px"><label for="ajtxt">Pedir ajuste (opcional)</label><textarea id="ajtxt" placeholder="O que precisa mudar. Ex.: na linha 4, trocar 'documentário' por 'filme'."></textarea></div>
+   <div class="row" style="margin-top:10px"><button class="btn pri" data-acao="aprovar">${rotulo}</button><button class="btn" data-acao="ajuste">Enviar pedido de ajuste</button></div>`;
+}
+
+function painel(p,i){
+  const e=ETAPAS[i], atual = i===p.etapa, aguardando = atual && p.estado==="aprovar";
+  const cab = `<div class="row" style="justify-content:space-between"><h2>${i+1}. ${e.nome}</h2><span class="who">${e.quem}</span></div><p class="small muted" style="margin:4px 0 12px">${e.desc}</p>`;
+  if(i>p.etapa) return `<div class="card">${cab}<p class="muted">Ainda não chegou nesta etapa.</p></div>`;
+  if(atual && (p.estado==="fila"||p.estado==="ajuste")) return `<div class="card">${cab}<div class="note">Na fila do operador${p.estado==="ajuste"?", com o seu pedido de ajuste":""}. Veja em <a href="#operador">Operador</a> ou simule: <button class="btn" id="oprun2" style="margin-left:6px">Operador pega a tarefa</button></div></div>`;
+  if(atual && p.estado==="rodando") return `<div class="card">${cab}<p><span class="spin">◌</span> ${e.tipo==="ia"?"A IA está trabalhando nesta etapa no máquina de exemplo.":"O operador está rodando esta etapa."}</p></div>`;
+  let corpo="";
+  if(e.id==="pedido") corpo = `<p style="margin:0">${esc(p.briefing)}</p><p class="small muted">Duração pedida: ${p.dur} s · Estilo: ${esc(estiloDe(p.estilo).nome)}</p>`;
+  if(e.id==="logos") corpo = p.parceiros.length? `<div class="row">${p.parceiros.map(x=>`<div style="display:grid;gap:4px;justify-items:start"><div class="logo-box">${esc(x.nome.split(" ")[0])}</div><span class="small">${esc(x.nome)}</span><span class="pill ${x.st==="usar"?"p-ok":x.st==="revisar"?"p-wait":x.st==="não usar"?"p-bad":"p-you"}">${x.st}</span></div>`).join("")}</div>
+     <p class="small muted">A prova mostra cada logo sobre papel claro e sobre fundo escuro, no tamanho em que entra na assinatura. "Usar pequeno" quer dizer que o arquivo é fraco e o logo fica menor; "escrever o nome" substitui um logo ilegível pelo nome em texto.</p>` : `<p class="muted">Sem parceiros.</p>`;
+  if(e.id==="roteiro") corpo = `<h3>Fatos (FACTS.md)</h3><div class="tbl"><table><thead><tr><th>Afirmação</th><th>Status</th><th>Fonte</th></tr></thead><tbody>${(p.facts||[]).map(f=>`<tr><td>${esc(f[0])}</td><td><span class="pill ${f[1]==="ok"?"p-ok":f[1]==="warn"?"p-you":"p-bad"}">${f[1]==="ok"?"conferido":f[1]==="warn"?"só no convite":"sem fonte"}</span></td><td class="small">${esc(f[2])}</td></tr>`).join("")}</tbody></table></div>
+     ${p.perguntas?`<h3 style="margin-top:14px">Perguntas do agente</h3><ul>${p.perguntas.map(q=>`<li>${esc(q)}</li>`).join("")}</ul><div class="note">Responda no campo de ajuste. Sem as respostas, o vídeo não pode dizer data nem local.</div>`:""}
+     <h3 style="margin-top:14px">Locução (até 45 caracteres por linha)</h3><div class="lines">${(p.loc||[]).map((l,j)=>`<div class="line"><span class="k">${String(j+1).padStart(2,"0")}</span><span>${esc(l)}</span><span class="small ${l.length>45?"":"muted"}" style="${l.length>45?"color:var(--bad)":""}">${l.length}</span></div>`).join("")}</div>`;
+  if(e.id==="direcao") corpo = `<p class="small" style="margin-top:0">Etiquetas em <span class="tag">roxo</span> estão na lista do Eleven v4. Em <span class="tag bad">vermelho</span>, a etiqueta não é reconhecida e pode ser falada em voz alta: o portal bloqueia a aprovação até corrigir.</p>
+     <div class="lines" id="dirlines">${(p.dir||[]).map((l,j)=>`<div class="line"><span class="k">${String(j+1).padStart(2,"0")}</span><span contenteditable="${aguardando}" data-dir="${j}" spellcheck="false">${pintaTags(l)}</span><span></span></div>`).join("")}</div>
+     <p class="small muted" id="dirinfo">${infoTags(p.dir||[])}</p>`;
+  if(e.id==="voz") corpo = `<div class="row"><audio controls aria-label="locução gerada" style="max-width:100%"></audio><span class="small muted">(no portal real, a voz gerada toca aqui)</span></div><p class="small">${caracteres(p)} caracteres · cerca de ${caracteres(p)} créditos do plano ElevenLabs · voz Mariana · Eleven v4</p>`;
+  if(e.id==="imagem") corpo = `<p style="margin:0">O agente escreveu o <span class="mono">film.js</span> e conferiu os quadros. Quadros de controle:</p><div class="row" style="margin-top:10px">${[1,2,3].map(()=>`<img src="${MINI}" alt="quadro de controle" style="width:90px;border-radius:6px">`).join("")}</div>`;
+  if(e.id==="previa") corpo = `<div class="preview"><div class="vid"><img src="${MINI}" alt="quadro da prévia"><span>prévia · 540×960 · ${p.dur} s</span></div>
+     <div><p style="margin-top:0">Assista com som. Confira: a voz e a legenda batem? Os logos estão legíveis e sem fundo branco? Algum fato fora do FACTS?</p>
+     <ul class="small"><li>Para pedir ajuste, diga o segundo e o que mudar. Ex.: "aos 12 s, a folha troca antes da frase acabar".</li><li>Cada rodada de ajuste custa uma nova execução da IA (com assinatura, gasta limite; com OpenRouter, cerca de US$ 0,30 a 1,00).</li></ul></div></div>`;
+  if(e.id==="final") corpo = `<p style="margin:0">Versão final gerada, sem IA.</p>`;
+  if(e.id==="entregue") corpo = `<div class="tbl"><table><tbody>
+     <tr><td class="mono">${p.id}.mp4</td><td class="small">1080×1920 · 24 q/s · −14 LUFS</td><td><button class="btn" data-fake>Baixar</button></td></tr>
+     <tr><td class="mono">${p.id}.srt</td><td class="small">legendas</td><td><button class="btn" data-fake>Baixar</button></td></tr>
+     <tr><td class="mono">capa.jpg</td><td class="small">capa para o post</td><td><button class="btn" data-fake>Baixar</button></td></tr>
+     <tr><td class="mono">conferencia.txt</td><td class="small">duração, volume, trechos pretos, tamanho</td><td><button class="btn" data-fake>Ver</button></td></tr></tbody></table></div>`;
+  const rot = {logos:"Aprovar logos",roteiro:"Aprovar fatos e locução",direcao:"Aprovar direção de voz",voz:"Aprovar a voz",previa:"Aprovar e fazer a versão final"}[e.id];
+  return `<div class="card">${cab}${corpo}${aguardando?botoesAprovacao(p,rot):(i<p.etapa?`<p class="small muted" style="margin-bottom:0">Etapa concluída.</p>`:"")}</div>`;
+}
+function pintaTags(l){return esc(l).replace(/\[([^\]]+)\]/g,(m,t)=>`<span class="tag ${TAGS_OK.includes(t.trim().toLowerCase())?"":"bad"}">[${t}]</span>`)}
+function tagsRuins(arr){return arr.flatMap(l=>[...l.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1].trim().toLowerCase())).filter(t=>!TAGS_OK.includes(t))}
+function infoTags(arr){const n=arr.join(" ").match(/\[[^\]]+\]/g)?.length||0, r=tagsRuins(arr); return r.length?`<b style="color:var(--bad)">${r.length} etiqueta(s) não reconhecida(s): ${[...new Set(r)].join(", ")}</b>`:`${n} etiquetas, todas aceitas.`}
+
+/* ---------- roteamento e eventos ---------- */
+function vista(){const h=location.hash.slice(1)||"pedidos";return h}
+function render(){
+  const v=vista(); let html;
+  if(v.startsWith("p-")) html=telaPedido(v.slice(2));
+  else html={pedidos:telaPedidos,novo:telaNovo,estilos:telaEstilos,operador:telaOperador}[v]?.()||telaPedidos();
+  $("#app").innerHTML=html;
+  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on", a.dataset.v===v || (v.startsWith("p-")&&a.dataset.v==="pedidos")));
+  const con=$("#console"); if(con) con.scrollTop=con.scrollHeight;
+  if(v==="novo") ligarNovo();
+}
+function ligarNovo(){
+  const box=$("#fparc"); box.insertAdjacentHTML("beforeend",linhaParceiro());
+  const dur=$("#fdur"); dur.oninput=()=>$("#fdurv").textContent=dur.value;
+}
+document.addEventListener("click",ev=>{
+  const t=ev.target;
+  const go=t.closest("[data-go]"); if(go){location.hash=go.dataset.go;return}
+  const st=t.closest("[data-estilo]"); if(st&&!st.disabled){document.querySelectorAll("[data-estilo]").forEach(b=>{b.classList.toggle("sel",b===st);b.setAttribute("aria-pressed",b===st)});const e=estiloDe(st.dataset.estilo);const d=$("#fdur");d.min=e.duracao_s.min;d.max=e.duracao_s.max;$("#fdurh").textContent=`Este estilo aceita de ${e.duracao_s.min} a ${e.duracao_s.max} s. Recomendado: ${e.duracao_s.recomendada} s.`;return}
+  if(t.id==="addparc"){$("#fparc").insertAdjacentHTML("beforeend",linhaParceiro());return}
+  if(t.matches("[data-rmparc]")){t.closest(".line").remove();return}
+  if(t.id==="oprun"||t.id==="oprun2"){rodarOperador();return}
+  if(t.matches("[data-fake]")){toast("No protótipo não há arquivo. No portal real, o download sai daqui.");return}
+  const li=t.closest("[data-ver]"); if(li){const p=PEDIDOS.find(x=>x.id===vista().slice(2)); p._ver=+li.dataset.ver; render(); return}
+  const ac=t.closest("[data-acao]"); if(ac){const p=PEDIDOS.find(x=>x.id===vista().slice(2)); delete p._ver;
+    if(ac.dataset.acao==="aprovar"){ if(ETAPAS[p.etapa].id==="direcao"&&tagsRuins(p.dir).length){toast("Corrija as etiquetas em vermelho antes de aprovar.");return} aprovar(p)}
+    else pedirAjuste(p,$("#ajtxt").value); return}
+});
+document.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target.matches("[data-go],[data-ver]")){ev.target.click()}});
+document.addEventListener("change",ev=>{if(ev.target.name==="motor"){OP.motor=ev.target.value;oplog("c",`# motor trocado para ${MOTORES[OP.motor].nome}`);render()}});
+document.addEventListener("input",ev=>{const el=ev.target.closest("[data-dir]"); if(!el) return; const p=PEDIDOS.find(x=>x.id===vista().slice(2)); p.dir[+el.dataset.dir]=el.textContent; $("#dirinfo").innerHTML=infoTags(p.dir)});
+document.addEventListener("focusout",ev=>{const el=ev.target.closest("[data-dir]"); if(el){el.innerHTML=pintaTags(el.textContent)}});
+document.addEventListener("submit",ev=>{ev.preventDefault(); if(ev.target.id!=="fnovo") return;
+  const tit=$("#ftit").value.trim(), bri=$("#fbri").value.trim();
+  if(!tit||!bri){toast("Preencha pelo menos o título e o briefing.");return}
+  const est=document.querySelector("[data-estilo].sel").dataset.estilo;
+  const parc=[...document.querySelectorAll("#fparc .line")].map(l=>{const n=l.querySelector("input[type=text]").value.trim(), f=l.querySelector("input[type=file]").files.length; return n?{nome:n,st:f?"revisar":"escrever o nome"}:null}).filter(Boolean);
+  const id="v"+(PEDIDOS.length+1);
+  const p={id,titulo:tit,estilo:est,quem:$("#fquem").value.trim()||"Estagiário",criado:agora().slice(0,5),dur:+$("#fdur").value,briefing:bri,parceiros:parc,etapa:0,estado:"fila",ajustes:0,facts:null,loc:null,dir:null,hist:[]};
+  registrar(p,"estagiário","Pedido enviado"); avancar(p); PEDIDOS.unshift(p);
+  oplog("","POST /pedidos → "+id+" entrou na fila");
+  location.hash="p-"+id; toast("Pedido enviado. Ele já está na fila do operador.");
+});
+window.addEventListener("hashchange",render);
+render();
+</script>
+</body>
+</html>

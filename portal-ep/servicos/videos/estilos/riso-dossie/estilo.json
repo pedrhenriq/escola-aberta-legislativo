@@ -1,0 +1,93 @@
+{
+  "slug": "riso-dossie",
+  "nome": "Riso-Dossiê",
+  "descricao_curta": "Folhas de um dossiê sobre a mesa: três tintas, lei com marca-texto, carimbos e anotações à mão. Bom para explicar regras, instituições e documentos públicos.",
+  "bom_para": [
+    "explicar uma lei ou regra",
+    "contar um fato histórico com documentos",
+    "divulgar evento com dados e agenda"
+  ],
+  "evitar_para": [
+    "depoimentos de pessoas",
+    "temas que pedem fotos ou vídeo real"
+  ],
+  "formatos": [
+    "1080x1920"
+  ],
+  "duracao_s": {
+    "min": 25,
+    "max": 150,
+    "recomendada": 40
+  },
+  "fps": 24,
+  "lemo_base": "risograph",
+  "status": "aprovado",
+  "miniatura": "miniatura.jpg",
+  "referencias": [
+    "referencia/1936-TREATMENT.md",
+    "referencia/1936-FACTS.md",
+    "referencia/1936_t3.jpg",
+    "referencia/1936_t16.jpg",
+    "referencia/1936_t37.jpg"
+  ],
+  "fontes": {
+    "titulo": "Bricolage Grotesque 800",
+    "registro": "Courier Prime 400/700",
+    "legenda": "Jost 600"
+  },
+  "cores": {
+    "azul": "#2E4884",
+    "amarelo": "#F7BE28",
+    "coral": "#EE6052",
+    "papel": "#F6F0E4"
+  },
+  "assinatura": {
+    "fundo": "papel",
+    "marca_camara": "camara_cor.png ou camara_h_cor.png"
+  },
+  "som": "som.json",
+  "grao_mux": 0,
+  "codigo_painel": "MIX 01",
+  "familia": "escola",
+  "ordem": 0,
+  "status_painel": "Já produzido · 2 vídeos",
+  "formula": [
+    {
+      "slug": "risograph",
+      "nome": "Risografia",
+      "papel": "base: papel, tintas, retícula e registro",
+      "descricao": "Animação que parece impressa num duplicador: duas ou três tintas translúcidas sobrepostas, retícula, grão e registro desalinhado."
+    },
+    {
+      "slug": "visual-investigation",
+      "nome": "Investigação visual",
+      "papel": "a lógica da evidência: cada fato confere com uma fonte",
+      "descricao": "Mesa fria de investigação: vídeos, fotos, documentos, sons e mapas de um evento real alinhados num mesmo relógio, conferindo-se uns aos outros."
+    },
+    {
+      "slug": "halftone-dossier",
+      "nome": "Dossiê em retícula",
+      "papel": "o arquivo de caso: folhas numeradas, carimbos",
+      "descricao": "Arquivo de caso retrô: papel creme, retícula em poucas tintas, manchetes pesadas com sombra desalinhada, carimbos que batem."
+    }
+  ],
+  "essencia": "Um dossiê impresso em risografia: folhas de evidência sobre uma mesa azul, três tintas, etiquetas datilografadas, marca-texto amarelo correndo sobre o texto da lei, círculos de caneta e carimbos. A câmera desliza de folha em folha.",
+  "uso": "Regras, instituições e registros públicos: composição da Câmara em 2027, chamada “1936 · O Parlamento Interrompido”.",
+  "dna": "É a origem do DNA: paleta, folha numerada, marca-texto, carimbo e legenda em tira de papel nasceram aqui.",
+  "lbl": "O que mantém o DNA",
+  "frames": [
+    {
+      "legenda": "FL. 01 — o número grande e a ficha do caso",
+      "img": "referencia/painel-0.jpg"
+    },
+    {
+      "legenda": "FL. 02 — o artigo da lei sob o marca-texto",
+      "img": "referencia/painel-1.jpg"
+    },
+    {
+      "legenda": "FL. 05 — a agenda circulada à caneta",
+      "img": "referencia/painel-2.jpg"
+    }
+  ],
+  "maturidade": "testado"
+}

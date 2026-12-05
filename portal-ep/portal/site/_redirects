@@ -1,0 +1,18 @@
+# atalhos para o Designer EP
+/designer      /designer-ep/  301
+/gerador       /designer-ep/  301
+/gerador/*     /designer-ep/  301
+
+# endereço antigo do documento estratégico de comunicação
+/files         /documentos/estrategia-de-comunicacao/  301
+/files/*       /documentos/estrategia-de-comunicacao/  301
+
+# capítulos e anexos da versão 0.1, substituída pela 0.2 em página única
+/documentos/estrategia-de-comunicacao/*  /documentos/estrategia-de-comunicacao/  301
+
+# página que virou a capa do conjunto do Parlamento Jovem
+/documentos/parlamento-jovem/sobre.html  /documentos/parlamento-jovem/  301
+
+# /documentos/ não é uma página própria: volta para o início
+/documentos    /#documentos  302
+/documentos/   /#documentos  302

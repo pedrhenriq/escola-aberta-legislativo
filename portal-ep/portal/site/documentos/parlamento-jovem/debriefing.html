@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Debriefing do Parlamento Jovem</title><!-- login único do portal -->
+<script src="/mutirao/vendor/supabase.js"></script>
+<script src="/mutirao/config.js"></script>
+<script src="/ep-auth.js"></script>
+</head><body><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout: página de serviço em faixas — capa azul Anchieta com o hemiciclo dos 55 parlamentares jovens, navegação fixa, e seções em coluna de leitura com grades de cartões para as perguntas */
+:root{
+  --bg:#F6F7FB; --surface:#FFFFFF; --fg:#1C1E2B; --muted:#55597A; --line:#DCE0EC;
+  --brand:#25336F; --brand-fg:#F4F6FC; --brand-soft:#C9E1FB; --brand-mid:#7DB6F7;
+  --accent:#F5C76A; --accent-ink:#5A3D00; --chip:#EEF1F8;
+  --band:#25336F; --band-fg:#EEF2FB; --band-muted:#B9C6EA;
+  --f-display:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;
+  --f-body:'Source Sans 3','Segoe UI',Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1326; --surface:#171D36; --fg:#E8ECF7; --muted:#A3ABCB; --line:#2A3358;
+  --brand:#9CC6FA; --brand-fg:#0F1326; --brand-soft:#22305E; --brand-mid:#7DB6F7;
+  --accent:#F5C76A; --accent-ink:#F5C76A; --chip:#1F2747;
+  --band:#1A2556; --band-fg:#EEF2FB; --band-muted:#B9C6EA; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1326; --surface:#171D36; --fg:#E8ECF7; --muted:#A3ABCB; --line:#2A3358;
+  --brand:#9CC6FA; --brand-fg:#0F1326; --brand-soft:#22305E; --brand-mid:#7DB6F7;
+  --accent:#F5C76A; --accent-ink:#F5C76A; --chip:#1F2747;
+  --band:#1A2556; --band-fg:#EEF2FB; --band-muted:#B9C6EA; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--band)}
+h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+p{margin:0}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.in{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+
+/* capa */
+.hero{background:var(--band);color:var(--band-fg)}
+.hero .in{padding-block:56px 48px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+.hero .eyebrow{color:var(--accent)}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:800;letter-spacing:-.025em;margin-top:14px}
+.hero .lead{font-size:clamp(18px,2vw,21px);color:var(--band-muted);margin-top:18px;max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
+.facts li{border:1px solid rgba(238,242,251,.28);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600}
+.hemi{width:100%;max-width:440px;justify-self:center}
+.hemi svg{width:100%;height:auto;display:block}
+.hemi figcaption{font-size:14px;color:var(--band-muted);text-align:center;margin-top:8px}
+@media (max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr);padding-block:40px 36px}.hemi{max-width:340px}}
+
+/* navegação */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+nav.toc .in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.toc .in::-webkit-scrollbar{display:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;padding:16px 12px;border-bottom:3px solid transparent}
+nav.toc a:hover{color:var(--fg);border-bottom-color:var(--brand-mid)}
+
+/* seções */
+section{padding-block:64px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.shead{display:flex;flex-direction:column;gap:10px;margin-bottom:32px;max-width:44em}
+.shead .eyebrow{color:var(--brand)}
+.shead h2{font-size:clamp(30px,4vw,44px);font-weight:700;letter-spacing:-.015em}
+.shead p{color:var(--muted);font-size:18px}
+.prose{display:flex;flex-direction:column;gap:14px;max-width:40em}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:start}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.ficha{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+.ficha h3{grid-column:1/-1;font-size:14px;font-family:var(--f-body);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ficha div{display:flex;flex-direction:column}
+.ficha b{font-family:var(--f-display);font-size:44px;font-weight:700;line-height:1;color:var(--brand);font-variant-numeric:tabular-nums}
+.ficha span{font-size:15px;color:var(--muted)}
+
+/* como funciona */
+.panes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.panes{grid-template-columns:minmax(0,1fr)}}
+.pane{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pane .where{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.pane h3{font-size:22px}
+.pane p{color:var(--muted)}
+.proc{margin-top:40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:p;list-style:none;padding:0}
+@media (max-width:900px){.proc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.proc{grid-template-columns:minmax(0,1fr)}}
+.proc>li{padding:20px 20px 20px 0;border-top:3px solid var(--brand);display:flex;flex-direction:column;gap:8px;min-width:0}
+.proc>li+li{padding-left:20px;border-left:1px solid var(--line)}
+@media (max-width:900px){.proc>li:nth-child(3){padding-left:0;border-left:0}}
+@media (max-width:520px){.proc>li{padding-left:0!important;border-left:0!important}}
+.proc h4{font-size:19px;display:flex;align-items:baseline;gap:10px}
+.proc h4::before{counter-increment:p;content:counter(p);font-size:15px;font-family:var(--f-body);font-weight:700;color:#3A2800;background:var(--accent);border-radius:999px;width:26px;height:26px;display:inline-grid;place-items:center;flex:none}
+.proc ul{margin:0;padding-left:18px;color:var(--muted);font-size:16px;display:flex;flex-direction:column;gap:6px}
+.roles{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.roles span{font-size:14px;font-weight:700;color:var(--muted);margin-right:4px}
+.roles em{font-style:normal;background:var(--chip);border-radius:999px;padding:6px 14px;font-size:15px}
+
+/* aulas */
+.aula-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.aula-meta li{list-style:none;background:var(--brand-soft);color:var(--fg);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.aula-meta{padding:0;margin-block:6px 0}
+.run{list-style:none;margin:0 0 48px;padding:0;display:flex;flex-direction:column}
+.step{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;padding-block:20px;border-top:1px solid var(--line)}
+.step:last-child{border-bottom:1px solid var(--line)}
+@media (max-width:600px){.step{grid-template-columns:minmax(0,1fr);gap:6px}}
+.when{font-family:var(--f-display);font-weight:700;font-size:18px;color:var(--brand);font-variant-numeric:tabular-nums;padding-top:2px}
+.what{display:flex;flex-direction:column;gap:10px;max-width:46em}
+.what h4{font-size:22px}
+.what p{color:var(--muted)}
+.anchor{background:var(--surface);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:12px 16px;color:var(--fg)!important;font-size:18px;font-weight:600;display:flex;flex-direction:column;gap:2px}
+.anchor span{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.themes{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--muted)}
+.themes b{color:var(--fg)}
+h3.qtitle{font-size:24px;margin-bottom:6px}
+p.qintro{color:var(--muted);margin-bottom:24px;max-width:44em}
+.qgroup{margin-bottom:28px}
+.qgroup h4{font-size:17px;font-family:var(--f-body);font-weight:700;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:12px}
+.qgroup h4 span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.qs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qn{font-family:var(--f-display);font-weight:800;font-size:28px;line-height:1;color:var(--brand);font-variant-numeric:tabular-nums}
+.qn small{font-size:15px;font-weight:600;color:var(--muted)}
+.qtype{font-size:13px;font-weight:600;color:var(--muted);background:var(--chip);border-radius:999px;padding:3px 10px}
+.qt{font-size:18px;font-weight:600;line-height:1.35}
+.opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.opts li{border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:15px;line-height:1.3}
+.opts.rank{counter-reset:r}
+.opts.rank li{display:flex;gap:8px}
+.opts.rank li::before{counter-increment:r;content:counter(r);font-weight:700;color:var(--brand);min-width:1ch}
+.opts.scale li{border-style:dashed}
+.field{height:38px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.field.area{height:72px}
+.qhint{font-size:14px;color:var(--muted)}
+.qviz{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:14px;display:flex;gap:8px;flex-wrap:wrap}
+.qviz span{font-weight:700;color:var(--muted)}
+
+/* cuidados */
+.care{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+@media (max-width:700px){.care{grid-template-columns:minmax(0,1fr)}}
+.care li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.care h3{font-size:19px}
+.care p{color:var(--muted);font-size:16px}
+
+/* replicar */
+.rep{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:start}
+@media (max-width:820px){.rep{grid-template-columns:minmax(0,1fr)}}
+.rep ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px}
+.contact{background:var(--band);color:var(--band-fg);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.contact h3{font-size:24px}
+.contact p{color:var(--band-muted)}
+.contact .line{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.contact code{font-family:var(--f-body);font-size:17px;font-weight:600;background:rgba(255,255,255,.1);border-radius:8px;padding:6px 10px;user-select:all;word-break:break-all}
+.contact button{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:8px;padding:7px 12px;background:var(--accent);color:#3A2800;cursor:pointer;min-height:36px}
+footer{padding-block:28px 40px;color:var(--muted);font-size:15px}
+footer .in{display:flex;flex-direction:column;gap:6px}
+
+/* barra do site */
+.sitebar{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--surface);border-bottom:1px solid var(--line)}
+.sitebar .in{display:flex;align-items:center;gap:8px;min-height:56px;flex-wrap:wrap}
+.sitebar .brand{font-family:var(--f-display);font-weight:800;font-size:16px;color:var(--fg);text-decoration:none;margin-right:auto;padding-block:8px;letter-spacing:-.01em}
+.sitebar .brand small{display:block;font-family:var(--f-body);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sitebar nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.sitebar nav::-webkit-scrollbar{display:none}
+.sitebar nav a{flex:none;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;padding:16px 10px;border-bottom:3px solid transparent}
+.sitebar nav a:hover{color:var(--fg)}
+.sitebar nav a[aria-current="page"]{color:var(--fg);border-bottom-color:var(--accent)}
+@media (max-width:640px){.sitebar .brand{width:100%;margin-right:0;padding-bottom:0}.sitebar nav a{padding:10px 10px 12px}}
+nav.toc{display:none}
+/* ciclo na capa */
+.cycle{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;position:relative}
+.cycle li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding-bottom:18px;position:relative}
+.cycle li::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--band);border:3px solid var(--brand-mid);margin:5px 0 0 7px;z-index:1}
+.cycle li:not(:last-child)::after{content:"";position:absolute;left:13px;top:22px;bottom:0;width:2px;background:rgba(185,198,234,.35)}
+.cycle li.hi::before{background:var(--accent);border-color:var(--accent)}
+.cycle b{display:block;font-family:var(--f-display);font-size:19px;color:var(--band-fg)}
+.cycle span{font-size:15px;color:var(--band-muted)}
+.cycle em{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block}
+/* blocos do ciclo */
+.stages{display:flex;flex-direction:column;gap:0}
+.stage{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}
+.stage:last-child{border-bottom:1px solid var(--line)}
+@media (max-width:720px){.stage{grid-template-columns:minmax(0,1fr);gap:10px}}
+.stage .when2{display:flex;flex-direction:column;gap:6px}
+.stage .when2 em{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+.stage .when2 h3{font-size:24px}
+.stage .meta{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.stage .meta li{background:var(--chip);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600}
+.stage .body{display:flex;flex-direction:column;gap:12px;max-width:44em}
+.stage .body p{color:var(--muted)}
+.stage .body p b{color:var(--fg)}
+.stage .body ul{margin:0;padding-left:20px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.stage .body ul b{color:var(--fg)}
+.more{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:var(--brand);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;align-self:flex-start}
+.more:hover{border-color:var(--brand)}
+.more::after{content:"→"}
+/* achados */
+.finds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.finds{grid-template-columns:minmax(0,1fr)}}
+.finds li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.finds h3{font-size:20px}
+.finds p{color:var(--muted);font-size:16px}
+.finds blockquote{margin:4px 0 0;padding:10px 14px;border-left:4px solid var(--brand-mid);background:var(--bg);border-radius:0 10px 10px 0;font-size:16px;color:var(--fg)}
+.props{counter-reset:pr;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px;max-width:46em}
+.props li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
+.props li::before{counter-increment:pr;content:counter(pr);font-family:var(--f-display);font-weight:800;font-size:22px;color:#3A2800;background:var(--accent);border-radius:12px;width:40px;height:40px;display:grid;place-items:center}
+.props h3{font-size:20px;margin-bottom:4px}
+.props p{color:var(--muted)}
+.note{font-size:15px;color:var(--muted);max-width:46em}
+/* atalhos para as páginas */
+.go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:700px){.go{grid-template-columns:minmax(0,1fr)}}
+.go a{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
+.go a:hover{border-color:var(--brand)}
+.go a .eyebrow{color:var(--brand)}
+.go a h3{font-size:24px}
+.go a p{color:var(--muted)}
+.go a span.cta{font-weight:700;color:var(--brand);margin-top:auto}
+/* tabuleiro na capa */
+.board{display:flex;flex-direction:column;gap:8px;width:100%;max-width:460px;justify-self:center}
+.zone{border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.zone .zl{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#1C1E2B}
+.zone.g{background:#A9D8B4}.zone.y{background:#F5DC92}.zone.r{background:#EDA9A6}
+.zone .ts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.zone .t{background:#FFFFFF;color:#1C1E2B;border-radius:8px;padding:8px 6px;font-size:12px;font-weight:700;line-height:1.15;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 1px 0 rgba(28,30,43,.15)}
+.zone .t.cam{outline:2px solid #25336F}
+.board figcaption{font-size:14px;color:var(--band-muted);text-align:center}
+/* materiais */
+.dls{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.dls li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.dls .fmt{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.dls h3{font-size:20px}
+.dls p{color:var(--muted);font-size:15px}
+.dls a{margin-top:auto;align-self:flex-start;display:inline-flex;gap:8px;align-items:center;font-weight:700;text-decoration:none;background:var(--brand);color:var(--brand-fg);border-radius:10px;padding:10px 16px}
+.dls li.kit{background:var(--band);border-color:var(--band);color:var(--band-fg)}
+.dls li.kit p,.dls li.kit .fmt{color:var(--band-muted)}
+.dls li.kit a{background:var(--accent);color:#3A2800}
+.steps{counter-reset:st;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;max-width:46em}
+.steps li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding-block:14px;border-top:1px solid var(--line);font-size:18px}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li::before{counter-increment:st;content:counter(st);font-family:var(--f-display);font-weight:800;font-size:28px;color:var(--brand);line-height:1.1}
+.key{margin-top:28px;background:var(--band);color:var(--band-fg);border-radius:18px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media (max-width:760px){.key{grid-template-columns:minmax(0,1fr)}}
+.key h3{font-size:26px}
+.key p{color:var(--band-muted)}
+.key p b{color:var(--band-fg)}
+.key ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:10px;color:var(--band-muted)}
+.key ul b{color:var(--band-fg)}
+table.tt{border-collapse:collapse;width:100%;min-width:520px;font-size:16px}
+.tw{overflow-x:auto;max-width:100%}
+table.tt th,table.tt td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+table.tt th{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.tt td:first-child{font-family:var(--f-display);font-weight:700;color:var(--brand);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:32px}
+@media (max-width:760px){.cols2{grid-template-columns:minmax(0,1fr)}}
+.cols2 h3{font-size:20px;margin-bottom:10px}
+.cols2 ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--muted)}
+.cols2 ul b{color:var(--fg)}
+.qlist{counter-reset:ql;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;max-width:46em}
+.qlist li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 56px;position:relative;font-size:18px;font-weight:600}
+.qlist li::before{counter-increment:ql;content:counter(ql);position:absolute;left:18px;top:14px;font-family:var(--f-display);font-weight:800;color:var(--brand)}
+.qlist li small{display:block;font-size:14px;font-weight:400;color:var(--muted);margin-top:4px}
+.tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tiles li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.tiles li b{font-family:var(--f-display);font-size:19px}
+.tiles li .num{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--brand);font-variant-numeric:tabular-nums}
+.tiles li span{font-size:15px;color:var(--muted)}
+.tiles li.cam{border-color:var(--brand);border-width:2px}
+.goals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.goals>li{border:1px dashed var(--brand-mid);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
+.goals>li>b{font-family:var(--f-display);font-size:28px;color:var(--brand);line-height:1}
+.goals li ul{margin:0;padding-left:18px;font-size:15px;display:flex;flex-direction:column;gap:2px}
+.goals{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.goals .gl{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+.goals .gl.up{color:#1E6B3A}.goals .gl.down{color:#A23A33}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .goals .gl.up{color:#8FD3A2}:root:not([data-theme="light"]) .goals .gl.down{color:#F0A6A1}}
+:root[data-theme="dark"] .goals .gl.up{color:#8FD3A2}:root[data-theme="dark"] .goals .gl.down{color:#F0A6A1}
+</style>
+<div class="sitebar"><div class="in"><a class="brand" href="./"><small>Escola Exemplo</small>Parlamento Jovem 2026</a><nav aria-label="Páginas"><a href="./">Apoio ao Parlamento Jovem</a><a href="debriefing.html" aria-current="page">Debriefing</a><a href="jogo-do-orcamento.html">Jogo do orçamento</a></nav></div></div>
+<header class="hero">
+  <div class="in">
+    <div>
+      <p class="eyebrow">Escola Exemplo · Parlamento Jovem 2026</p>
+      <h1>Debriefing do Parlamento Jovem</h1>
+      <p class="lead">Duas aulas complementares em que os parlamentares jovens voltam ao que viveram na simulação, respondem a perguntas no celular e conversam a partir do resultado da turma.</p>
+      <ul class="facts" aria-label="Em resumo">
+        <li>2 aulas</li><li>1h30 cada</li><li>On-line</li><li>Manhã e tarde</li><li>Respostas anônimas</li>
+      </ul>
+    </div>
+    <figure class="hemi">
+      <svg id="hemi" viewBox="0 0 440 240" role="img" aria-label="Hemiciclo com 55 lugares, um para cada parlamentar jovem"></svg>
+      <figcaption>55 parlamentares jovens, 5 comissões, 11 partidos</figcaption>
+    </figure>
+  </div>
+</header>
+<main>
+<section id="o-que-e"><div class="in">
+  <div class="shead"><p class="eyebrow">O que é</p><h2>Conversar sobre a simulação depois que ela acontece</h2></div>
+  <div class="two">
+    <div class="prose">
+      <p>O Parlamento Jovem é uma simulação da Câmara Exemplo: estudantes do ensino médio viram vereadores por dois dias, apresentam projetos, trabalham em comissões, formam partidos, elegem a Mesa e votam no Plenário.</p>
+      <p>Debriefing é o momento em que quem participou de uma simulação para, olha para o que fez e tenta entender por que as coisas aconteceram daquele jeito. Cada dia do Parlamento Jovem ganha a sua aula complementar.</p>
+      <p>O fio condutor das duas aulas é a passagem do individual ao coletivo. No primeiro dia, cada estudante defende o seu projeto numa comissão. No segundo, o trabalho é feito em grupos: chapas, partidos, colégio de líderes e Plenário. As aulas perguntam se, e como, os estudantes perceberam e usaram esses grupos.</p>
+      <p>Em 2026, a Escola Exemplo ofereceu essas aulas em parceria com o Centro de Comunicação Institucional da Câmara, que realiza o Parlamento Jovem.</p>
+    </div>
+    <div class="ficha">
+      <h3>O Parlamento Jovem 2026</h3>
+      <div><b>55</b><span>parlamentares jovens</span></div>
+      <div><b>5</b><span>comissões, identificadas por cores</span></div>
+      <div><b>11</b><span>partidos</span></div>
+      <div><b>4</b><span>projetos debatidos no Plenário</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="como-funciona"><div class="in">
+  <div class="shead"><p class="eyebrow">Como funciona</p><h2>Responder, ver o resultado da turma, conversar</h2><p>A aula alterna três telas. A ferramenta foi feita pela própria Escola para estas aulas.</p></div>
+  <div class="panes">
+    <div class="pane"><p class="where">No celular do estudante</p><h3>Uma pergunta por vez</h3><p>O estudante abre o link da turma ou aponta a câmera para o QR code. As perguntas aparecem conforme a equipe as libera, sem precisar recarregar a página. Não é preciso informar nome nem criar conta.</p></div>
+    <div class="pane"><p class="where">Na tela compartilhada</p><h3>O resultado coletivo</h3><p>Um minuto depois de aberta a pergunta, o painel mostra a soma das respostas: barras, nuvem de palavras, escalas ou um mural de respostas abertas. Ninguém aparece individualmente.</p></div>
+    <div class="pane"><p class="where">Na sala virtual</p><h3>A conversa</h3><p>A conversa começa pelo resultado: "quem marcou esta opção pode contar por quê?". Quem não fala ao vivo já participou respondendo. O chat também vale como fala.</p></div>
+  </div>
+  <ol class="proc">
+    <li><h4>Antes</h4><ul><li>Testar o painel com respostas fictícias e apagá-las.</li><li>Recomeçar as perguntas da turma.</li><li>Abrir as perguntas de entrada enquanto os estudantes chegam.</li><li>Colocar no chat o link e mostrar o QR code.</li></ul></li>
+    <li><h4>Em cada bloco</h4><ul><li>Abrir a pergunta do bloco e esperar um minuto.</li><li>Projetar o resultado e começar a conversa por ele.</li><li>Seguir a pergunta-âncora; as de reserva só entram se a conversa pedir.</li></ul></li>
+    <li><h4>No fechamento</h4><ul><li>Abrir as perguntas abertas uns 12 minutos antes do fim.</li><li>Dar três ou quatro minutos só para escrever, com a conversa em pausa.</li><li>Ler em voz alta algumas respostas já revisadas.</li></ul></li>
+    <li><h4>Depois</h4><ul><li>Baixar as respostas da turma em planilha.</li><li>Fazer um relatório curto, com estatística descritiva e análise.</li><li>Reunir a equipe para avaliar o ciclo.</li></ul></li>
+  </ol>
+  <div class="roles"><span>Quem faz o quê</span><em>Condução da conversa</em><em>Operação do painel</em><em>Acompanhamento do chat</em><em>Observação e registro</em></div>
+</div></section>
+
+<section id="aula-1"><div class="in">
+  <div class="shead"><p class="eyebrow">Primeira aula complementar</p><h2>O primeiro dia: comissões e regras</h2><p>Do jogo do orçamento ao trabalho nas cinco comissões, e uma preparação para o segundo dia.</p>
+    <ul class="aula-meta"><li>1h30</li><li>17 perguntas</li><li>3 blocos</li></ul></div>
+  <ol class="run"><li class="step"><div class="when">0–10 min</div><div class="what"><h4>Abertura</h4><p>Combinados da aula, o link e o QR code do questionário. Os estudantes entram e respondem enquanto a sala enche.</p></div></li><li class="step"><div class="when">10–65 min</div><div class="what"><h4>Parte 1 · O primeiro dia</h4><p>Do jogo do orçamento ao trabalho nas comissões, em quatro temas:</p><ul class="themes"><li><b>A experiência do dia 1.</b> A solenidade, a organização das comissões, os rituais, a condução das discussões e da votação.</li><li><b>Representar e defender.</b> Em nome de quem cada um falou e votou; defender o próprio projeto e representar a escola são a mesma coisa?</li><li><b>Conflitos, regras e rituais.</b> Onde houve divergência e como foi resolvida; quando as regras ajudaram e quando atrapalharam.</li><li><b>Proposta, parecer e substitutivo.</b> Votar na ideia ou votar no parecer; o substitutivo manteve a essência do projeto ou o descaracterizou?</li></ul></div></li><li class="step"><div class="when">65–90 min</div><div class="what"><h4>Parte 2 · Preparação do segundo dia</h4><ul class="themes"><li><b>Chapas e eleição.</b> Critérios para escolher alguém, o que é fazer campanha, como conquistar eleitores.</li><li><b>Projetos para o Plenário.</b> Ideia boa com instrumento controverso, ideia controversa ou projeto consensual: o que merece ser debatido?</li><li><b>Preparação para o debate.</b> Saber qual texto está em votação, conhecer os argumentos contrários, preparar a própria fala.</li></ul><p>As respostas sobre a escolha do líder e os projetos para o Plenário são guardadas e voltam na segunda aula.</p></div></li></ol>
+  <h3 class="qtitle">As 17 perguntas</h3>
+  <p class="qintro">Na ordem em que são abertas. Embaixo de cada uma, o tipo de gráfico que aparece na tela compartilhada.</p>
+  <div class="qgroup"><h4><span>Bloco 1</span>O jogo do orçamento</h4><ol class="qs"><li class="q"><div class="qhead"><span class="qn">1<small>/17</small></span><span class="qtype">uma opção</span></div><p class="qt">No jogo do orçamento, de onde você acha que vinha o objetivo da sua carta?</p><ul class="opts"><li>Do meu programa de campanha</li><li>Do meu partido</li><li>Do governo ou do prefeito</li><li>De um acordo com outros vereadores</li><li>Não sei</li></ul><p class="qviz"><span>Na tela</span>barras</p></li></ol></div><div class="qgroup"><h4><span>Bloco 2</span>O trabalho nas comissões · o seu projeto</h4><ol class="qs"><li class="q"><div class="qhead"><span class="qn">2<small>/17</small></span><span class="qtype">uma opção</span></div><p class="qt">De qual comissão você participou?</p><ul class="opts"><li>Azul</li><li>Laranja</li><li>Cinza</li><li>Lilás</li><li>Rosa</li></ul><p class="qviz"><span>Na tela</span>contagem por comissão</p></li><li class="q"><div class="qhead"><span class="qn">3<small>/17</small></span><span class="qtype">uma opção</span></div><p class="qt">O que aconteceu com o seu projeto na comissão?</p><ul class="opts"><li>Aprovado sem alterações</li><li>Aprovado com substitutivo</li><li>Rejeitado</li></ul><p class="qviz"><span>Na tela</span>barra empilhada</p></li><li class="q"><div class="qhead"><span class="qn">4<small>/17</small></span><span class="qtype">uma opção</span></div><p class="qt">Houve divergência na discussão do seu projeto?</p><ul class="opts"><li>Sim</li><li>Não</li></ul><p class="qviz"><span>Na tela</span>barra empilhada</p></li><li class="q"><div class="qhead"><span class="qn">5<small>/17</small></span><span class="qtype">palavras</span></div><p class="qt">Por que isso aconteceu?</p><div class="field " aria-hidden="true"></div><p class="qhint">Até 3 palavras. Opcional.</p><p class="qviz"><span>Na tela</span>nuvem de palavras</p></li><li class="q"><div class="qhead"><span class="qn">6<small>/17</small></span><span class="qtype">várias opções</span></div><p class="qt">Ao defender seu projeto, o que aconteceu?</p><ul class="opts"><li>Preparei os argumentos antes</li><li>Improvisei boa parte</li><li>Algum argumento não funcionou como eu esperava</li><li>Alguém entendeu meu projeto de um jeito que eu não previa</li></ul><p class="qviz"><span>Na tela</span>barras, várias marcações</p></li></ol></div><div class="qgroup"><h4><span>Bloco 2</span>O trabalho nas comissões · a discussão</h4><ol class="qs"><li class="q"><div class="qhead"><span class="qn">7<small>/17</small></span><span class="qtype">uma opção</span></div><p class="qt">Você mudou de opinião sobre algum projeto?</p><ul class="opts"><li>Não mudei</li><li>Mudei por um argumento</li><li>Por uma informação nova</li><li>Por causa de quem falou</li></ul><p class="qviz"><span>Na tela</span>barra empilhada</p></li><li class="q"><div class="qhead"><span class="qn">8<small>/17</small></span><span class="qtype">uma opção</span></div><p class="qt">Alguém mudou de opinião pelo que você disse?</p><ul class="opts"><li>Sim</li><li>Não</li><li>Não sei</li></ul><p class="qviz"><span>Na tela</span>barra empilhada</p></li><li class="q"><div class="qhead"><span class="qn">9<small>/17</small></span><span class="qtype">uma opção</span></div><p class="qt">Quantas vezes você falou na comissão?</p><ul class="opts"><li>Nenhuma vez</li><li>1 ou 2 vezes</li><li>3 vezes ou mais</li></ul><p class="qviz"><span>Na tela</span>barra empilhada</p></li><li class="q"><div class="qhead"><span class="qn">10<small>/17</small></span><span class="qtype">uma opção</span></div><p class="qt">Houve hora em que você quis falar e não pôde?</p><ul class="opts"><li>Sim</li><li>Não</li></ul><p class="qviz"><span>Na tela</span>barra empilhada</p></li></ol></div><div class="qgroup"><h4><span>Bloco 2</span>O trabalho nas comissões · as regras</h4><ol class="qs"><li class="q"><div class="qhead"><span class="qn">11<small>/17</small></span><span class="qtype">duas escalas</span></div><p class="qt">Lidar com as regras da comissão foi…</p><ul class="opts scale"><li>Linguagem: de muito difícil (1) a muito fácil (5)</li><li>Procedimentos: de muito difícil (1) a muito fácil (5)</li></ul><p class="qviz"><span>Na tela</span>duas escalas de 1 a 5</p></li><li class="q"><div class="qhead"><span class="qn">12<small>/17</small></span><span class="qtype">escala</span></div><p class="qt">As regras mais ajudaram ou mais atrapalharam a conversa?</p><ul class="opts scale"><li>De atrapalharam muito (1) a ajudaram muito (5)</li></ul><p class="qviz"><span>Na tela</span>escala de 1 a 5</p></li><li class="q"><div class="qhead"><span class="qn">13<small>/17</small></span><span class="qtype">uma opção</span></div><p class="qt">Em algum momento pareceu que a comissão discutia o projeto quando estava votando o parecer?</p><ul class="opts"><li>Sim, várias vezes</li><li>Sim, uma vez</li><li>Não</li><li>Não sei diferenciar</li></ul><p class="qviz"><span>Na tela</span>barra empilhada</p></li><li class="q"><div class="qhead"><span class="qn">14<small>/17</small></span><span class="qtype">duas escalas</span></div><p class="qt">Na sua comissão, o procedimento foi democrático? E a participação?</p><ul class="opts scale"><li>O procedimento: de nada (1) a totalmente (5)</li><li>A participação: de nada (1) a totalmente (5)</li></ul><p class="qviz"><span>Na tela</span>duas escalas comparadas</p></li><li class="q"><div class="qhead"><span class="qn">15<small>/17</small></span><span class="qtype">texto livre</span></div><p class="qt">Que regra da comissão você mudaria?</p><div class="field area" aria-hidden="true"></div><p class="qhint">Opcional. Aparece na tela depois de revisada pela equipe.</p><p class="qviz"><span>Na tela</span>mural revisado pela equipe</p></li></ol></div><div class="qgroup"><h4><span>Bloco 3</span>Preparação do segundo dia</h4><ol class="qs"><li class="q"><div class="qhead"><span class="qn">16<small>/17</small></span><span class="qtype">ordenar</span></div><p class="qt">O que deve pesar mais na escolha do líder do seu partido?</p><ol class="opts rank"><li>Defender bem a pauta do partido</li><li>Ter o projeto mais forte</li><li>Saber negociar com outros partidos</li><li>Falar bem</li><li>Ser meu amigo ou amiga</li></ol><p class="qhint">O estudante ordena as cinco opções.</p><p class="qviz"><span>Na tela</span>ranking</p></li><li class="q"><div class="qhead"><span class="qn">17<small>/17</small></span><span class="qtype">uma opção</span></div><p class="qt">Que tipo de projeto merece ir ao Plenário?</p><ul class="opts"><li>Ideia boa e consensual</li><li>Ideia boa com instrumento controverso</li><li>Ideia controversa</li><li>O que tiver mais apoio</li></ul><p class="qviz"><span>Na tela</span>barras</p></li></ol></div>
+</div></section>
+
+<section id="aula-2"><div class="in">
+  <div class="shead"><p class="eyebrow">Segunda aula complementar</p><h2>O segundo dia: partidos, colégio de líderes e Plenário</h2><p>Uma pergunta-âncora por bloco e poucas perguntas no celular, para deixar mais tempo para a conversa. O fechamento retoma o ciclo inteiro.</p>
+    <ul class="aula-meta"><li>1h30</li><li>8 perguntas</li><li>5 blocos</li></ul></div>
+  <ol class="run"><li class="step"><div class="when">0–10 min</div><div class="what"><h4>Abertura</h4><p class="anchor"><span>Pergunta-âncora</span>Como foi o dia?</p><p>A conversa parte das palavras mais repetidas na nuvem.</p></div></li><li class="step"><div class="when">10–28 min</div><div class="what"><h4>Bloco 1 · Mesa e lideranças</h4><p class="anchor"><span>Pergunta-âncora</span>Como o partido escolheu o líder e os projetos? Sobrou tempo para entender os projetos?</p><p>O resultado aparece ao lado do que a turma respondeu na primeira aula.</p></div></li><li class="step"><div class="when">28–48 min</div><div class="what"><h4>Bloco 2 · Colégio de líderes</h4><p class="anchor"><span>Pergunta-âncora</span>Qual projeto o partido levou, como buscou apoio e como o líder fez a defesa e a negociação?</p><p>De reserva: argumentar para um projeto ir a debate é diferente de argumentar para aprová-lo?</p></div></li><li class="step"><div class="when">48–65 min</div><div class="what"><h4>Bloco 3 · Plenário</h4><p class="anchor"><span>Pergunta-âncora</span>Onde estavam os partidos na hora de votar? O que poderiam ter feito por um projeto já rejeitado na comissão?</p><p>Todos os projetos vão a votação no Plenário, mas só quatro são debatidos antes. O bloco discute o que muda quando um projeto é ou não debatido.</p></div></li><li class="step"><div class="when">65–90 min</div><div class="what"><h4>Fechamento do ciclo</h4><p class="anchor"><span>Pergunta-âncora</span>O que ficou de representação, participação e negociação? Algo mudou na sua ideia de política?</p><p>Depois da conversa, três ou quatro minutos só para escrever as duas respostas abertas.</p></div></li></ol>
+  <h3 class="qtitle">As 8 perguntas</h3>
+  <p class="qintro">A pergunta sobre o papel no segundo dia separa quem esteve na Mesa ou numa liderança de quem acompanhou do Plenário, e o painel mostra os dois grupos lado a lado.</p>
+  <div class="qgroup"><h4><span>Entrada</span>Antes do início</h4><ol class="qs"><li class="q"><div class="qhead"><span class="qn">1<small>/8</small></span><span class="qtype">palavras</span></div><p class="qt">Uma palavra para o segundo dia do Parlamento Jovem</p><div class="field " aria-hidden="true"></div><p class="qhint">Uma ou duas palavras.</p><p class="qviz"><span>Na tela</span>nuvem de palavras</p></li><li class="q"><div class="qhead"><span class="qn">2<small>/8</small></span><span class="qtype">uma opção</span></div><p class="qt">No segundo dia, você esteve…</p><ul class="opts"><li>Na Mesa</li><li>Em uma liderança de partido</li><li>No Plenário</li></ul><p class="qhint">Na tela, Mesa e lideranças aparecem somadas.</p><p class="qviz"><span>Na tela</span>barras por papel</p></li></ol></div><div class="qgroup"><h4><span>Bloco 1</span>Mesa e lideranças</h4><ol class="qs"><li class="q"><div class="qhead"><span class="qn">3<small>/8</small></span><span class="qtype">uma opção</span></div><p class="qt">O que mais pesou na sua escolha do líder do seu partido?</p><ul class="opts"><li>Defender bem a pauta do partido</li><li>Ter o projeto mais forte</li><li>Saber negociar com outros partidos</li><li>Falar bem</li><li>Ser meu amigo ou amiga</li></ul><p class="qhint">Mesmas opções da primeira aula, para comparar o que disseram com o que fizeram.</p><p class="qviz"><span>Na tela</span>comparação com a 1ª aula</p></li></ol></div><div class="qgroup"><h4><span>Bloco 2</span>Colégio de líderes</h4><ol class="qs"><li class="q"><div class="qhead"><span class="qn">4<small>/8</small></span><span class="qtype">uma opção</span></div><p class="qt">Se um projeto é polêmico, interessa a quem é contra que ele seja debatido?</p><ul class="opts"><li>Sim</li><li>Não</li><li>Depende</li></ul><p class="qviz"><span>Na tela</span>barra empilhada</p></li></ol></div><div class="qgroup"><h4><span>Bloco 3</span>Plenário</h4><ol class="qs"><li class="q"><div class="qhead"><span class="qn">5<small>/8</small></span><span class="qtype">uma opção</span></div><p class="qt">Algum projeto foi aprovado só porque não foi debatido?</p><ul class="opts"><li>Sim</li><li>Não</li><li>Não sei</li></ul><p class="qviz"><span>Na tela</span>barra empilhada</p></li><li class="q"><div class="qhead"><span class="qn">6<small>/8</small></span><span class="qtype">várias opções</span></div><p class="qt">Na hora de votar no Plenário, você…</p><ul class="opts"><li>Conversei com colegas para aprovar projetos</li><li>Segui a orientação do meu partido</li><li>Votei pela minha convicção</li></ul><p class="qviz"><span>Na tela</span>barras, várias marcações</p></li></ol></div><div class="qgroup"><h4><span>Fechamento</span>O que fica</h4><ol class="qs"><li class="q"><div class="qhead"><span class="qn">7<small>/8</small></span><span class="qtype">texto livre</span></div><p class="qt">Se você pudesse mudar alguma coisa no Parlamento Jovem, o que mudaria e por quê?</p><div class="field area" aria-hidden="true"></div><p class="qhint">Pode ser uma regra, algo que incomodou ou qualquer outra coisa.</p><p class="qviz"><span>Na tela</span>mural revisado pela equipe</p></li><li class="q"><div class="qhead"><span class="qn">8<small>/8</small></span><span class="qtype">texto livre</span></div><p class="qt">O que você vai levar de volta para a sua escola, e para quem vai contar?</p><div class="field area" aria-hidden="true"></div><p class="qviz"><span>Na tela</span>mural revisado pela equipe</p></li></ol></div>
+</div></section>
+
+<section id="cuidados"><div class="in">
+  <div class="shead"><p class="eyebrow">Cuidados</p><h2>Anonimato e respeito na conversa</h2></div>
+  <ul class="care">
+    <li><h3>Sem nome</h3><p>As respostas não pedem nome, e-mail nem conta. Cada celular guarda só um código anônimo, para o estudante continuar de onde parou.</p></li>
+    <li><h3>Grupos pequenos somados</h3><p>A Mesa e as lideranças são grupos pequenos e aparecem sempre somadas. A equipe comenta o resultado pelo grupo, nunca pela pessoa.</p></li>
+    <li><h3>Respostas abertas revisadas</h3><p>O que os estudantes escrevem só aparece na tela depois que a equipe revisa e libera cada resposta.</p></li>
+    <li><h3>Casos reais sem expor ninguém</h3><p>Situações do Parlamento Jovem entram na conversa pela posição e pela dinâmica do grupo, sem identificar quem esteve envolvido.</p></li>
+  </ul>
+</div></section>
+
+<section id="replicar"><div class="in">
+  <div class="shead"><p class="eyebrow">Para replicar</p><h2>O que é preciso para fazer em outra simulação</h2></div>
+  <div class="rep">
+    <div class="prose">
+      <ul>
+        <li><b>Duas páginas:</b> a do estudante, que funciona no celular, e o painel da equipe, protegido por login.</li>
+        <li><b>Um banco de dados gratuito</b> para guardar as respostas e saber qual pergunta está aberta.</li>
+        <li><b>As perguntas num arquivo só</b>, fáceis de trocar para outra simulação ou outro público.</li>
+        <li><b>Hospedagem gratuita</b>, sem instalar nada nos computadores da sala.</li>
+        <li><b>Uma equipe de três ou quatro pessoas</b>, com funções separadas: quem conduz não opera o painel.</li>
+      </ul>
+      <p>Escolas do Legislativo e outras instituições interessadas podem procurar a Escola Exemplo para conhecer a ferramenta e os roteiros. O debriefing faz parte de um ciclo maior de apoio ao Parlamento Jovem: <a href="./">veja o ciclo completo</a>.</p>
+    </div>
+    <div class="contact">
+      <h3>Fale com a Escola Exemplo</h3>
+      <p>Câmara Exemplo · Edifício Exemplo, Rua Exemplo, 100</p>
+      <div class="line"><code id="mail">contato@example.com</code><button type="button" id="copy">Copiar e-mail</button></div>
+      <div class="line"><code>(11) 0000-0000</code></div>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer><div class="in">
+  <p>Escola Exemplo. O Parlamento Jovem é realizado pelo Centro de Comunicação Institucional da Câmara; a Escola atua como parceira, com formação para professores e atividades complementares para os estudantes.</p>
+  <p>Contato: contato@example.com · (11) 0000-0000</p>
+<p><a href="/" style="color:inherit">← Serviços da Escola Exemplo</a></p>
+</div></footer>
+<script>
+(function(){
+  // hemiciclo: 55 lugares em 5 fileiras
+  var svg=document.getElementById('hemi'),ns='http://www.w3.org/2000/svg';
+  var rows=[7,9,11,13,15],cx=220,cy=222,r0=92,dr=28,out='';
+  var k=0;
+  rows.forEach(function(n,i){
+    var r=r0+i*dr;
+    for(var j=0;j<n;j++){
+      var a=Math.PI-(Math.PI*(j+.5)/n);
+      var x=cx+r*Math.cos(a),y=cy-r*Math.sin(a);
+      out+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="9" fill="var(--brand-mid)"/>';
+      k++;
+    }
+  });
+  out+='<rect x="180" y="212" width="80" height="16" rx="8" fill="var(--accent)"/>';
+  svg.innerHTML=out;
+  var b=document.getElementById('copy');
+  b.addEventListener('click',function(){
+    var t=document.getElementById('mail').textContent;
+    function sel(){var rg=document.createRange();rg.selectNodeContents(document.getElementById('mail'));var s=getSelection();s.removeAllRanges();s.addRange(rg);b.textContent='Selecionado';}
+    try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copiado';},sel);}catch(e){sel();}
+  });
+})();
+</script>
+
+</body>
+</html>

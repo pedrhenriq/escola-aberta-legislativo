@@ -1,0 +1,61 @@
+{
+ "_nome": "Bastidores",
+ "_quando": "Mostrar como algo funciona por dentro; gerar curiosidade; explicar regras e processos. A escolha padrão da série.",
+ "_carater": "Ré maior, I–V–vi–IV, andamento vivo, marimba clara, triângulo depois da primeira virada, um colchão macio por baixo. Pulso constante, sem suspense.",
+ "instrumento": "marimba",
+ "bpm": 104,
+ "acordes": [
+  [
+   50,
+   [
+    62,
+    66,
+    69,
+    74
+   ]
+  ],
+  [
+   57,
+   [
+    61,
+    64,
+    69,
+    73
+   ]
+  ],
+  [
+   59,
+   [
+    62,
+    66,
+    71,
+    74
+   ]
+  ],
+  [
+   55,
+   [
+    62,
+    67,
+    71,
+    74
+   ]
+  ]
+ ],
+ "baixo": true,
+ "shaker_depois_do_carimbo": true,
+ "percussao": "triangulo",
+ "pad": 0.22,
+ "silencio_no_carimbo": false,
+ "musica_sob_a_voz": 0.42,
+ "musica_db_abaixo_da_voz": 13,
+ "efeitos": {
+  "folha": 0.5,
+  "marca": 0.9,
+  "caneta": 0.9,
+  "carimbo": 0.7,
+  "digitar": 0.9,
+  "tique": 0.9
+ },
+ "ar_de_sala": 0.008
+}

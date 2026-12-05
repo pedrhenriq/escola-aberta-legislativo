@@ -1,0 +1,62 @@
+{
+ "_nome": "Praça aberta",
+ "_quando": "Participação, democracia, gente se encontrando: Parlamento Jovem, audiências, convites, chamadas para a comunidade.",
+ "_carater": "Sol maior, I–IV–vi–V, corda dedilhada (viola), colchão quente, chocalho leve. Acolhedor, de roda e de encontro.",
+ "instrumento": "viola",
+ "bpm": 96,
+ "oitava": 0,
+ "acordes": [
+  [
+   55,
+   [
+    59,
+    62,
+    67,
+    71
+   ]
+  ],
+  [
+   48,
+   [
+    60,
+    64,
+    67,
+    72
+   ]
+  ],
+  [
+   52,
+   [
+    59,
+    64,
+    67,
+    71
+   ]
+  ],
+  [
+   50,
+   [
+    57,
+    62,
+    66,
+    69
+   ]
+  ]
+ ],
+ "baixo": true,
+ "shaker_depois_do_carimbo": true,
+ "percussao": "shaker",
+ "pad": 0.3,
+ "silencio_no_carimbo": false,
+ "musica_sob_a_voz": 0.4,
+ "musica_db_abaixo_da_voz": 13,
+ "efeitos": {
+  "folha": 0.5,
+  "marca": 0.8,
+  "caneta": 0.8,
+  "carimbo": 0.6,
+  "digitar": 0.8,
+  "tique": 0.8
+ },
+ "ar_de_sala": 0.008
+}

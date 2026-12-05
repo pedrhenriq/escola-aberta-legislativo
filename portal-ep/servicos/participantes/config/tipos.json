@@ -1,0 +1,66 @@
+{
+  "_como_usar": "A ponte classifica cada evento do Sympla pelo nome (e categoria). A primeira regra cuja palavra aparecer no nome define o tipo. Edite à vontade; vale na próxima sincronização.",
+  "regras": [
+    {
+      "tipo": "Parlamento Jovem",
+      "contem": [
+        "parlamento jovem"
+      ]
+    },
+    {
+      "tipo": "Pós-graduação",
+      "contem": [
+        "pós-graduação",
+        "pos-graduacao",
+        "especialização"
+      ]
+    },
+    {
+      "tipo": "Curso livre",
+      "contem": [
+        "curso",
+        "oficina",
+        "formação",
+        "capacitação",
+        "módulo"
+      ]
+    },
+    {
+      "tipo": "Seminário",
+      "contem": [
+        "seminário",
+        "congresso",
+        "simpósio",
+        "jornada"
+      ]
+    },
+    {
+      "tipo": "Palestra / debate",
+      "contem": [
+        "palestra",
+        "debate",
+        "roda de conversa",
+        "aula aberta",
+        "conferência",
+        "mesa"
+      ]
+    },
+    {
+      "tipo": "Lançamento",
+      "contem": [
+        "lançamento"
+      ]
+    },
+    {
+      "tipo": "Visita",
+      "contem": [
+        "visita"
+      ]
+    }
+  ],
+  "padrao": "Evento",
+  "_ignorar": "Eventos cujo nome contém algum destes trechos não entram no histórico (ex.: reuniões internas da equipe).",
+  "ignorar": [
+    "Reunião Geral"
+  ]
+}

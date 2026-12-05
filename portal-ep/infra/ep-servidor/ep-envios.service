@@ -1,0 +1,24 @@
+# Recebe os vídeos brutos que a equipe manda pela página de Vídeos (banco 018, servicos/videos/ferramentas/envios.py).
+# Separado do operador para responder em segundos mesmo com um vídeo renderizando.
+# Instalar:  sudo cp ep-envios.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now ep-envios
+# Ver:       journalctl -u ep-envios -n 30 --no-pager -o cat
+[Unit]
+Description=Recebe videos brutos da equipe (Escola Exemplo)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/ep/portal-ep/servicos/videos
+EnvironmentFile=/home/ubuntu/ep/erp-ep.env
+EnvironmentFile=-/home/ubuntu/ep/operador.env
+Environment=PATH=/home/ubuntu/ep/bin:/home/ubuntu/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+# a pasta local que substitui o SharePoint sincronizado: brutos/<pasta>/ (entrada) e entregas/ (saída)
+Environment=SHAREPOINT_VIDEOS=/home/ubuntu/ep/videos-brutos
+ExecStart=/usr/bin/python3 ferramentas/envios.py
+Restart=always
+RestartSec=20
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Avaliação · Escola Exemplo</title>
+<link rel="icon" href="/ep-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<!-- página pública: abre sem login, pelo código da atividade. Respostas anônimas; e-mail opcional. -->
+<script src="/mutirao/vendor/supabase.js"></script>
+<script src="/mutirao/config.js"></script>
+<script src="/avaliacao/modelo.js"></script>
+<style>
+  body{margin:0;background:#EDEAE1;font-family:'Source Sans 3','Segoe UI',Arial,sans-serif;color:#1C1E2B;font-size:17px;line-height:1.5}
+  .barra{max-width:680px;margin:0 auto;padding:18px 20px}.barra img{height:44px}
+  main{max-width:680px;margin:0 auto 40px;padding:0 12px}
+  .caixa{background:#fff;border:1px solid #DCD6C8;border-radius:14px;padding:22px 22px 18px;margin-bottom:12px}
+  h1{font-family:'Source Serif 4',Georgia,serif;color:#25336F;font-size:25px;margin:0 0 6px;font-weight:600;line-height:1.25}
+  .sub{color:#5A6275;font-size:15px;margin:0}
+  fieldset{border:0;margin:0;padding:0}legend{font-weight:700;margin-bottom:10px;padding:0}
+  .esc{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.nps{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}
+  .op input{position:absolute;opacity:0;width:1px;height:1px}
+  .op span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border:1px solid #BDB6A6;border-radius:9px;font-size:14px;line-height:1.2;padding:4px;cursor:pointer;background:#fff}
+  .op input:checked+span{background:#25336F;color:#fff;border-color:#25336F;font-weight:700}
+  .op input:focus-visible+span{outline:3px solid #274B91;outline-offset:2px}
+  .lst .op span{justify-content:flex-start;padding:8px 12px}.lst{display:grid;gap:6px}
+  .pontas{display:flex;justify-content:space-between;color:#5A6275;font-size:13px;margin-top:4px}
+  textarea,input[type=email]{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1px solid #BDB6A6;border-radius:8px}
+  button{font:inherit;font-weight:700;font-size:17px;border:0;border-radius:9px;padding:12px 22px;background:#25336F;color:#fff;cursor:pointer}button:disabled{opacity:.6}
+  .ok{background:#E2F3EA;color:#1f6b47;border-radius:10px;padding:16px}.nao{background:#FCE8E6;color:#A3261C;border-radius:10px;padding:12px;margin-top:10px}
+  .obrig{color:#A3261C}
+  @media (max-width:520px){.nps{grid-template-columns:repeat(6,1fr)}}
+</style>
+</head>
+<body>
+<div class="barra"><img src="/ep-logo.svg" alt="Escola Exemplo"></div>
+<main id="app"><div class="caixa"><p class="sub">Carregando…</p></div></main>
+<script>
+(function(){
+  var CFG = window.MUTIRAO_CONFIG || {}, sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, {auth:{persistSession:false}});
+  var app = document.getElementById("app"), cod = (new URLSearchParams(location.search).get("f") || "").trim();
+  var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); };
+  function msg(t){ app.innerHTML = '<div class="caixa"><h1>Avaliação</h1><p class="sub">' + t + "</p></div>"; }
+  if(!cod) return msg("Este endereço está incompleto. Use o link que a Escola enviou.");
+  sb.rpc("aval_formulario", {p_codigo:cod}).then(function(r){
+    var F = r.data; if(r.error || !F) return msg("Não encontramos este formulário. Confira o link que a Escola enviou.");
+    if(!F.aberto) return msg("O formulário de avaliação desta atividade já foi encerrado. Obrigado!");
+    var Q = (window.AVAL_MODELOS[F.modelo] || window.AVAL_MODELOS["padrao-2026"]).concat(F.extras || []);
+    var dia = F.data ? String(F.data).slice(0, 10).split("-").reverse().join("/") : "";
+    var campo = function(q, i){ var nm = "q_" + q.k, id = "l" + i;
+      if(q.tipo === "escala") return '<fieldset><legend id="' + id + '">' + esc(q.texto) + (q.obrig ? ' <span class="obrig">*</span>' : "") + '</legend><div class="esc" role="radiogroup" aria-labelledby="' + id + '">' +
+        (q.escala || window.AVAL_ESCALA).map(function(t, j){ return '<label class="op"><input type="radio" name="' + nm + '" value="' + (j + 1) + '"><span>' + esc(t) + "</span></label>"; }).join("") + "</div></fieldset>";
+      if(q.tipo === "nps") return '<fieldset><legend id="' + id + '">' + esc(q.texto) + '</legend><div class="nps" role="radiogroup" aria-labelledby="' + id + '">' +
+        [0,1,2,3,4,5,6,7,8,9,10].map(function(n){ return '<label class="op"><input type="radio" name="' + nm + '" value="' + n + '"><span>' + n + "</span></label>"; }).join("") + '</div><div class="pontas"><span>0 = de jeito nenhum</span><span>10 = com certeza</span></div></fieldset>';
+      if(q.tipo === "escolha") return '<fieldset><legend id="' + id + '">' + esc(q.texto) + '</legend><div class="lst" role="radiogroup" aria-labelledby="' + id + '">' +
+        q.opcoes.map(function(o){ return '<label class="op"><input type="radio" name="' + nm + '" value="' + esc(o) + '"><span>' + esc(o) + "</span></label>"; }).join("") + "</div></fieldset>";
+      return '<label for="' + id + '" style="display:block;font-weight:700;margin-bottom:8px">' + esc(q.texto) + '</label><textarea id="' + id + '" name="' + nm + '" rows="3" maxlength="1500"></textarea>'; };
+    app.innerHTML = '<div class="caixa"><h1>Como foi “' + esc(F.titulo) + '”?</h1><p class="sub">' + (dia ? "Atividade de " + dia + ". " : "") + "A avaliação é anônima e leva uns 2 minutos. Ela ajuda a Escola Exemplo a planejar as próximas atividades.</p></div>" +
+      '<form id="f" novalidate>' + Q.map(function(q, i){ return '<div class="caixa">' + campo(q, i) + "</div>"; }).join("") +
+      '<div class="caixa"><label for="em" style="display:block;font-weight:700;margin-bottom:8px">Seu e-mail (opcional)</label><p class="sub" style="margin-bottom:8px">Só se quiser que a Escola possa responder ao seu comentário.</p><input id="em" type="email" autocomplete="email"></div>' +
+      '<div class="caixa"><button id="bt" type="submit">Enviar avaliação</button><div id="er" role="alert"></div></div></form>';
+    document.getElementById("f").addEventListener("submit", function(ev){ ev.preventDefault();
+      var R = {}, er = document.getElementById("er"), bt = document.getElementById("bt");
+      Q.forEach(function(q){ var nm = "q_" + q.k;
+        if(q.tipo === "texto"){ var t = this.querySelector('[name="' + nm + '"]').value.trim(); if(t) R[q.k] = t.slice(0, 1500); }
+        else { var c = this.querySelector('[name="' + nm + '"]:checked'); if(c) R[q.k] = q.tipo === "escolha" ? c.value : +c.value; } }, this);
+      var falta = Q.filter(function(q){ return q.obrig && R[q.k] == null; });
+      if(falta.length){ er.className = "nao"; er.textContent = "Responda pelo menos: " + falta.map(function(q){ return "“" + q.texto + "”"; }).join(", "); return; }
+      bt.disabled = true; er.className = ""; er.textContent = "";
+      sb.rpc("aval_responder", {p_codigo:cod, p_respostas:R, p_email:document.getElementById("em").value.trim() || null}).then(function(x){
+        if(x.error || x.data !== true) throw x.error || new Error("não aceita");
+        app.innerHTML = '<div class="caixa ok" role="status"><h1 style="color:#1f6b47">Obrigado!</h1><p style="margin:0">Sua avaliação foi registrada. Até a próxima atividade da Escola Exemplo.</p></div>'; window.scrollTo(0, 0);
+      }).catch(function(){ bt.disabled = false; er.className = "nao"; er.textContent = "Não foi possível enviar agora. Tente de novo em alguns minutos."; });
+    });
+  }, function(){ msg("Não foi possível abrir o formulário agora. Tente de novo em alguns minutos."); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+OK    chatterbox-voz-cadu_divulgacao.wav: 14.7 s de áudio em 21 s
+OK    chatterbox-voz-cadu_numeros.wav: 7.8 s de áudio em 10 s
+JÁ    qwen3-0.6b-serena_divulgacao.wav (gerado em rodada anterior)
+JÁ    qwen3-0.6b-ryan_divulgacao.wav (gerado em rodada anterior)
+JÁ    qwen3-0.6b-serena_numeros.wav (gerado em rodada anterior)
+JÁ    qwen3-0.6b-ryan_numeros.wav (gerado em rodada anterior)
+JÁ    qwen3-1.7b-desenhada-mulher_divulgacao.wav (gerado em rodada anterior)
+JÁ    qwen3-1.7b-desenhada-homem_divulgacao.wav (gerado em rodada anterior)
+JÁ    qwen3-1.7b-desenhada-mulher_numeros.wav (gerado em rodada anterior)
+JÁ    qwen3-1.7b-desenhada-homem_numeros.wav (gerado em rodada anterior)
