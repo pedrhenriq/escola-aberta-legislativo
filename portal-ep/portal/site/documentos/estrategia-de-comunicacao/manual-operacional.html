@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual operacional de comunicação (v0.2) — Escola do Parlamento</title>
+<link rel="stylesheet" href="styles.css">
+<!-- login único do portal -->
+<script src="/mutirao/vendor/supabase.js"></script>
+<script src="/mutirao/config.js"></script>
+<script src="/ep-auth.js"></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Ir para o conteúdo principal</a>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="/" class="brand">
+      Escola do Parlamento
+      <small>Câmara Municipal de São Paulo</small>
+    </a>
+    <div class="doc-meta">Comunicação institucional · v0.2</div>
+  </div>
+</header>
+
+<nav class="doc-nav" aria-label="Documentos da comunicação institucional">
+  <div class="doc-nav-inner">
+    <span class="doc-nav-label">Documentos</span>
+    <a href="./">1 · Documento estratégico</a><a href="manual-operacional.html" class="current">2 · Manual operacional</a><a href="briefing-do-site.html">3 · Briefing do site</a>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="cover">
+    <div class="cover-eyebrow">Versão 0.2 · outubro de 2026 · documento 2 de 3 · uso interno</div>
+    <h1>Manual operacional de <em>comunicação</em></h1>
+    <p class="cover-subtitle">Papéis, categorias, fluxos, gestão de inscrições e certificados, redação, matriz de canais, calendário e indicadores.</p>
+    <dl class="cover-meta">
+      <div><dt>Destinatário</dt><dd>Equipe da Escola do Parlamento</dd></div>
+      <div><dt>Responsável</dt><dd>Admin Exemplo, Coordenador</dd></div>
+      <div><dt>Sobre</dt><dd>Deriva do Documento estratégico (documento 1). Revisão semestral.</dd></div>
+    </dl>
+  </div>
+
+  <div class="layout-two-col">
+    <aside class="toc" aria-label="Sumário do documento">
+      <span class="toc-label">Neste documento</span>
+      <ol class="toc-plain">
+        <li><a href="#s0">Como usar este manual</a></li>
+        <li><a href="#s1">Papéis</a></li>
+        <li><a href="#s2">Categorias editoriais</a></li>
+        <li><a href="#s3">Fluxos e aprovação</a></li>
+        <li><a href="#s4">Ritos e passagem</a></li>
+        <li><a href="#s5">Inscrições, presença e certificados</a></li>
+        <li><a href="#s6">Manual de redação</a></li>
+        <li><a href="#s7">Matriz de canais</a></li>
+        <li><a href="#s8">Calendário: novembro de 2026 a dezembro de 2027</a></li>
+        <li><a href="#s9">Indicadores</a></li>
+      </ol>
+    </aside>
+
+    <article class="chapter-content doc2">
+<h2 id="s0"><span class="n">0</span> Como usar este manual</h2>
+<p>Este manual diz quem faz o quê, em que ordem e com que critério. Todo integrante novo da equipe deve lê-lo no primeiro dia. As seções 6 (redação) e 7 (matriz de canais) servem de consulta a cada peça. A equipe continua usando as ferramentas atuais; o manual organiza o uso delas, sem trocá-las.</p>
+<table>
+<thead><tr><th>Ferramenta</th><th>Uso</th></tr></thead>
+<tbody>
+<tr><td>Sympla</td><td>Inscrições, vagas, check-in, lista de participantes e certificados.</td></tr>
+<tr><td>Google Forms e Planilhas</td><td>Seleções com candidatura e formulários específicos.</td></tr>
+<tr><td>Outlook/Exchange (Câmara)</td><td>Mailing e envio em massa.</td></tr>
+<tr><td>Adobe Express (em migração do Canva)</td><td>Peças visuais, até a entrada em uso do gerador de peças da Escola.</td></tr>
+<tr><td>Cloudinary</td><td>Hospedagem de imagens.</td></tr>
+<tr><td>Parâmetros UTM</td><td>Identificação da origem dos acessos em links de campanha.</td></tr>
+<tr><td>Linktree</td><td>Atalho para as ações abertas, a partir do Instagram.</td></tr>
+<tr><td>WordPress (site)</td><td>Publicação no site.</td></tr>
+<tr><td>Microsoft 365 (Teams, SharePoint, Planner, OneNote)</td><td>Trabalho interno, arquivo editorial e documentos de passagem.</td></tr>
+</tbody></table>
+<h2 id="s1"><span class="n">1</span> Papéis</h2>
+<p>Os papéis abaixo compõem o Núcleo de Comunicação e Conteúdo Educativo (NUCE) (nome proposto), setor interno informal formado pela coordenação e pelos estagiários de Comunicação e Mídias Sociais. Os demais integrantes da Escola contribuem com pautas, revisão técnica e participação nos vídeos. Numa equipe pequena, uma pessoa acumula papéis. A distinção entre eles importa porque cada um responde por um momento diferente do trabalho.</p>
+<table>
+<thead><tr><th>Papel</th><th>Responsabilidade</th><th>Quem ocupa hoje</th></tr></thead>
+<tbody>
+<tr><td>Coordenação editorial</td><td>Define pauta, aprova publicação, decide exceções.</td><td>Admin Exemplo, Coordenador.</td></tr>
+<tr><td>Direção</td><td>Aprova textos institucionais, comunicações sensíveis e decisões de nível C.</td><td>Direção da Escola.</td></tr>
+<tr><td>Responsável por categoria</td><td>Responde pela cadência, qualidade e arquivo de uma categoria no ciclo.</td><td>Coordenação (categorias fixas) ou integrante designado (categorias rotativas).</td></tr>
+<tr><td>Redação</td><td>Produz a peça.</td><td>Em geral, o responsável pela categoria.</td></tr>
+<tr><td>Revisão</td><td>Revisão cruzada, obrigatória para toda peça.</td><td>Outra pessoa da equipe.</td></tr>
+<tr><td>Publicação</td><td>Publica e registra no arquivo editorial.</td><td>Responsável pela categoria, depois da aprovação.</td></tr>
+<tr><td>Interlocução com a DCE</td><td>Acompanha o desenvolvimento do site; envia as pautas da série de vídeos; pede campanhas e peças de maior alcance, produzidas pela empresa contratada (Muganga Comunicação).</td><td>Coordenação.</td></tr>
+</tbody></table>
+<p class="small">A coordenação tende a acumular coordenação editorial, categorias fixas e revisão. Isso é inevitável no curto prazo, mas é um risco a acompanhar (seção 9).</p>
+<h2 id="s2"><span class="n">2</span> Categorias editoriais</h2>
+<p>Cada categoria tem propósito, responsável, cadência mínima e critério de qualidade. Só a cadência mínima é anunciada publicamente.</p>
+<h3>2.1 Site</h3>
+<table>
+<thead><tr><th>ID</th><th>Categoria</th><th>Responsável</th><th>Cadência</th><th>Critério de qualidade</th></tr></thead>
+<tbody>
+<tr><td>S1</td><td>Páginas institucionais (missão, quem somos, programas, parcerias, transparência, acessibilidade, acesso à informação)</td><td>Coordenação (fixo)</td><td>Revisão anual</td><td>Ativa ao menos uma camada de identidade; 300 a 600 palavras; sem adjetivos sobre o próprio trabalho.</td></tr>
+<tr><td>S2</td><td>Catálogo de cursos</td><td>Rotativo semestral</td><td>A cada oferta; revisão mensal de situação</td><td>Situação correta (Próximos cursos, Inscrições abertas, Em andamento, Realizados); dados completos; realizados mantidos como acervo.</td></tr>
+<tr><td>S3</td><td>Acervo da pós-graduação</td><td>Coordenação (fixo)</td><td>Revisão anual</td><td>Cursos realizados com projeto, corpo docente, atos de autorização e produção. Não há oferta prevista; a página não anuncia turmas.</td></tr>
+<tr><td>S4</td><td>Publicações e Revista</td><td>Editoria da Revista; coordenação para as demais</td><td>A cada lançamento</td><td>Metadados completos; sumário por número; PDF leve; URLs antigas preservadas.</td></tr>
+<tr><td>S5</td><td>Agenda</td><td>Rotativo semestral</td><td>A cada evento; limpeza semanal</td><td>Evento com data, local, horário, inscrição e acessibilidade; nenhum evento vencido na agenda; realizados vão para o acervo.</td></tr>
+<tr><td>S6</td><td>Oficinas participativas</td><td>Coordenação</td><td>A cada oficina</td><td>Registro por data, território e tema; relatório quando houver; fotos só com autorização.</td></tr>
+<tr><td>S7</td><td>Notícias da Escola</td><td>Rotativo bimestral</td><td>Mensal (depois do lançamento do site)</td><td>Notícia da Escola e sobre a Escola; linguagem simples.</td></tr>
+<tr><td>S8</td><td>Credenciamento</td><td>Coordenação (fixo)</td><td>A cada edital</td><td>Normas vigentes com link; editais anteriores preservados.</td></tr>
+</tbody></table>
+<h3>2.2 Redes, mailing e LinkedIn</h3>
+<table>
+<thead><tr><th>ID</th><th>Categoria</th><th>Responsável</th><th>Cadência</th><th>Critério de qualidade</th></tr></thead>
+<tbody>
+<tr><td>I1</td><td>Divulgação de curso ou atividade com inscrição</td><td>Rotativo trimestral</td><td>Lançamento + "últimos dias"</td><td>Modelo visual da Escola; dados completos; texto alternativo; link pelo Linktree para o Sympla ou para o site.</td></tr>
+<tr><td>I2</td><td>Séries temáticas</td><td>Rotativo, com edição da coordenação</td><td>Uma série por trimestre</td><td>Início e fim declarados; cada peça se sustenta sozinha.</td></tr>
+<tr><td>I3</td><td>Convites para eventos</td><td>Rotativo trimestral</td><td>Divulgação, lembrete, registro</td><td>Informação de acessibilidade na peça.</td></tr>
+<tr><td>I4</td><td>Marcos institucionais</td><td>Coordenação</td><td>Sob demanda</td><td>Sóbrio, sem inflar o marco.</td></tr>
+<tr><td>I5</td><td>Publicações colaborativas</td><td>Coordenação</td><td>Sob demanda</td><td>Parceria formalizada; a publicação serve à Escola. Em atividades de outros setores, como o Parlamento Jovem (CCI.1), a Escola aparece como parceira.</td></tr>
+<tr><td>M1</td><td>Newsletter</td><td>Coordenação + apoio</td><td>Mensal, depois de organizar a base</td><td>Segmentação respeitada; opção de descadastro; links funcionando.</td></tr>
+<tr><td>M2</td><td>Mensagens a inscritos e segmentos</td><td>Responsável pela turma</td><td>Por turma</td><td>Confirmação, lembrete antes do início e aviso de certificado (seção 5).</td></tr>
+<tr><td>V1</td><td>Série de vídeos educativos</td><td>NUCE (estagiários), com edição da coordenação</td><td>Um vídeo por semana; quatro por tema</td><td>Conteúdo checado nas fontes primárias (Regimento Interno, legislação), não só em respostas de IA; pessoa da Escola em cena; legendas; cada episódio remete aos anteriores.</td></tr>
+<tr><td>L1</td><td>Notas institucionais no LinkedIn</td><td>Coordenação</td><td>Mensal</td><td>Informação concreta; link para o site.</td></tr>
+</tbody></table>
+<div class="box"><h4>Mailing: antes da primeira newsletter</h4>
+<p>A newsletter usa o Outlook/Exchange da Câmara. Antes do primeiro envio: limpar a base (endereços inválidos, duplicados, descadastros), separar ao menos três listas (público interno, egressos, demais interessados) e confirmar a base legal de cada contato pela LGPD. Sem isso, a newsletter fica adiada.</p></div>
+<h2 id="s3"><span class="n">3</span> Fluxos e aprovação</h2>
+<h3>3.1 Fluxo de qualquer peça</h3>
+<ol>
+<li><b>Pauta.</b> Uma frase define a peça: assunto, canal, público, ocasião.</li>
+<li><b>Produção.</b> Texto e arte, a partir do modelo da categoria.</li>
+<li><b>Revisão.</b> Outra pessoa confere informação, links, texto alternativo, linguagem e aderência à categoria. Sem revisão, não se publica.</li>
+<li><b>Aprovação.</b> Conforme o nível (3.2).</li>
+<li><b>Publicação e registro.</b> Publicar e anotar no arquivo editorial: data, categoria, título, autor, link.</li>
+</ol>
+<h3>3.2 Níveis de aprovação</h3>
+<table>
+<thead><tr><th>Nível</th><th>Quem aprova</th><th>Aplica-se a</th></tr></thead>
+<tbody>
+<tr><td>A · Implícita</td><td>O responsável publica depois da revisão.</td><td>Peças recorrentes dentro do modelo: divulgação de curso (I1), convites de série existente (I3), atualização de situação no catálogo (S2), revisão do Linktree.</td></tr>
+<tr><td>B · Explícita</td><td>Coordenação.</td><td>Newsletter, notícias, marcos, publicações colaborativas, LinkedIn, roteiros da série de vídeos, páginas novas, alterações em páginas institucionais.</td></tr>
+<tr><td>C · Ampliada</td><td>Direção, além da coordenação.</td><td>Missão e quem somos; acervo da pós; editais de credenciamento; pedidos de campanha à DCE; respostas a imprensa ou a órgãos de controle.</td></tr>
+</tbody></table>
+<h3>3.3 Fluxos típicos</h3>
+<p><b>Curso ou atividade com inscrição (I1 + S2).</b> D-5: a coordenação do curso repassa os dados (nome, tipo, modalidade, carga horária, encontros, público, período de inscrição) e o evento é criado no Sympla. D-4: atualização do catálogo no site, peça no modelo e Linktree. D-3: revisão. D-1: agendamento. D+7: peça de "últimos dias". Depois do início: situação "Em andamento" no site.</p>
+<p><b>Newsletter (M1).</b> Semana 1: editorial e levantamento das seções. Semana 2: redação. Semana 3: revisão. Semana 4: aprovação e envio pelo Outlook, com links marcados por UTM. Registro das métricas disponíveis.</p>
+<p><b>Novo número da Revista (S4).</b> D-15: a editoria repassa capa, sumário, destaques e nota editorial. D-10: página no site, peça de marco (I4), nota no LinkedIn e destaque na newsletter. D-7: revisão de coerência entre os canais. D-0: site primeiro, depois redes e LinkedIn. Linktree atualizado.</p>
+<p><b>Série de vídeos (V1).</b> Por tema, com quatro episódios. M-1 (um mês antes): pauta do tema enviada à DCE. Depois: apuração e checagem nas fontes primárias; roteiro de cada episódio, com formato definido (fala para a câmera, entrevista, animação); aprovação da coordenação; pré-produção; captação e edição pela DCE, com legendas; revisão final pela Escola; publicação na quarta-feira; avaliação no rito mensal. Os temas de cada trimestre são definidos com antecedência, a partir do levantamento de pautas da equipe.</p>
+<p><b>Campanha via DCE.</b> A coordenação redige o briefing (objetivo, público, mensagem, prazos, peças) e o envia à DCE com aprovação de nível C. A Escola revisa as peças da empresa contratada com o mesmo checklist da seção 6.5.</p>
+<h3>3.4 Quando o fluxo falha</h3>
+<ul>
+<li><b>Sem tempo para revisão:</b> adiar. Exceção só em urgência real (por exemplo, cancelamento de evento), com registro.</li>
+<li><b>Cadência descumprida:</b> retomar no ciclo seguinte, sem compensar; discutir a causa no rito mensal; se a falha for estrutural, reduzir a cadência declarada.</li>
+<li><b>Erro publicado:</b> corrigir de forma visível e registrar no documento de passagem.</li>
+</ul>
+<h2 id="s4"><span class="n">4</span> Ritos e passagem</h2>
+<table>
+<thead><tr><th>Rito</th><th>Quando</th><th>Pauta</th></tr></thead>
+<tbody>
+<tr><td>Revisão semanal</td><td>Segunda-feira, 30 min</td><td>O que saiu na semana; Linktree; peças em produção; série de vídeos (episódio da semana e pautas seguintes); turmas em andamento (presença registrada?); bloqueios.</td></tr>
+<tr><td>Planejamento mensal</td><td>Primeira segunda, 60 min</td><td>Calendário do mês (seção 8); newsletter; séries; cursos e atividades do mês; indicadores do mês anterior.</td></tr>
+<tr><td>Passagem de ciclo</td><td>Fim de cada ciclo, 60 min</td><td>Leitura do documento de passagem; transferência de acessos; nomeação do novo responsável.</td></tr>
+</tbody></table>
+<p><b>Documento de passagem.</b> Cada responsável mantém, durante o ciclo, um arquivo no SharePoint ou no OneNote com: visão geral da categoria, modelos usados, peças produzidas (com links), decisões que fugiram do modelo, pendências e aprendizados. Ele é atualizado de forma contínua, não só no fim do ciclo, porque um integrante pode sair antes do previsto.</p>
+<h2 id="s5"><span class="n">5</span> Inscrições, presença e certificados</h2>
+<p>Enquanto não houver alternativa que cubra a operação, inscrições e certificados continuam no Sympla. Esta seção padroniza o procedimento atual e o registro de presença por encontro.</p>
+<h3>5.1 Antes da abertura</h3>
+<ul>
+<li>Criar o evento no Sympla com o mesmo nome do curso no site.</li>
+<li>Formulário com: nome, nome social, e-mail, telefone, vínculo (servidor do Legislativo, assessor ou vereador; professor ou educador; organização, movimento ou partido; pesquisador; outro órgão público; outro) e necessidade de recurso de acessibilidade.</li>
+<li>Definir o número de vagas e o critério de certificação (por exemplo, 75% de presença) e informá-los na página do curso.</li>
+<li>Escolher dias e horários com base no comparecimento de turmas anteriores, em especial nas atividades longas: no segundo semestre de 2026, a quebra entre inscritos e participantes chegou a quase 90%.</li>
+<li>Planilha de frequência da turma criada no SharePoint, com uma coluna por encontro.</li>
+</ul>
+<h3>5.2 Durante a turma</h3>
+<ul>
+<li><b>Confirmação e lembrete.</b> Mensagem de confirmação e lembrete dois dias antes do primeiro encontro (M2). É a medida mais simples contra a quebra entre inscritos e participantes.</li>
+<li><b>Presença por encontro.</b> Check-in no Sympla; ao fim do encontro, exportar a lista, colar na coluna do encontro na planilha de frequência e só então limpar os check-ins para o encontro seguinte. Conferir a colagem antes de limpar.</li>
+<li><b>Ajustes.</b> Correções e justificativas de falta são anotadas na planilha, com data e responsável.</li>
+</ul>
+<h3>5.3 Encerramento</h3>
+<ul>
+<li>Calcular o percentual de presença na planilha e marcar quem atende ao critério.</li>
+<li>Emitir os certificados no Sympla para quem tem direito (ajustando os check-ins finais conforme a planilha) e enviá-los em massa.</li>
+<li>Guardar planilha e lista final na pasta da turma. Registrar inscritos, presentes no primeiro encontro e concluintes (seção 9).</li>
+</ul>
+<p class="small">Esse procedimento é manual e frágil. A demanda por registro de presença por encontro, com cálculo automático, foi levada à DCE no briefing do site (documento 3).</p>
+<h2 id="s6"><span class="n">6</span> Manual de redação</h2>
+<h3>6.1 Sete regras</h3>
+<ol>
+<li><b>Voz ativa.</b> "A Escola oferece o curso", não "O curso é oferecido pela Escola".</li>
+<li><b>Frases de até 25 palavras.</b> Se passar, dividir.</li>
+<li><b>Verbo concreto.</b> "Inscreva-se", não "Realize sua inscrição".</li>
+<li><b>Ordem direta.</b> Sujeito, verbo, complemento.</li>
+<li><b>Jargão só quando indispensável</b>, explicado na primeira ocorrência.</li>
+<li><b>Lista quando o conteúdo é enumerativo.</b></li>
+<li><b>Hierarquia clara.</b> Um H1 por página; uma ideia por parágrafo.</li>
+</ol>
+<h3>6.2 Exemplos</h3>
+<p><b>Missão (antes):</b> "A missão da Escola do Parlamento (EP) da Câmara Municipal de São Paulo é aproximar o poder parlamentar da sociedade, com a formação e a capacitação de agentes públicos e munícipes…" <b>Depois:</b> "A Escola do Parlamento aproxima o Legislativo municipal da sociedade paulistana. Para isso, oferece formação a servidores, a quem atua na política e à população, desenvolve pesquisa com universidades e publica estudos sobre o Legislativo e as políticas públicas no município. Foi criada pelo Ato nº 1.131/2011 e tem sua estrutura definida pela Lei nº 15.506/2011."</p>
+<p><b>Convite (antes):</b> "Tem-se o prazer de convidar a todos os interessados para a realização do seminário…" <b>Depois:</b> "A Escola do Parlamento convida para o seminário 'Educação Política e Democracia'. Quando: 12 de setembro, das 14h às 17h. Onde: Escola do Parlamento. Inscrições pelo link na bio. Gratuito."</p>
+<h3>6.3 Texto alternativo</h3>
+<ul>
+<li>Descrever o que a imagem comunica, não tudo o que contém: "Oficina participativa no Jaçanã, com cerca de 20 participantes."</li>
+<li>Imagem decorativa: alt vazio.</li>
+<li>Peça com texto sobre imagem: o alt reproduz o texto.</li>
+<li>Pessoas: identificar pela função, com autorização, e não por traços físicos.</li>
+</ul>
+<h3>6.4 Vocabulário</h3>
+<table>
+<thead><tr><th>Conceito</th><th>Forma preferida</th><th>Evitar</th></tr></thead>
+<tbody>
+<tr><td>A instituição</td><td>Escola do Parlamento; EP (uso interno)</td><td>"Escola" sozinho na primeira ocorrência</td></tr>
+<tr><td>A Câmara</td><td>Câmara Municipal de São Paulo; CMSP (uso interno)</td><td>"a Casa" sem qualificação</td></tr>
+<tr><td>Quem faz o curso</td><td>Participante; cursista; estudante (pós)</td><td>"aluno-cliente", "usuário"</td></tr>
+<tr><td>Curso sem custo</td><td>Gratuito</td><td>"de graça", "sem custo"</td></tr>
+<tr><td>Campo</td><td>Educação política; formação cidadã; educação para a cidadania</td><td>"educação cívica"</td></tr>
+<tr><td>Técnica de redação de leis</td><td>Técnica legislativa; redação legislativa</td><td>"legística"</td></tr>
+<tr><td>Atividade territorial da Escola</td><td>Oficinas participativas</td><td>Apresentar o Câmara na Rua como programa da Escola</td></tr>
+<tr><td>Parlamento Jovem</td><td>"Parlamento Jovem, da Câmara Municipal, com formação da Escola do Parlamento"</td><td>Apresentar como programa da Escola</td></tr>
+<tr><td>Revista</td><td><i>Revista Parlamento e Sociedade</i>, em itálico</td><td>"a revista da EP"</td></tr>
+<tr><td>Datas e horários</td><td>"3 de novembro de 2026"; "03/11/2026"; "14h30"</td><td>formato americano; AM/PM; caixa alta</td></tr>
+</tbody></table>
+<h3>6.5 Checklist de revisão</h3>
+<table>
+<thead><tr><th>Verificação</th><th>OK</th></tr></thead>
+<tbody>
+<tr><td>Ativa ao menos uma camada de identidade (mandato, campo, prática)?</td><td>☐</td></tr>
+<tr><td>Voz aderente aos cinco marcadores?</td><td>☐</td></tr>
+<tr><td>Voz ativa, frases curtas, sem jargão evitável?</td><td>☐</td></tr>
+<tr><td>Atribuições corretas (oficinas participativas; parcerias identificadas como parcerias)?</td><td>☐</td></tr>
+<tr><td>Imagens com texto alternativo?</td><td>☐</td></tr>
+<tr><td>Links funcionando, com UTM nos links de campanha?</td><td>☐</td></tr>
+<tr><td>Datas brasileiras, horários em 24h, sem caixa alta?</td><td>☐</td></tr>
+<tr><td>Informação de acessibilidade em eventos?</td><td>☐</td></tr>
+<tr><td>Atende ao critério da categoria?</td><td>☐</td></tr>
+</tbody></table>
+<h2 id="s7"><span class="n">7</span> Matriz de canais</h2>
+<p><b>P</b> = canal principal (versão completa). <b>R</b> = reforço (síntese com link para o principal). <b>—</b> = não aparece. Todo conteúdo tem um único canal principal. O principal publica primeiro.</p>
+<table>
+<thead><tr><th>Tipo de conteúdo</th><th>Site</th><th>Instagram e Facebook</th><th>Mailing</th><th>LinkedIn</th><th>YouTube</th><th>Linktree</th><th>Sympla</th></tr></thead>
+<tbody>
+<tr><td>Texto institucional (missão, programas)</td><td>P</td><td>—</td><td>—</td><td>—</td><td>—</td><td>R</td><td>—</td></tr>
+<tr><td>Curso ou atividade com inscrição aberta</td><td>P</td><td>R</td><td>R</td><td>—</td><td>—</td><td>R</td><td>R (inscrição)</td></tr>
+<tr><td>Curso em andamento</td><td>P</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Curso realizado (acervo, incluindo pós)</td><td>P</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Mensagens a inscritos (confirmação, lembrete, certificado)</td><td>—</td><td>—</td><td>R</td><td>—</td><td>—</td><td>—</td><td>P</td></tr>
+<tr><td>Novo número da Revista</td><td>P</td><td>R</td><td>R</td><td>R</td><td>—</td><td>R (temporário)</td><td>—</td></tr>
+<tr><td>Chamada de artigos da Revista</td><td>P</td><td>R</td><td>R</td><td>R</td><td>—</td><td>R</td><td>—</td></tr>
+<tr><td>Caderno, livro ou pesquisa</td><td>P</td><td>R</td><td>R</td><td>R</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Evento próprio</td><td>P</td><td>R</td><td>R</td><td>—</td><td>R (depois)</td><td>R</td><td>R (inscrição)</td></tr>
+<tr><td>Oficina participativa (registro)</td><td>P</td><td>R</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Atividade em parceria (ex.: Parlamento Jovem)</td><td>P (página de parcerias)</td><td>R (colaborativa)</td><td>—</td><td>R</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Edital de credenciamento</td><td>P</td><td>R</td><td>R</td><td>R</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Conteúdo a distância (ENAP, ABEL)</td><td>P</td><td>R</td><td>R</td><td>—</td><td>—</td><td>R</td><td>—</td></tr>
+<tr><td>Notícia da Escola</td><td>P</td><td>R</td><td>R</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Marco institucional</td><td>R</td><td>P</td><td>R</td><td>R</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Episódio da série de vídeos</td><td>R (depois do lançamento do site)</td><td>P</td><td>R</td><td>—</td><td>R (playlist)</td><td>—</td><td>—</td></tr>
+<tr><td>Série temática</td><td>—</td><td>P</td><td>R (eventual)</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Newsletter</td><td>—</td><td>—</td><td>P</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Playlist de eventos no canal da Câmara</td><td>R</td><td>—</td><td>—</td><td>—</td><td>P</td><td>—</td><td>—</td></tr>
+<tr><td>Campanha via DCE</td><td>R</td><td>P ou R, conforme o plano</td><td>R</td><td>R</td><td>—</td><td>R</td><td>—</td></tr>
+</tbody></table>
+<p class="small">Mudanças em relação à versão 0.1: "Oficina do Câmara na Rua" virou "Oficina participativa". Entraram as linhas de atividade em parceria, mensagens a inscritos, chamada de artigos, conteúdo a distância e campanha via DCE, e a coluna Sympla. O curso de pós passou a ser tratado como acervo.</p>
+<h2 id="s8"><span class="n">8</span> Calendário: novembro de 2026 a dezembro de 2027</h2>
+<p>O calendário é um esqueleto a calibrar no rito mensal. Datas de cursos, eventos e parcerias dependem da programação, que muda.</p>
+<h3>8.1 Âncoras anuais</h3>
+<table>
+<thead><tr><th>Âncora</th><th>Quando</th><th>Produção típica</th></tr></thead>
+<tbody>
+<tr><td>Aniversário da Escola</td><td>1º de fevereiro (Ato nº 1.131/2011)</td><td>Marco institucional (I4, L1). 2027: 16 anos.</td></tr>
+<tr><td><i>Revista Parlamento e Sociedade</i></td><td>Semestral: junho e dezembro</td><td>Página do número; lançamento em todos os canais; chamada de artigos para o número seguinte.</td></tr>
+<tr><td>Ciclos de cursos</td><td>Fevereiro a março; agosto</td><td>Catálogo atualizado; divulgação; abertura no Sympla.</td></tr>
+<tr><td>Credenciamento docente</td><td>Conforme edital</td><td>Página do edital; divulgação a docentes.</td></tr>
+<tr><td>Parlamento Jovem do ensino médio (CCI.1)</td><td>Outubro, todo ano</td><td>Formação de professores nos meses anteriores e atividades complementares aos alunos em outubro, registradas como parceria. Evitar outras atividades de grande porte da Escola em outubro.</td></tr>
+<tr><td>Série de vídeos</td><td>Temas por mês, definidos por trimestre</td><td>Pautas à DCE com um mês de antecedência. O tema do orçamento acompanha a LDO: o Executivo envia o projeto à Câmara até 15 de abril, e a votação deve terminar até 30 de junho; o recesso do meio do ano não começa sem a LDO aprovada.</td></tr>
+<tr><td>Baixa atividade</td><td>Meados de julho; fim de dezembro a janeiro</td><td>Cadência reduzida; conteúdo de acervo; revisão do manual.</td></tr>
+</tbody></table>
+<h3>8.2 Mês a mês</h3>
+<table>
+<thead><tr><th>Mês</th><th>Foco</th></tr></thead>
+<tbody>
+<tr><td>Nov 2026</td><td>Ratificação do documento estratégico. Constituição do NUCE e nomeação dos responsáveis por categoria. Início dos ritos. Organização da base do mailing. Envio do briefing do site à DCE. Roteiros dos quatro episódios do tema 1 da série (nova configuração do Legislativo) e pauta à DCE.</td></tr>
+<tr><td>Dez 2026</td><td>Número de dezembro da Revista. Lançamento da série de vídeos com o tema 1, a nova configuração do Legislativo. Datas de referência: eleição da Mesa até 18 de dezembro (dia ainda não definido) e posse, em 1º de fevereiro de 2027, dos suplentes, já diplomados, que assumem no lugar dos vereadores eleitos para outros cargos. Balanço do ano no LinkedIn. Revisão dos textos institucionais. Planilha de frequência padronizada.</td></tr>
+<tr><td>Jan 2027</td><td>Série de vídeos: tema de janeiro. Baixa atividade nas demais frentes. Programação do 1º semestre fechada. Modelos de peça revisados. Conversa sobre identidade visual com a comunicação institucional da Câmara, via DCE.</td></tr>
+<tr><td>Fev 2027</td><td>16 anos da Escola e posse dos suplentes (1º/2), que pode render episódio ou peça de retomada do tema 1. Série de vídeos: tema de fevereiro. Abertura do ciclo de cursos. Primeira newsletter, se a base estiver pronta. Início de série temática.</td></tr>
+<tr><td>Mar 2027</td><td>Série de vídeos: tema de março; definição dos temas do 2º trimestre. Cursos em andamento. Série temática. Primeiros indicadores de cursos (inscritos, presentes, concluintes).</td></tr>
+<tr><td>Abr–Mai 2027</td><td>Série de vídeos: tema do orçamento, a partir do envio do projeto da LDO à Câmara (até 15/4), com pauta à DCE em março. Cadência regular. Fechamento do número de junho da Revista. Registro das oficinas participativas.</td></tr>
+<tr><td>Jun 2027</td><td>Lançamento do número de junho da Revista em todos os canais. Votação da LDO (até 30/6), que pode fechar o tema do orçamento.</td></tr>
+<tr><td>Jul 2027</td><td>Baixa atividade. Revisão semestral do manual e dos indicadores.</td></tr>
+<tr><td>Ago 2027</td><td>Abertura do 2º semestre. Nova série temática. Formação de professores para o Parlamento Jovem, conforme acerto com a CCI.1.</td></tr>
+<tr><td>Set 2027</td><td>Cadência regular. Conclusão da formação de professores do Parlamento Jovem.</td></tr>
+<tr><td>Out 2027</td><td>Parlamento Jovem do ensino médio (CCI.1): atividades complementares aos alunos e registro da parceria. Sem outras atividades de grande porte da Escola.</td></tr>
+<tr><td>Nov 2027</td><td>Cadência regular. Preparação do número de dezembro.</td></tr>
+<tr><td>Dez 2027</td><td>Número de dezembro da Revista. Balanço anual. Calendário de 2028.</td></tr>
+</tbody></table>
+<p class="small">O lançamento do site novo não tem data fixa. Quando for definido, entra no mês correspondente, com o pacote de comunicação da transição (documento 3).</p>
+<h2 id="s9"><span class="n">9</span> Indicadores</h2>
+<p>Poucos indicadores, revisados com regularidade. No primeiro ano, os de processo e os de cursos têm prioridade. As metas ficam em branco até a primeira medição; o planejamento institucional, quando concluído, pode trazer metas próprias.</p>
+<h3>9.1 Cursos e atividades</h3>
+<table>
+<thead><tr><th>Indicador</th><th>Como medir</th><th>Ritmo</th><th>Linha de base</th><th>Meta</th></tr></thead>
+<tbody>
+<tr><td><b>Comparecimento</b>: presentes no 1º encontro ÷ inscritos</td><td>Sympla + planilha de frequência</td><td>Por turma</td><td>A medir</td><td>A definir</td></tr>
+<tr><td><b>Conclusão</b>: certificados ÷ presentes no 1º encontro</td><td>Planilha + Sympla</td><td>Por turma</td><td>A medir</td><td>A definir</td></tr>
+<tr><td>Frequência média por encontro</td><td>Planilha de frequência</td><td>Por turma</td><td>A medir</td><td>A definir</td></tr>
+<tr><td>Inscritos por público (vínculo)</td><td>Formulário do Sympla</td><td>Semestral</td><td>A medir</td><td>—</td></tr>
+<tr><td>Cancelamentos e desistências</td><td>Sympla</td><td>Por turma</td><td>A medir</td><td>—</td></tr>
+<tr><td>Origem das inscrições</td><td>UTM nos links</td><td>Por turma</td><td>A medir</td><td>—</td></tr>
+</tbody></table>
+<h3>9.2 Canais</h3>
+<table>
+<thead><tr><th>Indicador</th><th>Fonte</th><th>Ritmo</th></tr></thead>
+<tbody>
+<tr><td>Visualizações, retenção média e salvamentos por episódio da série</td><td>Instagram e YouTube</td><td>Por episódio e por tema</td></tr>
+<tr><td>Cliques do Linktree por item</td><td>Linktree</td><td>Mensal</td></tr>
+<tr><td>Salvamentos e comentários por publicação</td><td>Instagram</td><td>Mensal</td></tr>
+<tr><td>Abertura, cliques e descadastros da newsletter</td><td>Hoje não há métricas de envio. Solicitar à DCE uma solução de envio com métricas; até lá, medir cliques por UTM.</td><td>Por envio</td></tr>
+<tr><td>Downloads da Revista e páginas mais visitadas</td><td>Estatísticas do site, ainda inexistentes. Demandar à DCE (documento 3).</td><td>Semestral</td></tr>
+<tr><td>Barreiras de acessibilidade relatadas</td><td>Canal da página de acessibilidade</td><td>Mensal</td></tr>
+</tbody></table>
+<h3>9.3 Processo</h3>
+<table>
+<thead><tr><th>Indicador</th><th>Ritmo</th></tr></thead>
+<tbody>
+<tr><td>Peças publicadas com revisão registrada (meta: 100%)</td><td>Mensal</td></tr>
+<tr><td>Ritos realizados ÷ agendados</td><td>Mensal</td></tr>
+<tr><td>Cadência cumprida por categoria</td><td>Mensal</td></tr>
+<tr><td>Documentos de passagem em dia</td><td>Trimestral</td></tr>
+<tr><td>Concentração de papéis na coordenação</td><td>Trimestral</td></tr>
+<tr><td>Erros publicados e corrigidos</td><td>Mensal</td></tr>
+</tbody></table>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div>Escola do Parlamento · Câmara Municipal de São Paulo · <a href="/">Serviços da EP</a></div>
+    <div>Documento de trabalho interno · v0.2</div>
+  </div>
+</footer>
+
+</body>
+</html>

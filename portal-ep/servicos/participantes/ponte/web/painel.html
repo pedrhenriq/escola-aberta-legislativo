@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Histórico na Escola</title>
+<style>
+  :root { --tinta:#1d2433; --suave:#5d6577; --linha:#e3e6ec; --fundo:#f7f8fa; --azul:#1f4fd1; --verde:#17803d; --ambar:#a15c00; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--tinta); background:#fff; }
+  header { padding:14px 16px 10px; border-bottom:1px solid var(--linha); }
+  h1 { font-size:15px; margin:0; }
+  .sub { color:var(--suave); font-size:12.5px; overflow-wrap:anywhere; }
+  .origem { display:inline-block; margin-top:4px; font-size:11px; color:var(--suave); }
+  .resumo { display:flex; gap:8px; padding:12px 16px; flex-wrap:wrap; }
+  .num { flex:1; min-width:78px; background:var(--fundo); border-radius:8px; padding:8px 10px; }
+  .num b { display:block; font-size:20px; line-height:1.1; }
+  .num span { font-size:11.5px; color:var(--suave); }
+  .tipos { padding:0 16px 8px; display:flex; flex-wrap:wrap; gap:6px; }
+  .tag { font-size:11.5px; padding:2px 8px; border-radius:99px; background:#eef2ff; color:#2c3e91; }
+  ol { list-style:none; margin:0; padding:4px 16px 16px; }
+  li { border-left:2px solid var(--linha); padding:8px 0 10px 12px; position:relative; }
+  li::before { content:""; position:absolute; left:-6px; top:13px; width:10px; height:10px; border-radius:50%; background:#c5cbd6; }
+  li.pres::before { background:var(--verde); }
+  .ev { font-weight:600; }
+  .ev a { color:inherit; text-decoration:none; }
+  .ev a:hover { text-decoration:underline; }
+  .meta { font-size:12px; color:var(--suave); display:flex; flex-wrap:wrap; gap:4px 10px; margin-top:2px; }
+  .ok { color:var(--verde); } .alerta { color:var(--ambar); }
+  details { font-size:12px; margin-top:4px; color:var(--suave); }
+  details dl { margin:4px 0 0; } details dt { font-weight:600; color:var(--tinta); } details dd { margin:0 0 4px; }
+  .caixa { padding:14px 16px; }
+  .vazio { color:var(--suave); }
+  input { width:100%; padding:8px 10px; border:1px solid var(--linha); border-radius:8px; font:inherit; }
+  .res { margin-top:8px; }
+  .res div { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 0; border-bottom:1px solid var(--linha); }
+  .res small { color:var(--suave); display:block; word-break:break-all; }
+  button { font:inherit; font-size:12.5px; border:1px solid var(--azul); color:var(--azul); background:#fff; border-radius:7px; padding:4px 9px; cursor:pointer; white-space:nowrap; }
+  button:hover { background:#eef2ff; }
+  .link { border:0; padding:0; background:none; color:var(--suave); text-decoration:underline; font-size:11.5px; }
+  .erro { color:#b42318; }
+</style>
+</head>
+<body>
+<div id="app"><div class="caixa vazio">Aguardando a conversa do Chatwoot…</div></div>
+<script>
+const CHAVE = new URLSearchParams(location.search).get("chave") || "";
+const app = document.getElementById("app");
+let contato = null, agente = null;
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const data = s => { if (!s) return ""; const d = new Date(String(s).replace(" ", "T")); return isNaN(d) ? String(s).slice(0,10) : d.toLocaleDateString("pt-BR"); };
+const api = (rota, opc={}) => fetch(rota + (rota.includes("?") ? "&" : "?") + "chave=" + encodeURIComponent(CHAVE), opc).then(r => r.json());
+
+async function carrega() {
+  if (!contato) return;
+  const p = new URLSearchParams({ contato_id: contato.id || "", email: contato.email || "", telefone: contato.phone_number || "" });
+  try {
+    const h = await api("/api/historico?" + p);
+    h.encontrado ? mostraHistorico(h) : mostraBusca();
+  } catch (e) { app.innerHTML = `<div class="caixa erro">Não consegui falar com a ponte (${esc(e.message)}).</div>`; }
+}
+
+function mostraHistorico(h) {
+  const r = h.resumo, p = h.pessoa;
+  const origem = { vinculo: "vinculado manualmente", email: "achado pelo e-mail", telefone: "achado pelo telefone", contato: "contato criado pela ponte" }[h.origem] || "";
+  app.innerHTML = `
+    ${contato.avulso ? `<div class="caixa" style="padding-bottom:0"><button class="link" id="volta">← nova busca</button></div>` : ""}
+    <header>
+      <h1>${esc(p.nome || p.email)}</h1>
+      <div class="sub">${esc(p.email)}${p.telefone ? " · " + esc(p.telefone) : ""}</div>
+      <a class="origem" style="float:right" href="/?chave=${encodeURIComponent(CHAVE)}#/pessoa/${encodeURIComponent(p.email)}" target="_blank" rel="noopener">ficha completa ↗</a>
+      <span class="origem">Ligado ao Sympla: ${esc(origem)}${h.origem === "vinculo" ? ` · <button class="link" id="desv">desfazer vínculo</button>` : ""}</span>
+    </header>
+    <div class="resumo">
+      <div class="num"><b>${r.inscricoes}</b><span>inscrições</span></div>
+      <div class="num"><b>${r.presencas}</b><span>presenças</span></div>
+      <div class="num"><b>${r.primeira ? new Date(r.primeira.replace(" ","T")).getFullYear() : "–"}</b><span>na Escola desde</span></div>
+    </div>
+    <div class="tipos">${Object.entries(r.por_tipo).map(([t,n]) => `<span class="tag">${esc(t)} · ${n}</span>`).join("")}</div>
+    <ol>${h.atividades.map(a => `
+      <li class="${a.presente ? "pres" : ""}">
+        <div class="ev">${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.evento || "Evento " + a.evento_id)}</a>` : esc(a.evento || "Evento " + a.evento_id)}</div>
+        <div class="meta">
+          <span>${esc(a.tipo || "")}</span><span>${data(a.inicio)}</span>
+          ${a.ingresso ? `<span>${esc(a.ingresso)}</span>` : ""}
+          ${a.status_pedido && a.status_pedido !== "Aprovado" ? `<span class="alerta">${esc(a.status_pedido)}</span>` : ""}
+          ${a.cancelado ? `<span class="alerta">evento cancelado</span>` : ""}
+          <span class="${a.presente ? "ok" : ""}">${a.presente ? "✓ presença" : "sem check-in"}</span>
+        </div>
+        ${a.formulario && a.formulario.length ? `<details><summary>respostas da inscrição</summary><dl>${a.formulario.map(f => `<dt>${esc(f.name)}</dt><dd>${esc(f.value)}</dd>`).join("")}</dl></details>` : ""}
+      </li>`).join("")}</ol>`;
+  const v = document.getElementById("volta");
+  if (v) v.onclick = () => { contato = null; mostraBusca(); };
+  const d = document.getElementById("desv");
+  if (d) d.onclick = async () => { await api("/api/desvincular", { method:"POST", body: JSON.stringify({ contato_id: contato.id }) }); carrega(); };
+}
+
+function mostraBusca() {
+  const nome = contato ? (contato.name || "").replace(/\(.*?\)/g, "").trim() : "";
+  app.innerHTML = `
+    <div class="caixa">
+      <h1>Sem histórico no Sympla</h1>
+      <p class="sub">${contato ? `Não achei <b>${esc(nome || "este contato")}</b> pelo e-mail nem pelo telefone. Se a pessoa já se inscreveu (comum em mensagens do Instagram/Facebook, que chegam sem e-mail), procure pelo nome e clique em <b>vincular</b>:` : "Procure uma pessoa:"}</p>
+      <input id="q" placeholder="nome, e-mail, telefone ou CPF" value="${esc(nome)}">
+      <div class="res" id="res"></div>
+    </div>`;
+  const q = document.getElementById("q"), res = document.getElementById("res");
+  let t;
+  const buscar = async () => {
+    const lista = await api("/api/busca?q=" + encodeURIComponent(q.value));
+    res.innerHTML = lista.length ? lista.map(p => `
+      <div><span>${esc(p.nome || p.email)}<small>${esc(p.email)} · ${p.inscricoes} inscr.</small></span>
+      ${contato && contato.id ? `<button data-email="${esc(p.email)}">vincular</button>` : `<button data-ver="${esc(p.email)}">ver</button>`}</div>`).join("")
+      : (q.value.length > 1 ? `<p class="vazio">Ninguém encontrado.</p>` : "");
+    res.querySelectorAll("button[data-ver]").forEach(b => b.onclick = () => { contato = { email: b.dataset.ver, avulso: true }; carrega(); });
+    res.querySelectorAll("button[data-email]").forEach(b => b.onclick = async () => {
+      const r = await api("/api/vincular", { method:"POST", body: JSON.stringify({ contato_id: contato.id, email: b.dataset.email, agente: agente && agente.email }) });
+      r.ok ? carrega() : alert(r.erro || "Não foi possível vincular");
+    });
+  };
+  q.oninput = () => { clearTimeout(t); t = setTimeout(buscar, 250); };
+  if (q.value.length > 1) buscar();
+}
+
+window.addEventListener("message", ev => {
+  let msg = ev.data;
+  if (typeof msg === "string") { try { msg = JSON.parse(msg); } catch { return; } }
+  if (!msg || msg.event !== "appContext") return;
+  const c = (msg.data && (msg.data.contact || (msg.data.conversation && msg.data.conversation.meta && msg.data.conversation.meta.sender))) || null;
+  agente = msg.data && msg.data.currentAgent;
+  if (c && (!contato || c.id !== contato.id || c.email !== contato.email)) { contato = c; carrega(); }
+});
+// pede o contexto ao Chatwoot; fora dele (aberto direto), mostra a busca
+if (window.parent !== window) window.parent.postMessage("chatwoot-dashboard-app:fetch-info", "*");
+setTimeout(() => { if (!contato) mostraBusca(); }, 1500);
+</script>
+</body>
+</html>

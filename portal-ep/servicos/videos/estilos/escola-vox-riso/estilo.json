@@ -1,0 +1,45 @@
+{
+  "slug": "escola-vox-riso",
+  "nome": "Escola-Vox Riso",
+  "fluxo": ["edicao"],
+  "descricao_curta": "Para vídeo gravado pela equipe: a pessoa entrevistada fala e a tela explica, com cartões, listas e setas que entram na palavra certa, legenda palavra a palavra e textura de risografia nas três tintas da Escola.",
+  "bom_para": [
+    "entrevistas e depoimentos gravados em eventos",
+    "relato de atividade com a fala de quem participou",
+    "explicar um sistema, um processo ou uma mudança pela voz de quem trabalha com ele"
+  ],
+  "evitar_para": [
+    "gravação com som muito ruim em toda a fala",
+    "falas longas sem nada concreto para mostrar",
+    "vídeos sem ninguém falando (use um estilo de animação)"
+  ],
+  "formatos": ["1080x1920"],
+  "duracao_s": {"min": 30, "max": 120, "recomendada": 50},
+  "fps": 30,
+  "motor": {"tipo": "edicao", "riso": true},
+  "status": "aprovado",
+  "miniatura": "miniatura.jpg",
+  "referencias": ["referencia/edl-exemplo.json", "referencia/ROTEIRO-EDICAO-exemplo.md", "referencia/quadro-1.jpg", "referencia/quadro-2.jpg", "referencia/quadro-3.jpg"],
+  "fontes": {"titulo": "Bricolage Grotesque 800", "registro": "Courier Prime 700", "legenda": "Jost 600"},
+  "cores": {"azul": "#2E4884", "amarelo": "#F7BE28", "coral": "#EE6052", "papel": "#F6F0E4"},
+  "assinatura": {"fundo": "azul", "marca_escola": "ep_neg.png", "marca_camara": "só se o pedido pedir (cmsp_neg.png)"},
+  "codigo_painel": "EDIÇÃO 01",
+  "familia": "escola",
+  "ordem": 30,
+  "status_painel": "Já produzido · 1 vídeo",
+  "formula": [
+    {"slug": "vox-explainer", "nome": "Explicador à la Vox", "papel": "a lógica: a tela mostra o que a fala diz, na hora em que diz", "descricao": "Colagem explicativa com cartões, janelas, listas e setas que entram sincronizados com a narração."},
+    {"slug": "risograph", "nome": "Risografia", "papel": "o acabamento: tintas chapadas, papel, registro desalinhado", "descricao": "Animação que parece impressa num duplicador: três tintas, grão de papel, falha de tinta e placa fora de registro."},
+    {"slug": "creator-talking-head", "nome": "Fala direta de criador", "papel": "o formato: a pessoa na tela, legenda grande, gancho no alto", "descricao": "Formato de vídeo de criador de conteúdo: pessoa falando, cortes secos, legenda palavra a palavra e tela dividida quando há algo para ver."}
+  ],
+  "essencia": "A pessoa entrevistada fala; a tela explica. Tela cheia quando ela conta, tela dividida quando há algo para ver, cada elemento entrando na palavra que o nomeia, tudo impresso em risografia azul, amarelo e coral.",
+  "uso": "Entrevistas gravadas pela equipe em eventos e atividades: primeiro vídeo com Paloma Cavalcante de Moraes (SMDHC), seminário Direitos Humanos e Emendas Parlamentares.",
+  "dna": "Herda do Riso-Dossiê as tintas, o marca-texto, o carimbo e a legenda em tira de papel; do Riso-Vozes, a colagem que entra na palavra certa.",
+  "lbl": "O que mantém o DNA",
+  "frames": [
+    {"legenda": "Abertura: gancho no alto e letreiro com nome e cargo", "img": "referencia/quadro-1.jpg"},
+    {"legenda": "Tela dividida: os problemas aparecem um a um, na palavra", "img": "referencia/quadro-2.jpg"},
+    {"legenda": "A lista se marca enquanto ela fala", "img": "referencia/quadro-3.jpg"}
+  ],
+  "maturidade": "testado"
+}

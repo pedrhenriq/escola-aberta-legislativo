@@ -1,0 +1,124 @@
+{
+ "slug": "zine-pj",
+ "nome": "Zine do Parlamento Jovem",
+ "codigo_painel": "MIX 05",
+ "descricao_curta": "Página de mangá impressa em risografia: estudantes na tribuna, linhas de velocidade, onomatopeias e a informação prática em legendas grandes, que funcionam sem som. Duas variantes de tinta.",
+ "bom_para": [
+  "chamadas do Parlamento Jovem",
+  "divulgação nas escolas",
+  "recortes curtos para Reels e Stories",
+  "Chamadas do Parlamento Jovem",
+  "divulgação em escolas",
+  "Reels e Stories"
+ ],
+ "evitar_para": [
+  "temas graves ou de luto",
+  "explicação longa de texto legal",
+  "público só institucional"
+ ],
+ "formatos": [
+  "1080x1920"
+ ],
+ "duracao_s": {
+  "min": 15,
+  "max": 75,
+  "recomendada": 30
+ },
+ "fps": 24,
+ "lemo_base": [
+  "manga-panels",
+  "caption-news",
+  "risograph"
+ ],
+ "status": "aprovado",
+ "miniatura": "miniatura.jpg",
+ "referencias": [
+  "referencia/quadro-0.jpg",
+  "referencia/quadro-1.jpg",
+  "referencia/quadro-2.jpg"
+ ],
+ "fontes": {
+  "titulo": "Bricolage Grotesque 800",
+  "balao_e_legenda": "Jost 600–800",
+  "registro": "Courier Prime 700"
+ },
+ "cores": {
+  "azul": "#2E4884",
+  "amarelo": "#F7BE28",
+  "coral": "#EE6052",
+  "papel": "#F6F0E4"
+ },
+ "assinatura": {
+  "fundo": "papel",
+  "marca_camara": "cmsp_cor.png ou cmsp_h_cor.png"
+ },
+ "voz": {
+  "tom": "jovem, enérgico e claro, sem infantilizar",
+  "etiquetas_preferidas": [
+   "[excited]",
+   "[Gradually building energy]",
+   "[warmly]",
+   "[short pause]"
+  ]
+ },
+ "som": "som.json",
+ "grao_mux": 0,
+ "familia": "escola",
+ "ordem": 4,
+ "status_painel": "Proposta",
+ "formula": [
+  {
+   "slug": "manga-panels",
+   "nome": "Painéis de mangá",
+   "papel": "base: quadros que abrem na batida, linhas de velocidade",
+   "descricao": "Página de mangá em preto e branco que se move: pena G, retícula, uma cor de destaque, quadros que abrem na batida, onomatopeias letra a letra."
+  },
+  {
+   "slug": "caption-news",
+   "nome": "Legendas de notícia",
+   "papel": "legendas gigantes que funcionam sem som",
+   "descricao": "Notícia de rede social que se entende sem som: imagem real ao fundo, legendas enormes batidas em blocos, uma palavra-chave em fundo amarelo, cortes secos."
+  },
+  {
+   "slug": "risograph",
+   "nome": "Risografia",
+   "papel": "as tintas do dossiê no lugar do preto do mangá",
+   "descricao": "Animação que parece impressa num duplicador: duas ou três tintas translúcidas sobrepostas, retícula, grão e registro desalinhado."
+  }
+ ],
+ "essencia": "Um zine em quadrinhos impresso em riso: os estudantes são os protagonistas, a tribuna tem linhas de velocidade, as onomatopeias são em coral e a informação prática entra como legenda de notícia, em blocos, com a palavra-chave em amarelo.",
+ "uso": "Chamadas do Parlamento Jovem, divulgação nas escolas, recortes para Reels e Stories.",
+ "dna": "O azul do dossiê faz o papel do preto do mangá; o hemiciclo vira cenário; o carimbo coral e o “FL. 0X” no canto mantêm o parentesco.",
+ "lbl": "O que mantém o DNA",
+ "frames": [
+  {
+   "legenda": "FL. 01 — a tribuna em quadro de mangá",
+   "img": "referencia/painel-0.jpg"
+  },
+  {
+   "legenda": "FL. 02 — a informação em legenda de notícia",
+   "img": "referencia/painel-1.jpg"
+  },
+  {
+   "legenda": "FL. 03 — propõe, debate, vota; carimbo PJ",
+   "img": "referencia/painel-2.jpg"
+  }
+ ],
+ "maturidade": "novo",
+ "variantes": [
+  {
+   "slug": "zine-pj",
+   "nome": "Tintas da Escola",
+   "descricao": "Nas três tintas da Escola, com a folha do dossiê. A mais institucional, para escolas e redes."
+  },
+  {
+   "slug": "pj-rosa",
+   "nome": "Rosa fluorescente",
+   "descricao": "Duas tintas de risografia, rosa fluorescente e azul, fora de registro. A mais ousada, para Reels e Stories."
+  }
+ ],
+ "fundido": {
+  "em": "2026-11-20",
+  "com": "pj-rosa"
+ }
+}

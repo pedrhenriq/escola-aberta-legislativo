@@ -1,0 +1,79 @@
+{
+  "slug": "caderno-formacao",
+  "nome": "Caderno de Formação",
+  "descricao_curta": "O caderno de quem está dando a aula: caneta azul-marinho, sombra em azul claro, marca-texto amarelo para o conceito, caneta coral para o comentário.",
+  "bom_para": [
+    "Formação docente do PJ",
+    "cursos curtos",
+    "pós-graduação",
+    "oficinas de incidência e participação"
+  ],
+  "evitar_para": [],
+  "formatos": [
+    "1080x1920"
+  ],
+  "duracao_s": {
+    "min": 20,
+    "max": 150,
+    "recomendada": 40
+  },
+  "fps": 24,
+  "lemo_base": [
+    "sketchnote",
+    "marker-paper",
+    "stick-explainer"
+  ],
+  "motor": "canvas",
+  "status": "aprovado",
+  "miniatura": "miniatura.jpg",
+  "referencias": [
+    "referencia/painel-0.jpg",
+    "referencia/painel-1.jpg",
+    "referencia/painel-2.jpg"
+  ],
+  "som": "som.json",
+  "grao_mux": 0,
+  "codigo_painel": "MIX 03",
+  "familia": "escola",
+  "ordem": 2,
+  "status_painel": "Proposta",
+  "formula": [
+    {
+      "slug": "sketchnote",
+      "nome": "Sketchnote",
+      "papel": "base: página de notas visuais em papel pontilhado",
+      "descricao": "Uma página de anotações visuais em papel pontilhado, desenhada ao vivo: caneta preta, marcador cinza para volume e um amarelo só para o que importa."
+    },
+    {
+      "slug": "marker-paper",
+      "nome": "Marcador no papel",
+      "papel": "folhas de raciocínio: o que sabemos × o que queremos",
+      "descricao": "Bloco branco fosco e marcador preto; azul para o que se sabe, vermelho para o que se quer. Um problema raciocinado e resolvido folha a folha."
+    },
+    {
+      "slug": "stick-explainer",
+      "nome": "Bonecos de palito",
+      "papel": "pessoas na “linha do sistema”, de mãos dadas",
+      "descricao": "Bonequinhos de palito em papel quente, uma cor de destaque e uma lógica que se vê: pessoas sobre uma “linha do sistema” que reagem e se dão as mãos."
+    }
+  ],
+  "essencia": "O caderno de quem está dando a aula: caneta azul-marinho, sombra em azul claro, marca-texto amarelo para o conceito, caneta coral para o comentário. Cada página é uma folha do curso, com cabeçalho e número.",
+  "uso": "Formação docente do PJ, cursos curtos, pós-graduação, oficinas de incidência e participação.",
+  "dna": "A letra é de mão, mas a moldura é a do dossiê: cabeçalho em Courier, “FL. 0X”, hemiciclo como assinatura da página, legenda em tira de papel.",
+  "lbl": "O que mantém o DNA",
+  "frames": [
+    {
+      "legenda": "FL. 01 — o conceito no marca-texto",
+      "img": "referencia/painel-0.jpg"
+    },
+    {
+      "legenda": "FL. 02 — a corrente de pessoas na linha do sistema",
+      "img": "referencia/painel-1.jpg"
+    },
+    {
+      "legenda": "FL. 03 — do que sabemos ao que queremos",
+      "img": "referencia/painel-2.jpg"
+    }
+  ],
+  "maturidade": "novo"
+}

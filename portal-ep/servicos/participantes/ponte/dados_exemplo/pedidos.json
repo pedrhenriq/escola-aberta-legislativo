@@ -1,0 +1,413 @@
+{
+ "_aviso": "DADOS FICTÍCIOS para teste",
+ "data": [
+  {
+   "id": 80001,
+   "event_id": 2911001,
+   "order_date": "2025-03-10 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Carla",
+   "buyer_last_name": "Menezes",
+   "buyer_email": "carla.menezes@exemplo.com"
+  },
+  {
+   "id": 80002,
+   "event_id": 2911001,
+   "order_date": "2025-03-10 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Gabriela",
+   "buyer_last_name": "Prado",
+   "buyer_email": "gabi.prado@exemplo.com"
+  },
+  {
+   "id": 80003,
+   "event_id": 2911001,
+   "order_date": "2025-03-10 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Ana",
+   "buyer_last_name": "Ribeiro Lopes",
+   "buyer_email": "ana.ribeiro@exemplo.com"
+  },
+  {
+   "id": 80004,
+   "event_id": 2911001,
+   "order_date": "2025-03-10 10:00:00",
+   "order_status": "C",
+   "buyer_first_name": "Heitor",
+   "buyer_last_name": "Lima",
+   "buyer_email": "heitor.lima@exemplo.com"
+  },
+  {
+   "id": 80005,
+   "event_id": 2911001,
+   "order_date": "2025-03-10 10:00:00",
+   "order_status": "P",
+   "buyer_first_name": "Elaine",
+   "buyer_last_name": "Souza",
+   "buyer_email": "elaine.souza@exemplo.com"
+  },
+  {
+   "id": 80006,
+   "event_id": 2911002,
+   "order_date": "2025-05-22 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "João",
+   "buyer_last_name": "Pereira",
+   "buyer_email": "joao.pereira@exemplo.com"
+  },
+  {
+   "id": 80007,
+   "event_id": 2911002,
+   "order_date": "2025-05-22 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Gabriela",
+   "buyer_last_name": "Prado",
+   "buyer_email": "gabi.prado@exemplo.com"
+  },
+  {
+   "id": 80008,
+   "event_id": 2911002,
+   "order_date": "2025-05-22 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Ana",
+   "buyer_last_name": "Ribeiro Lopes",
+   "buyer_email": "ana.ribeiro@exemplo.com"
+  },
+  {
+   "id": 80009,
+   "event_id": 2911002,
+   "order_date": "2025-05-22 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Bruno",
+   "buyer_last_name": "Takahashi",
+   "buyer_email": "bruno.t@exemplo.com"
+  },
+  {
+   "id": 80010,
+   "event_id": 2911002,
+   "order_date": "2025-05-22 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Heitor",
+   "buyer_last_name": "Lima",
+   "buyer_email": "heitor.lima@exemplo.com"
+  },
+  {
+   "id": 80011,
+   "event_id": 2911002,
+   "order_date": "2025-05-22 10:00:00",
+   "order_status": "C",
+   "buyer_first_name": "Elaine",
+   "buyer_last_name": "Souza",
+   "buyer_email": "elaine.souza@exemplo.com"
+  },
+  {
+   "id": 80012,
+   "event_id": 2911002,
+   "order_date": "2025-05-22 10:00:00",
+   "order_status": "C",
+   "buyer_first_name": "Isabela",
+   "buyer_last_name": "Rocha",
+   "buyer_email": "isa.rocha@exemplo.com"
+  },
+  {
+   "id": 80013,
+   "event_id": 2911003,
+   "order_date": "2025-08-04 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Heitor",
+   "buyer_last_name": "Lima",
+   "buyer_email": "heitor.lima@exemplo.com"
+  },
+  {
+   "id": 80014,
+   "event_id": 2911003,
+   "order_date": "2025-08-04 10:00:00",
+   "order_status": "C",
+   "buyer_first_name": "Fábio",
+   "buyer_last_name": "Oliveira",
+   "buyer_email": "fabio.oli@exemplo.com"
+  },
+  {
+   "id": 80015,
+   "event_id": 2911003,
+   "order_date": "2025-08-04 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Elaine",
+   "buyer_last_name": "Souza",
+   "buyer_email": "elaine.souza@exemplo.com"
+  },
+  {
+   "id": 80016,
+   "event_id": 2911003,
+   "order_date": "2025-08-04 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Bruno",
+   "buyer_last_name": "Takahashi",
+   "buyer_email": "bruno.t@exemplo.com"
+  },
+  {
+   "id": 80017,
+   "event_id": 2911003,
+   "order_date": "2025-08-04 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Gabriela",
+   "buyer_last_name": "Prado",
+   "buyer_email": "gabi.prado@exemplo.com"
+  },
+  {
+   "id": 80018,
+   "event_id": 2911003,
+   "order_date": "2025-08-04 10:00:00",
+   "order_status": "C",
+   "buyer_first_name": "Isabela",
+   "buyer_last_name": "Rocha",
+   "buyer_email": "isa.rocha@exemplo.com"
+  },
+  {
+   "id": 80019,
+   "event_id": 2911003,
+   "order_date": "2025-08-04 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Ana",
+   "buyer_last_name": "Ribeiro Lopes",
+   "buyer_email": "ana.ribeiro@exemplo.com"
+  },
+  {
+   "id": 80020,
+   "event_id": 2911004,
+   "order_date": "2025-10-16 10:00:00",
+   "order_status": "C",
+   "buyer_first_name": "Heitor",
+   "buyer_last_name": "Lima",
+   "buyer_email": "heitor.lima@exemplo.com"
+  },
+  {
+   "id": 80021,
+   "event_id": 2911004,
+   "order_date": "2025-10-16 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Bruno",
+   "buyer_last_name": "Takahashi",
+   "buyer_email": "bruno.t@exemplo.com"
+  },
+  {
+   "id": 80022,
+   "event_id": 2911004,
+   "order_date": "2025-10-16 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Isabela",
+   "buyer_last_name": "Rocha",
+   "buyer_email": "isa.rocha@exemplo.com"
+  },
+  {
+   "id": 80023,
+   "event_id": 2911004,
+   "order_date": "2025-10-16 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Carla",
+   "buyer_last_name": "Menezes",
+   "buyer_email": "carla.menezes@exemplo.com"
+  },
+  {
+   "id": 80024,
+   "event_id": 2911004,
+   "order_date": "2025-10-16 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Diego",
+   "buyer_last_name": "Alves Nunes",
+   "buyer_email": "diego.nunes@exemplo.com"
+  },
+  {
+   "id": 80025,
+   "event_id": 2911004,
+   "order_date": "2025-10-16 10:00:00",
+   "order_status": "C",
+   "buyer_first_name": "Ana",
+   "buyer_last_name": "Ribeiro Lopes",
+   "buyer_email": "ana.ribeiro@exemplo.com"
+  },
+  {
+   "id": 80026,
+   "event_id": 2911004,
+   "order_date": "2025-10-16 10:00:00",
+   "order_status": "C",
+   "buyer_first_name": "Elaine",
+   "buyer_last_name": "Souza",
+   "buyer_email": "elaine.souza@exemplo.com"
+  },
+  {
+   "id": 80027,
+   "event_id": 2911005,
+   "order_date": "2026-03-14 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Heitor",
+   "buyer_last_name": "Lima",
+   "buyer_email": "heitor.lima@exemplo.com"
+  },
+  {
+   "id": 80028,
+   "event_id": 2911005,
+   "order_date": "2026-03-14 10:00:00",
+   "order_status": "P",
+   "buyer_first_name": "Bruno",
+   "buyer_last_name": "Takahashi",
+   "buyer_email": "bruno.t@exemplo.com"
+  },
+  {
+   "id": 80029,
+   "event_id": 2911005,
+   "order_date": "2026-03-14 10:00:00",
+   "order_status": "C",
+   "buyer_first_name": "Carla",
+   "buyer_last_name": "Menezes",
+   "buyer_email": "carla.menezes@exemplo.com"
+  },
+  {
+   "id": 80030,
+   "event_id": 2911005,
+   "order_date": "2026-03-14 10:00:00",
+   "order_status": "C",
+   "buyer_first_name": "Diego",
+   "buyer_last_name": "Alves Nunes",
+   "buyer_email": "diego.nunes@exemplo.com"
+  },
+  {
+   "id": 80031,
+   "event_id": 2911005,
+   "order_date": "2026-03-14 10:00:00",
+   "order_status": "P",
+   "buyer_first_name": "Gabriela",
+   "buyer_last_name": "Prado",
+   "buyer_email": "gabi.prado@exemplo.com"
+  },
+  {
+   "id": 80032,
+   "event_id": 2911005,
+   "order_date": "2026-03-14 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Elaine",
+   "buyer_last_name": "Souza",
+   "buyer_email": "elaine.souza@exemplo.com"
+  },
+  {
+   "id": 80033,
+   "event_id": 2911006,
+   "order_date": "2026-06-02 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Heitor",
+   "buyer_last_name": "Lima",
+   "buyer_email": "heitor.lima@exemplo.com"
+  },
+  {
+   "id": 80034,
+   "event_id": 2911006,
+   "order_date": "2026-06-02 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Carla",
+   "buyer_last_name": "Menezes",
+   "buyer_email": "carla.menezes@exemplo.com"
+  },
+  {
+   "id": 80035,
+   "event_id": 2911006,
+   "order_date": "2026-06-02 10:00:00",
+   "order_status": "C",
+   "buyer_first_name": "Elaine",
+   "buyer_last_name": "Souza",
+   "buyer_email": "elaine.souza@exemplo.com"
+  },
+  {
+   "id": 80036,
+   "event_id": 2911007,
+   "order_date": "2026-09-18 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Isabela",
+   "buyer_last_name": "Rocha",
+   "buyer_email": "isa.rocha@exemplo.com"
+  },
+  {
+   "id": 80037,
+   "event_id": 2911007,
+   "order_date": "2026-09-18 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Gabriela",
+   "buyer_last_name": "Prado",
+   "buyer_email": "gabi.prado@exemplo.com"
+  },
+  {
+   "id": 80038,
+   "event_id": 2911007,
+   "order_date": "2026-09-18 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "João",
+   "buyer_last_name": "Pereira",
+   "buyer_email": "joao.pereira@exemplo.com"
+  },
+  {
+   "id": 80039,
+   "event_id": 2911007,
+   "order_date": "2026-09-18 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Diego",
+   "buyer_last_name": "Alves Nunes",
+   "buyer_email": "diego.nunes@exemplo.com"
+  },
+  {
+   "id": 80040,
+   "event_id": 2911007,
+   "order_date": "2026-09-18 10:00:00",
+   "order_status": "P",
+   "buyer_first_name": "Heitor",
+   "buyer_last_name": "Lima",
+   "buyer_email": "heitor.lima@exemplo.com"
+  },
+  {
+   "id": 80041,
+   "event_id": 2911007,
+   "order_date": "2026-09-18 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Ana",
+   "buyer_last_name": "Ribeiro Lopes",
+   "buyer_email": "ana.ribeiro@exemplo.com"
+  },
+  {
+   "id": 80042,
+   "event_id": 2911008,
+   "order_date": "2026-11-24 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Elaine",
+   "buyer_last_name": "Souza",
+   "buyer_email": "elaine.souza@exemplo.com"
+  },
+  {
+   "id": 80043,
+   "event_id": 2911008,
+   "order_date": "2026-11-24 10:00:00",
+   "order_status": "P",
+   "buyer_first_name": "Fábio",
+   "buyer_last_name": "Oliveira",
+   "buyer_email": "fabio.oli@exemplo.com"
+  },
+  {
+   "id": 80044,
+   "event_id": 2911008,
+   "order_date": "2026-11-24 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Isabela",
+   "buyer_last_name": "Rocha",
+   "buyer_email": "isa.rocha@exemplo.com"
+  },
+  {
+   "id": 80045,
+   "event_id": 2911008,
+   "order_date": "2026-11-24 10:00:00",
+   "order_status": "A",
+   "buyer_first_name": "Diego",
+   "buyer_last_name": "Alves Nunes",
+   "buyer_email": "diego.nunes@exemplo.com"
+  }
+ ],
+ "pagination": {
+  "has_next": false
+ }
+}

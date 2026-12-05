@@ -1,0 +1,76 @@
+{
+ "_nome": "Caderno",
+ "_quando": "Explicações com contas e passos (quociente, orçamento, tramitação): o texto precisa de espaço para o raciocínio.",
+ "_carater": "Fá maior com sétimas (Fmaj7, Am7, Dm7, Sib maj7), andamento calmo, marimba espaçada, um acorde a cada dois compassos, colchão presente, sem percussão.",
+ "instrumento": "marimba",
+ "bpm": 84,
+ "acordes": [
+  [
+   53,
+   [
+    57,
+    60,
+    64,
+    65
+   ]
+  ],
+  [
+   57,
+   [
+    57,
+    60,
+    64,
+    67
+   ]
+  ],
+  [
+   50,
+   [
+    57,
+    60,
+    62,
+    65
+   ]
+  ],
+  [
+   46,
+   [
+    58,
+    62,
+    65,
+    69
+   ]
+  ]
+ ],
+ "padrao": [
+  0,
+  null,
+  2,
+  null,
+  1,
+  null,
+  3,
+  null
+ ],
+ "contraponto": false,
+ "compassos_por_acorde": 2,
+ "baixo": true,
+ "baixo_tempos": [
+  0
+ ],
+ "shaker_depois_do_carimbo": false,
+ "percussao": "nenhuma",
+ "pad": 0.35,
+ "silencio_no_carimbo": false,
+ "musica_sob_a_voz": 0.45,
+ "musica_db_abaixo_da_voz": 12,
+ "efeitos": {
+  "folha": 0.45,
+  "marca": 0.8,
+  "caneta": 0.8,
+  "carimbo": 0.6,
+  "digitar": 0.8,
+  "tique": 0.8
+ },
+ "ar_de_sala": 0.006
+}

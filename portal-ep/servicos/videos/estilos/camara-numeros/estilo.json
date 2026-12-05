@@ -1,0 +1,80 @@
+{
+ "slug": "camara-numeros",
+ "nome": "A Câmara em Números",
+ "descricao_curta": "A série histórica desenhada à mão em papel creme, com lápis vermelho e azul e uma nota no ponto que importa; o número-chave vira objeto (55 blocos, um por cadeira); entre capítulos, uma cartela de dossiê com manchete pesada e carimbo.",
+ "bom_para": [
+  "Balanço anual",
+  "relatório de gestão",
+  "perfil da legislatura",
+  "abertura de evento"
+ ],
+ "evitar_para": [],
+ "formatos": [
+  "1080x1920"
+ ],
+ "duracao_s": {
+  "min": 20,
+  "max": 150,
+  "recomendada": 40
+ },
+ "fps": 24,
+ "lemo_base": [
+  "dataviz",
+  "data-physical",
+  "halftone-dossier"
+ ],
+ "motor": "riso",
+ "status": "aprovado",
+ "miniatura": "miniatura.jpg",
+ "referencias": [
+  "referencia/painel-0.jpg",
+  "referencia/painel-1.jpg",
+  "referencia/painel-2.jpg"
+ ],
+ "som": "som.json",
+ "grao_mux": 0,
+ "codigo_painel": "MIX 11",
+ "familia": "escola",
+ "ordem": 10,
+ "status_painel": "Proposta",
+ "formula": [
+  {
+   "slug": "dataviz",
+   "nome": "Narrativa com dados",
+   "papel": "As séries históricas desenhadas à mão, com notas.",
+   "descricao": "Um gráfico que conta uma história: dados reais desenhados marca a marca em papel creme com lápis vermelho e azul, e notas manuscritas."
+  },
+  {
+   "slug": "data-physical",
+   "nome": "Dados físicos",
+   "papel": "Um número-chave virando objeto (as 55 cadeiras em blocos).",
+   "descricao": "Estatísticas reais construídas como objetos: cada unidade é uma peça (placa, bloco, moeda) empilhada em escala e fotografada como produto."
+  },
+  {
+   "slug": "halftone-dossier",
+   "nome": "Dossiê em retícula",
+   "papel": "Cartelas de título com manchete pesada e carimbo.",
+   "descricao": "Arquivo de caso retrô: papel creme, retícula em poucas tintas, manchetes pesadas com sombra desalinhada, carimbos que batem."
+  }
+ ],
+ "essencia": "A série histórica desenhada à mão em papel creme, com lápis vermelho e azul e uma nota no ponto que importa; o número-chave vira objeto (55 blocos, um por cadeira); entre capítulos, uma cartela de dossiê com manchete pesada e carimbo.",
+ "uso": "Balanço anual, relatório de gestão, perfil da legislatura, abertura de evento.",
+ "dna": "Papel creme, azul e vermelho de lápis, “FONTE:” em cada gráfico e a cartela de dossiê com carimbo: é a prima mais próxima do Riso-Dossiê, com mais dado e menos documento.",
+ "lbl": "O que mantém o DNA",
+ "frames": [
+  {
+   "legenda": "Narrativa com dados — As séries históricas desenhadas à mão, com notas.",
+   "img": "referencia/painel-0.jpg"
+  },
+  {
+   "legenda": "Dados físicos — Um número-chave virando objeto (as 55 cadeiras em blocos).",
+   "img": "referencia/painel-1.jpg"
+  },
+  {
+   "legenda": "Dossiê em retícula — Cartelas de título com manchete pesada e carimbo.",
+   "img": "referencia/painel-2.jpg"
+  }
+ ],
+ "maturidade": "novo",
+ "fundido_em": "orcamento-lapis"
+}

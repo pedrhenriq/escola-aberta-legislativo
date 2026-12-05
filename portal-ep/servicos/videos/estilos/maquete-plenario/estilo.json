@@ -1,0 +1,79 @@
+{
+  "slug": "maquete-plenario",
+  "nome": "Maquete do Plenário",
+  "descricao_curta": "O plenário vira uma maquete branca num pedestal, numa sala escura; um projetor pinta as 55 cadeiras com as tintas do dossiê, uma camada de dado por vez.",
+  "bom_para": [
+    "Composição da Câmara",
+    "quociente eleitoral",
+    "perfil da legislatura",
+    "dados de participação. Ponte natural para os testes em Blender"
+  ],
+  "evitar_para": [],
+  "formatos": [
+    "1080x1920"
+  ],
+  "duracao_s": {
+    "min": 20,
+    "max": 150,
+    "recomendada": 40
+  },
+  "fps": 24,
+  "lemo_base": [
+    "white-model",
+    "isometric-picture-book",
+    "bauhaus-shapes"
+  ],
+  "motor": "canvas",
+  "status": "aprovado",
+  "miniatura": "miniatura.jpg",
+  "referencias": [
+    "referencia/painel-0.jpg",
+    "referencia/painel-1.jpg",
+    "referencia/painel-2.jpg"
+  ],
+  "som": "som.json",
+  "grao_mux": 0,
+  "codigo_painel": "MIX 04",
+  "familia": "escola",
+  "ordem": 3,
+  "status_painel": "Proposta · pode virar 3D",
+  "formula": [
+    {
+      "slug": "white-model",
+      "nome": "Maquete branca com projeção",
+      "papel": "base: maquete branca com dados projetados como luz",
+      "descricao": "Maquete branca de um lugar real num pedestal, e um projetor pinta dados sobre ela como luz, uma camada por vez."
+    },
+    {
+      "slug": "isometric-picture-book",
+      "nome": "Cena isométrica com pessoas",
+      "papel": "vista isométrica, calma, de um lugar real",
+      "descricao": "Explicação calma de uma regra do cotidiano num lugar real em isométrico: pessoinhas sem rosto fazem as coisas em ordem e o texto pousa no chão."
+    },
+    {
+      "slug": "bauhaus-shapes",
+      "nome": "Formas Bauhaus",
+      "papel": "a área é o número: formas proporcionais",
+      "descricao": "Explicação só com círculos, quadrados, triângulos e linhas em cor opaca sobre papel fosco. Cada forma é uma quantidade em escala: a área é o valor."
+    }
+  ],
+  "essencia": "O plenário vira uma maquete branca num pedestal, numa sala escura; um projetor pinta as 55 cadeiras com as tintas do dossiê, uma camada de dado por vez. No fim, a câmera desce da maquete para uma folha onde cada forma tem o tamanho do número.",
+  "uso": "Composição da Câmara, quociente eleitoral, perfil da legislatura, dados de participação. Ponte natural para os testes em Blender.",
+  "dna": "A luz projetada usa só azul e amarelo do dossiê; cada dado leva “FONTE:” em Courier; a última folha volta ao papel creme e ao círculo de caneta.",
+  "lbl": "O que mantém o DNA",
+  "frames": [
+    {
+      "legenda": "FL. 01 — a maquete limpa, o número grande",
+      "img": "referencia/painel-0.jpg"
+    },
+    {
+      "legenda": "FL. 02 — o projetor pinta as cadeiras",
+      "img": "referencia/painel-1.jpg"
+    },
+    {
+      "legenda": "FL. 03 — da maquete para a folha",
+      "img": "referencia/painel-2.jpg"
+    }
+  ],
+  "maturidade": "novo"
+}

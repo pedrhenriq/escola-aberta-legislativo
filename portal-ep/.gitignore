@@ -1,0 +1,28 @@
+# Segredos: nunca no repositório
+.env
+*.env
+!*.env.exemplo
+!.env.example
+operador.env
+# Gerados
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+.netlify/
+# Dados e mídia pesada (ficam fora: SharePoint, VM ou Supabase)
+servicos/videos/projetos/
+servicos/videos/brutos/
+servicos/videos/edicao/
+*.sqlite
+*.mp4
+*.wav
+*.log
+*.bak
+*.pem
+*.p12
+*.pfx
+*.key
+*service-account*.json
+*.sql.gz
+*.dump

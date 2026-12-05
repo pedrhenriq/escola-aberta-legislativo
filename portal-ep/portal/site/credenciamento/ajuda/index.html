@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ajuda · Credenciamento</title>
+<link rel="icon" href="/ep-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+/* Guia de consulta: sumário fixo à esquerda, seções curtas à direita, uma por aba do sistema. */
+:root{
+  --azul:#25336F;--azul-2:#274B91;--ouro:#B7895A;--papel:#F5F1E6;
+  --fg:#1C1E2B;--muted:#5A6275;--line:#DCD6C8;--surface:#FFFFFF;--bg:#F5F1E6;
+  --doubt:#6b3fa0;--doubt-soft:#ece3f8;--warn:#8a5a00;--warn-soft:#fbeed2;--good:#1d7a4f;--good-soft:#dff2e8;--bad:#b3261e;--bad-soft:#fbe3e1;
+  --sans:'Source Sans 3','Segoe UI',Arial,sans-serif;--serif:'Source Serif 4',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.55}
+a{color:var(--azul-2)}
+a:focus-visible{outline:3px solid var(--azul-2);outline-offset:3px;border-radius:4px}
+.top{background:var(--surface);border-bottom:2px solid var(--azul)}
+.top-in{max-width:1120px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
+.top h1{font-family:var(--serif);font-weight:600;color:var(--azul);font-size:26px;margin:0;text-wrap:balance}
+.top p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.top .volta{font-size:15px;font-weight:600}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 24px 64px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
+nav.sum{position:sticky;top:16px;font-size:15px}
+nav.sum b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+nav.sum ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+nav.sum a{display:block;padding:4px 10px;border-radius:6px;text-decoration:none;color:var(--fg)}
+nav.sum a:hover{background:var(--surface)}
+main{max-width:70ch}
+section{padding:8px 0 28px;border-bottom:1px solid var(--line);margin-bottom:24px}
+section:last-child{border-bottom:0}
+h2{font-family:var(--serif);font-weight:600;color:var(--azul);font-size:26px;margin:0 0 6px;text-wrap:balance}
+h3{font-size:16px;margin:20px 0 6px;color:var(--fg)}
+p{margin:0 0 12px}
+ol.passos,ul{margin:0 0 12px;padding-left:22px}
+li{margin-bottom:6px}
+.quem{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.nota{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ouro);border-radius:8px;padding:12px 14px;margin:12px 0;font-size:16px}
+.nota.atencao{border-left-color:var(--bad)}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:10px;white-space:nowrap}
+.good{background:var(--good-soft);color:var(--good)}.warn{background:var(--warn-soft);color:var(--warn)}.bad{background:var(--bad-soft);color:var(--bad)}.doubt{background:var(--doubt-soft);color:var(--doubt)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 14px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tw{overflow-x:auto}
+kbd{font-family:var(--sans);font-size:14px;font-weight:600;background:var(--surface);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px}
+footer{max-width:1120px;margin:0 auto;padding:0 24px 32px;color:var(--muted);font-size:14px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr;gap:16px}nav.sum{position:static;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}nav.sum ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+</style>
+<!-- login único do portal -->
+<script src="/mutirao/vendor/supabase.js"></script>
+<script src="/mutirao/config.js"></script>
+<script src="/ep-auth.js"></script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div><h1>Como usar o sistema de credenciamento</h1><p>Guia de consulta da equipe de avaliação e da CAC. Esta página abre em aba separada: volte à aba do sistema quando quiser, nada se perde.</p></div>
+  <a class="volta" href="../">Ir para o sistema</a>
+</div></header>
+
+<div class="wrap">
+  <nav class="sum" aria-label="Sumário">
+    <b>Sumário</b>
+    <ol>
+      <li><a href="#comecar">Primeiros passos</a></li>
+      <li><a href="#fluxo">O caminho de uma inscrição</a></li>
+      <li><a href="#painel">Painel</a></li>
+      <li><a href="#candidaturas">Candidaturas</a></li>
+      <li><a href="#ficha">A ficha do candidato</a></li>
+      <li><a href="#habilitacao">Habilitação</a></li>
+      <li><a href="#merito">Mérito</a></li>
+      <li><a href="#duvidas">Dúvidas</a></li>
+      <li><a href="#concluir">Concluir e 2ª leitura</a></li>
+      <li><a href="#distribuicao">Distribuição</a></li>
+      <li><a href="#pauta">Pauta da CAC</a></li>
+      <li><a href="#publicacoes">Publicações</a></li>
+      <li><a href="#edital">Edital</a></li>
+      <li><a href="#importar">Importar</a></li>
+      <li><a href="#equipe">Equipe</a></li>
+      <li><a href="#copia">Cópia de segurança</a></li>
+      <li><a href="#problemas">Quando algo não funciona</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="comecar">
+      <h2>Primeiros passos</h2>
+      <p>Entre com o e-mail e a senha que a Coordenação lhe passou. No primeiro acesso, clique em <strong>Trocar senha</strong>, no alto da página, e defina uma senha sua com pelo menos 10 caracteres.</p>
+      <p>Se aparecer <strong>Acesso aguardando liberação</strong>, seu login existe, mas seu perfil ainda não foi definido. Avise a Coordenação, clique em <strong>Sair</strong> e entre de novo depois da liberação.</p>
+      <h3>Perfis</h3>
+      <div class="tw"><table>
+        <thead><tr><th>Perfil</th><th>O que faz</th></tr></thead>
+        <tbody>
+          <tr><td>Avaliador</td><td>Confere documentos, pontua candidaturas, registra dúvidas e faz a 2ª leitura das fichas de outras pessoas.</td></tr>
+          <tr><td>Membro da CAC</td><td>Tudo o que o avaliador faz, mais o registro das deliberações na Pauta da CAC.</td></tr>
+          <tr><td>Coordenação</td><td>Tudo o que os demais fazem, mais cadastrar editais, importar inscrições, distribuir candidaturas e gerir a equipe.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Para ver os documentos dos candidatos</h3>
+      <p>Os PDFs ficam no Google Drive da Escola, e a janela de conferência os mostra a partir de lá. Para isso, você precisa estar conectado, no mesmo navegador, a uma conta Google com acesso à pasta de respostas do formulário. A Coordenação compartilha essa pasta com cada avaliador durante a avaliação.</p>
+      <div class="nota">Tudo o que você faz é gravado na hora. O aviso <strong>Salvo às…</strong>, no alto da página, confirma a gravação. Não há botão de salvar.</div>
+    </section>
+
+    <section id="fluxo">
+      <h2>O caminho de uma inscrição</h2>
+      <ol class="passos">
+        <li>A Coordenação cadastra o edital e importa a planilha de respostas do formulário.</li>
+        <li>A Coordenação distribui as candidaturas entre os avaliadores.</li>
+        <li>Cada avaliador abre as candidaturas do seu lote, confere os documentos (habilitação) e pontua as experiências (mérito).</li>
+        <li>O que não for claro vira dúvida e vai para a Pauta da CAC. A ficha fica parada até a deliberação.</li>
+        <li>O avaliador conclui a pré-avaliação. Outra pessoa confere e confirma a 2ª leitura.</li>
+        <li>Com tudo concluído, a aba Publicações monta o texto da habilitação e do resultado preliminar.</li>
+      </ol>
+    </section>
+
+    <section id="painel">
+      <h2>Painel</h2>
+      <span class="quem">Todos os perfis</span>
+      <p>Mostra o andamento do edital escolhido no alto da página: total de inscrições, quantas faltam conferir, dúvidas abertas na CAC e fichas que aguardam 2ª leitura. As barras dividem as inscrições por situação de habilitação e de mérito, e a tabela mostra o andamento de cada avaliador.</p>
+      <p>Se houver mais de um edital, troque no campo <strong>Edital</strong>, no alto. Tudo o que aparece no sistema se refere ao edital escolhido.</p>
+    </section>
+
+    <section id="candidaturas">
+      <h2>Candidaturas</h2>
+      <span class="quem">Todos os perfis</span>
+      <p>A lista de inscrições do edital. Clique numa linha para abrir a ficha.</p>
+      <ul>
+        <li><strong>Situação:</strong> filtra por etapa, por exemplo "A conferir", "Com dúvida aberta" ou "Aguardando 2ª leitura".</li>
+        <li><strong>Lote:</strong> escolha <strong>Meu lote</strong> para ver só o que foi designado a você.</li>
+        <li><strong>Busca:</strong> por nome ou pelos números do CPF.</li>
+      </ul>
+      <p>Algumas inscrições chegam com marcas amarelas, feitas pelo sistema na importação: <span class="pill warn">CPF inválido</span>, <span class="pill warn">Inscrição duplicada</span>, <span class="pill warn">Sem CPF</span>. Elas não decidem nada; servem para você olhar com atenção. Em caso de duplicidade, registre uma dúvida para a CAC dizer qual inscrição vale.</p>
+    </section>
+
+    <section id="ficha">
+      <h2>A ficha do candidato</h2>
+      <span class="quem">Todos os perfis</span>
+      <p>A ficha tem duas metades. À esquerda, as respostas do formulário e a avaliação, em quatro abas: Habilitação, Mérito, Dúvidas e Histórico. À direita, a <strong>janela de conferência</strong>, onde o documento abre sem você sair da página.</p>
+      <ul>
+        <li>Os botões no alto da janela trocam de documento. O botão <strong>Ver documento</strong> ou <strong>Ver comprovante</strong>, ao lado de cada item, abre o arquivo certo na janela.</li>
+        <li>Quando um campo tem mais de um arquivo, aparecem os botões <strong>Arquivo 1</strong>, <strong>Arquivo 2</strong>…</li>
+        <li><strong>Abrir em nova aba</strong> mostra o documento em tamanho maior, se precisar ampliar.</li>
+        <li>No celular, as duas metades ficam uma embaixo da outra.</li>
+      </ul>
+      <p>Para voltar à lista, use <strong>← Candidaturas</strong>.</p>
+    </section>
+
+    <section id="habilitacao">
+      <h2>Habilitação</h2>
+      <span class="quem">Todos os perfis</span>
+      <p>Para cada documento exigido no edital, escolha uma situação depois de olhar o arquivo:</p>
+      <div class="tw"><table>
+        <thead><tr><th>Situação</th><th>Quando usar</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill good">Conforme</span></td><td>O documento atende ao edital.</td></tr>
+          <tr><td><span class="pill warn">Pendente</span></td><td>Falta algo que o candidato ainda pode sanar no prazo do edital. Só aparece nos documentos que admitem saneamento.</td></tr>
+          <tr><td><span class="pill bad">Irregular</span></td><td>O documento não atende e não pode ser sanado.</td></tr>
+          <tr><td><span class="pill bad">Ilegível</span></td><td>Não é possível ler o documento.</td></tr>
+          <tr><td><span class="pill doubt">Dúvida</span></td><td>Você não sabe se atende. Escreva a pergunta e envie à Pauta da CAC.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Pendente, irregular e ilegível pedem um <strong>motivo</strong>, escolhido numa lista ligada ao artigo do edital. É esse texto que vai para a publicação. Se nenhum motivo da lista servir, escolha <strong>Outro motivo (descrever)</strong> e escreva. Nesse caso a decisão fica provisória e vai para a CAC validar.</p>
+      <p>O resultado da habilitação aparece no alto da aba: habilitada, habilitada com pendência, não habilitada ou aguardando a CAC. Uma inscrição não habilitada não tem mérito avaliado.</p>
+    </section>
+
+    <section id="merito">
+      <h2>Mérito</h2>
+      <span class="quem">Todos os perfis</span>
+      <p>Cada experiência, título ou produção declarada pelo candidato é um item. Abra o comprovante e decida:</p>
+      <ul>
+        <li><strong>Aceitar:</strong> o comprovante confirma o item. Se confirmar só parte, ajuste a <strong>quantidade reconhecida</strong> e escolha o motivo da diferença.</li>
+        <li><strong>Recusar:</strong> o item não pontua. Escolha o motivo, que vai para a fundamentação dos não credenciados.</li>
+        <li><strong>Dúvida:</strong> escreva a pergunta e envie à Pauta da CAC.</li>
+      </ul>
+      <p>O quadro no alto da aba soma os pontos e aplica os tetos do edital, comparando o que foi declarado com o que foi reconhecido. Os <strong>Entendimentos da CAC</strong>, logo abaixo, reúnem as regras já firmadas em casos anteriores. Consulte antes de decidir um caso parecido.</p>
+      <p>Se o candidato descreveu uma experiência que a importação não separou como item, use <strong>Adicionar item</strong> no critério correspondente. Itens acrescentados à mão podem ser removidos.</p>
+      <div class="nota">A mesma atividade não pontua em dois subcritérios, e sem comprovante não há ponto, ainda que a experiência esteja declarada no formulário. Veja os entendimentos completos dentro da aba.</div>
+      <p>Quando o edital tem um subcritério de <strong>nota atribuída pela comissão</strong>, ele aparece em todas as fichas: digite a nota, de 0 até o máximo indicado, e escreva a fundamentação. <strong>Ver documento</strong> abre o arquivo avaliado na janela de conferência.</p>
+      <p>Em editais avaliados por dimensões, a aba mostra cada dimensão com um nível (atende plenamente, parcialmente ou não atende) e um campo de fundamentação. O sistema indica se a regra de credenciamento do edital foi atendida.</p>
+    </section>
+
+    <section id="duvidas">
+      <h2>Dúvidas</h2>
+      <span class="quem">Todos os perfis</span>
+      <p>Há três jeitos de levar um caso à CAC:</p>
+      <ul>
+        <li>No documento, aba Habilitação: botão <strong>Dúvida</strong>.</li>
+        <li>No item de pontuação, aba Mérito: botão <strong>Dúvida</strong>.</li>
+        <li>Sobre a inscrição como um todo, aba Dúvidas: campo <strong>Nova dúvida</strong>. Serve, por exemplo, para inscrição duplicada.</li>
+      </ul>
+      <p>Escreva a pergunta de modo que a CAC entenda sem abrir a ficha: o que o documento mostra e o que você não sabe. A aba Dúvidas reúne todas as perguntas da inscrição e as respostas da CAC.</p>
+      <p>Enquanto houver dúvida aberta, a ficha não pode ser concluída e as publicações ficam bloqueadas.</p>
+    </section>
+
+    <section id="concluir">
+      <h2>Concluir e 2ª leitura</h2>
+      <span class="quem">Todos os perfis</span>
+      <p>Quando todos os documentos e itens estiverem decididos e não houver dúvida aberta, clique em <strong>Concluir pré-avaliação</strong>, no fim da ficha.</p>
+      <p>Toda ficha concluída precisa da <strong>2ª leitura</strong> de outra pessoa, que abre a ficha, confere e clica em <strong>Confirmar 2ª leitura</strong>. Quem concluiu não pode confirmar a própria ficha. Use o filtro "Aguardando 2ª leitura" na lista para achar as fichas pendentes.</p>
+      <div class="nota">Se alguém alterar a ficha depois de concluída, a conclusão e a 2ª leitura são desfeitas e o histórico registra isso. É preciso concluir de novo.</div>
+    </section>
+
+    <section id="distribuicao">
+      <h2>Distribuição</h2>
+      <span class="quem">Coordenação</span>
+      <p>Designa as candidaturas aos avaliadores. Os demais perfis veem a tela, mas não alteram nada.</p>
+      <h3>Em partes iguais</h3>
+      <ol class="passos">
+        <li>Marque os avaliadores que vão participar.</li>
+        <li>Em <strong>O que distribuir</strong>, escolha só as candidaturas sem avaliador ou todas as ainda não concluídas (isso redistribui).</li>
+        <li>Clique em <strong>Distribuir</strong>. O sistema equilibra o total de cada um, contando o que cada avaliador já tem.</li>
+      </ol>
+      <h3>À mão, em lote</h3>
+      <ol class="passos">
+        <li>Em <strong>Mostrar</strong>, filtre a lista (sem avaliador, de um avaliador, ou todas).</li>
+        <li>Marque as candidaturas ou use <strong>Selecionar todas da lista</strong>.</li>
+        <li>Em <strong>Passar para</strong>, escolha o avaliador e clique em <strong>Aplicar</strong>.</li>
+      </ol>
+      <p>Para trocar uma candidatura só, use também o campo <strong>Avaliador</strong> dentro da ficha. O que já foi avaliado continua na ficha, e a troca fica no histórico.</p>
+    </section>
+
+    <section id="pauta">
+      <h2>Pauta da CAC</h2>
+      <span class="quem">Todos veem · a CAC delibera</span>
+      <p>Reúne todas as dúvidas abertas do edital. O número ao lado do nome da aba mostra quantas há. Cada cartão traz o candidato, o documento ou item em questão, a pergunta e quem a levou. <strong>Abrir ficha</strong> leva aos documentos.</p>
+      <ol class="passos">
+        <li>Escolha a deliberação. Para documento: conforme, pendente, irregular ou ilegível, com o motivo que irá à publicação. Para item: aceitar, com a quantidade reconhecida, ou recusar.</li>
+        <li>Escreva o <strong>fundamento</strong>. Ele vai para a ficha e servirá à ata.</li>
+        <li>Se a decisão vale para casos parecidos, marque <strong>Guardar como entendimento</strong>. Se o motivo do documento deve entrar na lista padronizada, marque essa opção também.</li>
+        <li>Clique em <strong>Registrar deliberação</strong>. A dúvida sai da pauta e a ficha volta ao avaliador.</li>
+      </ol>
+      <p>Abaixo dos casos abertos ficam os deliberados e os entendimentos já firmados.</p>
+    </section>
+
+    <section id="publicacoes">
+      <h2>Publicações</h2>
+      <span class="quem">Todos os perfis</span>
+      <p>Monta, a partir das fichas, o texto do resultado de habilitação e do resultado preliminar, com habilitados por nome, não habilitados e não credenciados por CPF parcialmente ocultado, e os motivos e a fundamentação registrados.</p>
+      <h3>Baixar o .docx</h3>
+      <ol class="passos">
+        <li>Escolha a peça: <strong>Habilitação</strong> ou <strong>Resultado preliminar</strong>.</li>
+        <li>Preencha o número do MEMO EP, a data e, se souber, a edição do Diário Oficial. Sem a edição, o texto pede a próxima edição disponível.</li>
+        <li>Confira quem assina o memorando (vem preenchido com a Diretora Executiva).</li>
+        <li>Clique em <strong>Baixar .docx</strong>.</li>
+      </ol>
+      <p>O arquivo sai no desenho do memorando da Escola, em papel A4: na primeira página, o memorando à SGA.1 com brasão e rodapé da Câmara; a partir da segunda, o texto a publicar, em Arial Narrow, assinado pela Comissão de Avaliação e Credenciamento. O nome do arquivo segue o padrão <em>MEMO_EP_nº-ano_PUB_peça_Edital_nº_ano</em>.</p>
+      <p>Enquanto houver inscrição sem conferência, dúvida aberta ou ficha sem 2ª leitura, aparece <strong>Publicação bloqueada</strong> e o botão fica desativado para a versão de publicação.</p>
+      <h3>Versão de controle interno</h3>
+      <p>Para revisar antes de publicar, escolha <strong>Controle interno (com nomes)</strong>. O arquivo traz, em vermelho, uma coluna com o nome de cada pessoa identificada por CPF e um aviso de que não deve ser enviado. Essa versão pode ser baixada mesmo com pendências.</p>
+      <div class="nota">Atas, recursos e convocação ainda são feitos fora do sistema.</div>
+    </section>
+
+    <section id="edital">
+      <h2>Edital</h2>
+      <span class="quem">Todos veem · Coordenação edita</span>
+      <p>Mostra a configuração do edital: documentos exigidos, critérios, pontos, máximos, mínimos, desempate e cronograma. As telas de habilitação, mérito e publicação são montadas a partir dela.</p>
+      <h3>Criar ou editar</h3>
+      <p>Clique em <strong>Novo edital por pontos</strong> ou <strong>Novo edital por dimensões</strong>. O formulário abre preenchido com um modelo; ajuste o que for diferente. Cada parte é um conjunto de blocos: use <strong>+ Adicionar</strong> para incluir, as setas para reordenar e <strong>Remover</strong> para tirar. Nada é gravado até você clicar em <strong>Salvar edital</strong>.</p>
+      <div class="tw"><table>
+        <thead><tr><th>Parte</th><th>O que preencher</th></tr></thead>
+        <tbody>
+          <tr><td>Identificação</td><td>Número, título, objeto (a frase que completa “…que versa sobre ___” no memorando), forma de avaliação e prazo para sanar pendência.</td></tr>
+          <tr><td>Documentos exigidos</td><td>Um bloco por documento: nome, dispositivo do edital, se admite saneamento e os motivos padronizados de irregularidade, um por linha.</td></tr>
+          <tr><td>Pontuação</td><td>Mínimo total e seu dispositivo. Um bloco por critério: nome, nome curto para as tabelas, máximo, mínimo no critério (se houver), como somar e posição no desempate. Dentro de cada critério, os subcritérios.</td></tr>
+          <tr><td>Dimensões</td><td>Nos editais por dimensões: um bloco por dimensão, marcando qual é obrigatória em “atende plenamente”, e a regra de credenciamento.</td></tr>
+          <tr><td>Cronograma</td><td>Uma etapa por bloco, com data ou período. Aparece no Painel.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Dois tipos de subcritério</h3>
+      <ul>
+        <li><strong>Por unidade comprovada:</strong> pontos por unidade (oficina, semestre, título), com teto próprio se houver. O avaliador aceita ou recusa cada item declarado.</li>
+        <li><strong>Nota atribuída pela comissão:</strong> o avaliador dá uma nota de 0 até o máximo, com fundamentação, a partir de um documento (uma proposta de trabalho, por exemplo). Todo candidato recebe esse item na ficha.</li>
+      </ul>
+      <p>Com mínimo no critério, quem não o atinge não é credenciado, mesmo com total acima do mínimo geral, e a fundamentação diz por quê.</p>
+      <div class="nota atencao">Em edital já em avaliação, renomear e corrigir textos é seguro. Apagar um documento, critério ou subcritério faz sumir da conta as decisões já tomadas sobre ele.</div>
+      <p>Quem prefere editar o texto técnico encontra o <strong>Modo avançado: configuração em JSON</strong> no fim do formulário.</p>
+      <h3>Edital de teste</h3>
+      <p>Para treinar, a Coordenação clica em <strong>Criar edital de teste</strong>. O sistema cria um edital com 24 candidatos fictícios, cujos documentos aparecem na janela de conferência como simulações, alguns com problemas de propósito: diploma sem verso, identidade ilegível, declaração sem assinatura, comprovante antigo. Enquanto um edital de teste estiver escolhido, uma faixa amarela no alto avisa que os dados são fictícios.</p>
+      <p>Ao fim do treino, <strong>Apagar este edital de teste</strong> remove o edital e suas candidaturas de vez.</p>
+    </section>
+
+    <section id="importar">
+      <h2>Importar</h2>
+      <span class="quem">Coordenação</span>
+      <ol class="passos">
+        <li>Na planilha de respostas do Google Forms, use <strong>Arquivo → Fazer download → Valores separados por vírgulas (.csv)</strong>.</li>
+        <li>Na aba Importar, escolha o arquivo (ou cole o conteúdo) e clique em <strong>Ler planilha</strong>.</li>
+        <li>Confira o destino de cada coluna. O sistema sugere: nome, CPF, e-mail, arquivos de cada documento, quantidades declaradas e respostas que aparecem na ficha. Corrija o que estiver errado.</li>
+        <li>Clique em <strong>Importar inscrições</strong>.</li>
+      </ol>
+      <p>Pode importar de novo durante o período de inscrição: quem já entrou não é duplicado. O sistema guarda as escolhas de colunas para a próxima importação do mesmo edital.</p>
+      <p>Depois de importar, compartilhe a pasta de respostas do Drive, como leitor, com a conta Google de cada avaliador.</p>
+    </section>
+
+    <section id="equipe">
+      <h2>Equipe</h2>
+      <span class="quem">Coordenação</span>
+      <p>Lista quem tem login e permite ajustar o nome e o perfil de cada pessoa. Todo login novo aparece como <strong>Sem acesso</strong> até você escolher o perfil.</p>
+      <p>Os logins são criados no painel do Supabase: <strong>Authentication → Users → Add user → Create new user</strong>, com e-mail, senha provisória e "Auto Confirm User" marcado. Para tirar o acesso de alguém, mude o perfil para Sem acesso. Para redefinir uma senha esquecida, use o mesmo painel.</p>
+    </section>
+
+    <section id="copia">
+      <h2>Cópia de segurança</h2>
+      <span class="quem">Coordenação</span>
+      <p>No fim do Painel ficam dois botões: <strong>Baixar resultados (.csv)</strong>, uma planilha com a situação de cada inscrição, e <strong>Baixar cópia completa (.json)</strong>, com tudo o que foi registrado. O banco gratuito não faz backup sozinho: baixe as duas ao fim de cada etapa e guarde no SharePoint.</p>
+      <p>O banco é pausado depois de sete dias sem uso. Se o sistema não carregar depois de um período parado, a Coordenação reativa o projeto no painel do Supabase; nenhum dado se perde.</p>
+    </section>
+
+    <section id="problemas">
+      <h2>Quando algo não funciona</h2>
+      <div class="tw"><table>
+        <thead><tr><th>O que aparece</th><th>O que fazer</th></tr></thead>
+        <tbody>
+          <tr><td>"E-mail ou senha não conferem"</td><td>Confira o e-mail. Se esqueceu a senha, peça à Coordenação que a redefina.</td></tr>
+          <tr><td>"Acesso aguardando liberação"</td><td>A Coordenação precisa definir seu perfil na aba Equipe. Depois, saia e entre de novo.</td></tr>
+          <tr><td>A janela de conferência não mostra o PDF</td><td>Entre, no mesmo navegador, na conta Google que tem acesso à pasta de respostas. Ou use "Abrir em nova aba".</td></tr>
+          <tr><td>"Outra pessoa alterou esta candidatura"</td><td>Duas pessoas mexeram na mesma ficha. O sistema recarregou a versão mais recente: refaça sua última alteração.</td></tr>
+          <tr><td>"Não salvo" ou "Não foi possível salvar"</td><td>Verifique a internet e clique em <strong>Atualizar</strong>. Se persistir, o banco pode estar pausado: avise a Coordenação.</td></tr>
+          <tr><td>A lista está desatualizada</td><td>Clique em <strong>Atualizar</strong>, no alto, para trazer o que os colegas registraram.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Dúvidas sobre o sistema: fale com a Coordenação da Escola do Parlamento.</p>
+    </section>
+  </main>
+</div>
+<footer>Escola do Parlamento · Câmara Municipal de São Paulo · Ambiente interno · não divulgar</footer>
+</body>
+</html>

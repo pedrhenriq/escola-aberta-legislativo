@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2E4884">
+<title>Aprovar peças · Escola do Parlamento</title>
+<link rel="icon" href="/ep-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/ep-tema.css">
+<script src="/mutirao/vendor/supabase.js"></script>
+<script src="/mutirao/config.js"></script>
+<script src="/ep-auth.js"></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--ep-papel,#F6F0E4);color:var(--ep-tinta,#1C2340);font-family:'Source Sans 3',system-ui,sans-serif;font-size:16px;line-height:1.45}
+a{color:#2E4884}
+.topo{background:#2E4884;color:#fff;border-bottom:4px solid #EE6052;position:sticky;top:0;z-index:5}
+.topo .in{max-width:980px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.topo a.nome{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;color:#fff;text-decoration:none;font-size:17px}
+.topo small{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#F7C4BB;margin-left:8px}
+.topo .sp{flex:1}.topo .lnk{color:#DDE3F0;font-size:14px}
+main{max-width:980px;margin:0 auto;padding:18px 16px 120px}
+h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;color:#2E4884;font-size:26px;line-height:1.12;margin:4px 0 6px}
+h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;color:#2E4884;font-size:18px;margin:22px 0 8px;display:flex;gap:8px;align-items:center}
+h2 .n{font-family:'Source Sans 3',sans-serif;font-size:13px;color:#5A6275;font-weight:400}
+.rot{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#B8402F}
+.sub{color:#5A6275;font-size:14px}
+.vazio{color:#5A6275;padding:22px;text-align:center;background:#FFFDF8;border:1px dashed #E2D9C6;border-radius:10px}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;background:#FFFDF8;border:1px solid #E2D9C6;border-radius:12px;overflow:hidden;text-decoration:none;color:inherit}
+.card.urg{border-left:4px solid #EE6052}
+.card .th{aspect-ratio:4/5;background:#EAE3D4 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#8a8170;font-size:13px;text-align:center;padding:10px}
+.card .tx{padding:10px 12px}.card b{display:block;color:#1C2340;line-height:1.25}
+.chip{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:#DDE3F0;color:#2E4884;margin:4px 4px 0 0}
+.chip.w{background:#FDE7E3;color:#B8402F}.chip.ok{background:#e7f6ec;color:#17803d}.chip.no{background:#fdecea;color:#b42318}
+/* detalhe */
+.cab{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}.cab .sp{flex:1}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0 8px;padding-bottom:2px}
+.tabs button{flex:none;font:inherit;font-size:14px;border:1px solid #E2D9C6;background:#fff;color:#5A6275;border-radius:99px;padding:6px 12px;cursor:pointer}
+.tabs button.on{background:#2E4884;border-color:#2E4884;color:#fff}
+.palco{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.palco::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.sl img{max-width:100%;max-height:72vh;object-fit:contain;border-radius:8px;box-shadow:0 6px 24px rgba(28,35,64,.14);background:#fff;cursor:zoom-in}
+.sl .leg{font-size:13px;color:#5A6275}
+.pontos{display:flex;justify-content:center;gap:6px;margin:10px 0}.pontos i{width:7px;height:7px;border-radius:50%;background:#D5CCBA}.pontos i.on{background:#EE6052}
+.quem{display:flex;flex-wrap:wrap;gap:6px 12px;margin:12px 0}.quem span{font-size:14px}
+.quem .st{font-size:12px;border-radius:99px;padding:1px 8px;margin-left:4px}
+.st.pending{background:#eef0f4;color:#5A6275}.st.approved{background:#e7f6ec;color:#17803d}.st.changes{background:#fdecea;color:#b42318}
+.cmts{margin-top:10px}.cmt{background:#FFFDF8;border:1px solid #E2D9C6;border-radius:8px;padding:8px 12px;margin-bottom:8px;font-size:14.5px;white-space:pre-wrap}.cmt small{display:block;color:#5A6275;font-size:12.5px}
+.links{display:flex;gap:10px 16px;flex-wrap:wrap;margin-top:14px;font-size:14.5px}
+.barra{position:fixed;left:0;right:0;bottom:0;background:#FFFDF8;border-top:1px solid #E2D9C6;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;z-index:6;box-shadow:0 -6px 18px rgba(28,35,64,.08)}
+.barra button{flex:1;max-width:280px;font:inherit;font-size:16px;font-weight:700;padding:13px 10px;border-radius:10px;cursor:pointer}
+.b-ok{background:#2E4884;color:#fff;border:0;box-shadow:3px 3px 0 #EE6052}.b-aj{background:#fff;color:#B8402F;border:1.5px solid #EE6052}
+button:disabled{opacity:.6}
+@media (max-width:600px){.topo small{display:none}.lista{grid-template-columns:1fr}.card{flex-direction:row}.card .th{flex:none;width:96px;aspect-ratio:auto;min-height:110px}h1{font-size:23px}}
+.feito{background:#e7f6ec;color:#17803d;border-radius:10px;padding:12px 14px;margin-top:12px;font-weight:600}
+.zoom{position:fixed;inset:0;background:rgba(10,14,30,.92);z-index:20;display:flex;align-items:center;justify-content:center;padding:10px}.zoom img{max-width:100%;max-height:100%;object-fit:contain}
+.modal{position:fixed;inset:0;background:rgba(28,35,64,.45);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.modal .bx{background:#fff;width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+@media (min-width:700px){.modal{align-items:center}.modal .bx{border-radius:14px}}
+.modal textarea{width:100%;min-height:120px;font:inherit;font-size:16px;padding:10px;border:1px solid #BDB6A6;border-radius:8px}
+.modal .row{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}.modal .row button{font:inherit;font-weight:700;padding:10px 16px;border-radius:8px;border:1px solid #BDB6A6;background:#fff;color:#2E4884}
+.modal .row .p{background:#2E4884;color:#fff;border-color:#2E4884}
+.er{color:#b42318;font-size:14px;min-height:18px}
+</style>
+</head>
+<body>
+<header class="topo"><div class="in"><a class="nome" href="/">Escola do Parlamento<small>aprovar peças</small></a><span class="sp"></span><a class="lnk" href="/aprovar/">Aprovações</a><a class="lnk" href="/mutirao/#aprovacoes">Mutirão</a></div></header>
+<main id="app"><div class="vazio">Carregando…</div></main>
+<script>
+/* Visualizador de aprovação das peças (20/11/2026).
+   Mostra as prévias leves das artes (Supabase Storage, bucket pecas-previas — exceção aprovada por responsável à regra
+   “o banco guarda só texto”) com Aprovar e Pedir ajustes, do mesmo jeito que o Mutirão: atualiza os aprovadores,
+   comenta, avisa na caixa de entrada e registra no histórico. Prévias são apagadas 30 dias depois da aprovação. */
+(function(){
+"use strict";
+var app = document.getElementById("app"), A = null, sb = null, ME = "", MK = [], P = {}, META = {}, NOMES = {};
+var BUCKET = "pecas-previas";
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function rid(){ return Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-5); }
+function agora(){ return new Date().toISOString(); }
+function dt(s){ if(!s) return ""; var d = new Date(s); return d.toLocaleDateString("pt-BR", {day:"2-digit", month:"2-digit"}) + " " + d.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"}); }
+function usuario(k){ k = String(k || ""); if(k.indexOf("u:") === 0) return k; if(k.indexOf("x:") === 0 && P[k.slice(2)]) return "u:" + P[k.slice(2)]; return null; }
+function meu(k){ return !!k && (MK.indexOf(k) >= 0 || usuario(k) === ME); }
+function nome(k){ if(!k) return "alguém"; if(NOMES[k]) return NOMES[k]; var u = usuario(k); return (u && NOMES[u]) || "alguém"; }
+function geral(L){ return L.some(function(x){ return x.status === "changes"; }) ? "changes" : (L.length && L.every(function(x){ return x.status === "approved"; }) ? "approved" : "pending"); }
+var ROT = {pending:"aguardando", approved:"aprovou", changes:"pediu ajustes"};
+var PAPEL = {pedido:"quem pediu", nuce:"coordenação do NUCE", diretoria:"diretoria"};
+
+function base(){
+  return Promise.all([
+    sb.from("mutirao_docs").select("data").eq("path", "meta/ep").maybeSingle(),
+    sb.from("mutirao_docs").select("id,data->>linkedUser,data->>name").eq("col", "people"),
+    sb.from("mutirao_profiles").select("id,name")
+  ]).then(function(r){
+    META = (r[0].data && r[0].data.data) || {};
+    (r[1].data || []).forEach(function(p){ if(p.linkedUser) P[p.id] = p.linkedUser; if(p.name) NOMES["x:" + p.id] = p.name; });
+    (r[2].data || []).forEach(function(p){ if(p.name) NOMES["u:" + p.id] = p.name; });
+    (META.equipe || []).forEach(function(p){ if(p.key && p.nome) NOMES[p.key] = p.nome; });
+    MK = [ME].concat(Object.keys(P).filter(function(id){ return "u:" + P[id] === ME; }).map(function(id){ return "x:" + id; }));
+  });
+}
+function assinadas(paths){ if(!paths.length) return Promise.resolve({});
+  return sb.storage.from(BUCKET).createSignedUrls(paths, 3600).then(function(r){ var o = {}; (r.data || []).forEach(function(x){ if(x.signedUrl) o[x.path] = x.signedUrl; }); return o; }).catch(function(){ return {}; }); }
+
+/* ---------- lista: o que espera você e o que você enviou ---------- */
+function lista(){
+  return sb.from("mutirao_docs").select("id,data").eq("col", "tasks").in("data->nuceApv->>status", ["pending", "changes"]).order("updated_at", {ascending:false}).limit(300).then(function(r){
+    if(r.error) throw r.error;
+    var T = (r.data || []).map(function(x){ var d = x.data || {}; d.id = x.id; return d; }).filter(function(t){ return !t.completed && (t.aprovadores || []).length; });
+    var minhas = T.filter(function(t){ var eu = t.aprovadores.filter(function(x){ return meu(x.key); })[0]; return eu && eu.status === "pending" && geral(t.aprovadores) === "pending"; });
+    var enviadas = T.filter(function(t){ return minhas.indexOf(t) < 0 && (meu((t.peca || {}).enviadaPor || t.createdBy) || meu(t.pedidoPor)); });
+    var paths = []; minhas.concat(enviadas).forEach(function(t){ if((t.previas || [])[0]) paths.push(t.previas[0].path); });
+    return assinadas(paths).then(function(U){
+      var card = function(t, urg){ var p = (t.previas || [])[0], u = p && U[p.path], ok = t.aprovadores.filter(function(x){ return x.status === "approved"; }).length, g = geral(t.aprovadores);
+        return '<a class="card' + (urg ? " urg" : "") + '" href="?t=' + encodeURIComponent(t.id) + '"><div class="th"' + (u ? ' style="background-image:url(\'' + u.replace(/'/g, "%27") + '\')"' : "") + ">" + (u ? "" : "sem prévia — abra para ver o link da pasta") + '</div><div class="tx"><b>' + esc(t.name || "Peça") + '</b><span class="sub">' + esc(nome((t.peca || {}).enviadaPor || t.createdBy)) + " · " + dt((t.nuceApv || {}).at || t.createdAt) + "</span><br>" +
+          (urg ? '<span class="chip w">espera você</span>' : g === "changes" ? '<span class="chip no">ajustes pedidos</span>' : "") + '<span class="chip">' + ok + " de " + t.aprovadores.length + " aprovaram</span></div></a>"; };
+      app.innerHTML = '<span class="rot">aprovações</span><h1>Peças para aprovar</h1><div class="sub">Toque numa peça para ver as artes, aprovar ou pedir ajustes.</div>' +
+        '<h2>Esperando sua decisão <span class="n">' + minhas.length + "</span></h2>" + (minhas.length ? '<div class="lista">' + minhas.map(function(t){ return card(t, true); }).join("") + "</div>" : '<div class="vazio">Nada esperando você.</div>') +
+        '<h2>Enviadas por você, aguardando <span class="n">' + enviadas.length + "</span></h2>" + (enviadas.length ? '<div class="lista">' + enviadas.map(function(t){ return card(t, false); }).join("") + "</div>" : '<div class="vazio">Nenhuma peça sua aguardando.</div>');
+    });
+  });
+}
+
+/* ---------- uma peça ---------- */
+var T = null;
+function detalhe(id){
+  return Promise.all([sb.from("mutirao_docs").select("id,data").eq("path", "tasks/" + id).maybeSingle(),
+      sb.from("mutirao_docs").select("data").eq("col", "comments").eq("data->>taskId", id).order("updated_at", {ascending:false}).limit(20)])
+    .then(function(r){ if(!r[0].data) { app.innerHTML = '<div class="vazio">Esta peça não existe mais (ou você não tem acesso).</div>'; return; }
+      T = r[0].data.data || {}; T.id = id; var cm = (r[1].data || []).map(function(x){ return x.data || {}; }).sort(function(a, b){ return String(b.at).localeCompare(String(a.at)); });
+      var par = T.parentId ? sb.from("mutirao_docs").select("data->>name").eq("path", "tasks/" + T.parentId).maybeSingle() : Promise.resolve({data:null});
+      return Promise.all([par, assinadas((T.previas || []).map(function(p){ return p.path; }))]).then(function(x){ desenha(x[0].data && x[0].data.name, x[1], cm); });
+    });
+}
+function desenha(ini, U, cm){
+  var t = T, L = t.aprovadores || [], g = geral(L), eu = L.filter(function(x){ return meu(x.key); })[0], pv = (t.previas || []).filter(function(p){ return U[p.path]; });
+  var formatos = []; pv.forEach(function(p){ if(formatos.indexOf(p.formato) < 0) formatos.push(p.formato); });
+  window.__fmts = formatos.slice(); var mudou = (t.peca || {}).ajustados || null;
+  var podeDecidir = eu && eu.status === "pending" && g === "pending" && !t.completed;
+  app.innerHTML = '<a href="/aprovar/" class="sub">← todas as aprovações</a><div class="cab"><div><span class="rot">' + esc(ini ? "iniciativa · " + ini : "peça do NUCE") + '</span><h1>' + esc(t.name || "Peça") + "</h1>" +
+      '<div class="sub">Enviada por ' + esc(nome((t.peca || {}).enviadaPor || t.createdBy)) + " em " + dt((t.peca || {}).enviadaEm || (t.nuceApv || {}).at || t.createdAt) + (t.due ? " · publicação em " + esc(String(t.due).split("-").reverse().join("/")) : "") + "</div></div></div>" +
+    (formatos.length > 1 ? '<div class="tabs">' + formatos.map(function(f, i){ return '<button type="button" data-f="' + esc(f) + '"' + (i ? "" : ' class="on"') + ">" + esc(f) + (mudou && mudou.indexOf(f) >= 0 ? ' <b style="color:#B8402F">· mudou</b>' : "") + "</button>"; }).join("") + "</div>" : "") +
+    (mudou && mudou.length ? '<div class="sub" style="margin:6px 0 0">Nesta versão mudou só: <b>' + esc(mudou.join(", ")) + '</b>. As outras artes são as mesmas da versão anterior.</div>' : "") +
+    (pv.length ? '<div class="palco" id="palco">' + pv.map(function(p, i){ return '<div class="sl" data-i="' + i + '" data-f="' + esc(p.formato) + '"><img src="' + esc(U[p.path]) + '" alt="' + esc(p.nome) + '" loading="' + (i < 2 ? "eager" : "lazy") + '"><span class="leg">' + esc(p.nome) + " · " + (i + 1) + " de " + pv.length + "</span></div>"; }).join("") + '</div><div class="pontos" id="pontos">' + pv.map(function(_, i){ return "<i" + (i ? "" : ' class="on"') + "></i>"; }).join("") + "</div>"
+      : '<div class="vazio" style="margin-top:14px">Esta peça não tem prévias no portal' + (t.nuceLink ? ': veja os arquivos na <a href="' + esc(t.nuceLink) + '" target="_blank" rel="noopener">pasta do SharePoint</a>.' : ".") + "</div>") +
+    '<div class="quem">' + L.map(function(x){ return "<span>" + esc(nome(x.key)) + ' <span class="sub">(' + esc(PAPEL[x.papel] || x.papel || "") + ')</span><span class="st ' + x.status + '">' + (ROT[x.status] || x.status) + "</span></span>"; }).join("") + "</div>" +
+    (g === "approved" ? '<div class="feito">Aprovada por todos. Pronta para publicar.</div>' : g === "changes" ? '<div class="feito" style="background:#fdecea;color:#b42318">Voltou para ajustes.</div>' : eu && eu.status !== "pending" ? '<div class="feito">Sua decisão foi registrada: ' + (ROT[eu.status] || eu.status) + ".</div>" : "") +
+    (t.notes ? '<h2>Observação de quem enviou</h2><div class="cmt">' + esc(t.notes) + "</div>" : "") +
+    (cm.length ? '<h2>Comentários</h2><div class="cmts">' + cm.slice(0, 8).map(function(c){ return '<div class="cmt">' + esc(String(c.text || "").replace(/@\{[^}]+\}/g, "@")) + "<small>" + esc(nome(c.by)) + " · " + dt(c.at) + "</small></div>"; }).join("") + "</div>" : "") +
+    '<div class="links"><a href="/mutirao/#tarefa-' + encodeURIComponent(t.id) + '">Abrir no Mutirão</a>' + (t.nuceLink ? '<a href="' + esc(t.nuceLink) + '" target="_blank" rel="noopener">Pasta no SharePoint (arquivos finais)</a>' : "") + "</div>" +
+    (podeDecidir ? '<div class="barra"><button type="button" class="b-aj" id="bAj">Pedir ajustes</button><button type="button" class="b-ok" id="bOk">Aprovar</button></div>' : "");
+  var palco = document.getElementById("palco"), pts = document.getElementById("pontos");
+  if(palco){
+    var marca = function(){ var i = Math.round(palco.scrollLeft / palco.clientWidth), sl = palco.children[i]; if(pts) Array.prototype.forEach.call(pts.children, function(p, j){ p.classList.toggle("on", j === i); });
+      if(sl) Array.prototype.forEach.call(app.querySelectorAll(".tabs button"), function(b){ b.classList.toggle("on", b.dataset.f === sl.dataset.f); }); };
+    palco.addEventListener("scroll", function(){ clearTimeout(palco._t); palco._t = setTimeout(marca, 80); });
+    palco.addEventListener("click", function(e){ var im = e.target.closest("img"); if(!im) return; var z = document.createElement("div"); z.className = "zoom"; z.innerHTML = '<img src="' + im.src + '" alt="">'; z.onclick = function(){ z.remove(); }; document.body.appendChild(z); });
+    Array.prototype.forEach.call(app.querySelectorAll(".tabs button"), function(b){ b.onclick = function(){ var sl = palco.querySelector('.sl[data-f="' + CSS.escape(b.dataset.f) + '"]'); if(sl) palco.scrollTo({left:sl.offsetLeft - palco.offsetLeft, behavior:"smooth"}); }; });
+  }
+  if(podeDecidir){
+    document.getElementById("bOk").onclick = function(){ decide(eu.key, "approved", null); };
+    document.getElementById("bAj").onclick = function(){ caixaAjuste().then(function(tx){ if(tx) decide(eu.key, "changes", tx); }); };
+  }
+}
+function caixaAjuste(){
+  return new Promise(function(fim){
+    var m = document.createElement("div"); m.className = "modal"; m.innerHTML = '<div class="bx" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt" style="margin-top:0">Pedir ajustes</h2><div class="sub" style="margin-bottom:8px">O que precisa mudar? O texto vira comentário na tarefa e vai no aviso para quem fez a peça.</div>' + ((window.__fmts || []).length > 1 ? '<div style="font-weight:600;font-size:14px;margin:4px 0">Quais artes precisam mudar? <span class="sub">as outras ficam como estão</span></div><div id="mfm" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">' + window.__fmts.map(function(f){ return '<label style="display:inline-flex;gap:5px;align-items:center;border:1px solid #ddd;border-radius:999px;padding:5px 10px;font-size:14px"><input type="checkbox" value="' + esc(f) + '"> ' + esc(f) + "</label>"; }).join("") + "</div>" : "") + '<textarea id="mtx" placeholder="Por exemplo: trocar a data para 12/12 e aumentar o logo da Câmara."></textarea><div class="er" id="mer"></div><div class="row"><button type="button" id="mc">Cancelar</button><button type="button" class="p" id="mo">Pedir ajustes</button></div></div>';
+    document.body.appendChild(m); var ta = m.querySelector("#mtx"); setTimeout(function(){ ta.focus(); }, 30);
+    var sai = function(v){ m.remove(); fim(v); };
+    m.querySelector("#mc").onclick = function(){ sai(null); }; m.onclick = function(e){ if(e.target === m) sai(null); };
+    m.querySelector("#mo").onclick = function(){ window.__ajF = Array.prototype.map.call(m.querySelectorAll("#mfm input:checked"), function(x){ return x.value; }); var v = ta.value.trim(); if(!v){ m.querySelector("#mer").textContent = "Escreva o que precisa mudar."; ta.focus(); return; } sai(v); };
+  });
+}
+function insere(col, data){ var id = rid(), t0 = agora(); return sb.from("mutirao_docs").insert({path:col + "/" + id, col:col, id:id, data:data, updated_at:t0, updated_by:A.user.id}); }
+function decide(k, v, ajuste){
+  var bts = app.querySelectorAll(".barra button"); Array.prototype.forEach.call(bts, function(b){ b.disabled = true; });
+  var at = agora(), t = T;
+  /* lê de novo, para não apagar a decisão de quem aprovou um instante antes */
+  sb.from("mutirao_docs").select("data").eq("path", "tasks/" + t.id).maybeSingle().then(function(r){
+    var d = (r.data && r.data.data) || t, L = (d.aprovadores || []).map(function(x){ return x.key === k ? Object.assign({}, x, {status:v, at:at, by:ME}) : x; }), g = geral(L);
+    return sb.rpc("mutirao_merge_doc", {p_path:"tasks/" + t.id, p_patch:Object.assign({aprovadores:L, nuceApv:{status:g, by:ME, at:at}}, v === "changes" ? {ultimoAjuste:{texto:ajuste || "", por:ME, at:at, formatos:(window.__ajF && window.__ajF.length) ? window.__ajF : null}} : {})}).then(function(rr){ if(rr.error) throw rr.error;
+      var ex = [], ok = L.filter(function(x){ return x.status === "approved"; }).length, falta = L.filter(function(x){ return x.status === "pending"; }).map(function(x){ return nome(x.key).split(" ")[0]; });
+      if(ajuste) ex.push(insere("comments", {taskId:t.id, by:ME, text:"Ajustes pedidos: " + ajuste, links:[], at:at}));
+      var remetente = (d.peca || {}).enviadaPor || d.createdBy, envolvidos = [remetente, d.pedidoPor, d.assigneeKey, META.nuceCoord].concat(d.followers || []);
+      var para = v === "changes" ? envolvidos.concat(L.map(function(x){ return x.key; })) : g === "approved" ? envolvidos : [remetente, d.pedidoPor];
+      var snip = v === "changes" ? String(ajuste).slice(0, 140) : g === "approved" ? "aprovada por todos, pronta para publicar" : ok + " de " + L.length + " aprovaram" + (falta.length ? "; falta " + falta.join(", ") : "");
+      var vistos = {}; para.forEach(function(x){ var u = usuario(x); if(!u || u === ME || vistos[u]) return; vistos[u] = 1;
+        ex.push(insere("inbox", {to:u, kind:v === "changes" ? "approval_changes" : "approval_approved", taskId:t.id, taskName:d.name, projectId:d.projectId || null, by:ME, at:at, read:false, archived:false, snippet:snip})); });
+      ex.push(insere("activity", {taskId:t.id, by:ME, at:at, text:(v === "changes" ? "pediu ajustes na peça (voltou para ajustes): " + String(ajuste).slice(0, 200) : g === "approved" ? "aprovou a peça (" + ok + " de " + L.length + "): aprovada por todos, pronta para publicar" : "aprovou a peça (" + ok + " de " + L.length + ")") + " — pelo visualizador do portal", changes:[]}));
+      return Promise.all(ex.map(function(p){ return p.then(function(){}, function(){}); }));
+    });
+  }).then(function(){ return detalhe(t.id); }).catch(function(e){ alert("Não consegui registrar: " + (e && e.message || e)); Array.prototype.forEach.call(bts, function(b){ b.disabled = false; }); });
+}
+/* limpeza: prévias de peças aprovadas há mais de 30 dias (uma vez por dia, por navegador) */
+function limpa(){
+  try{ var u = +localStorage.getItem("ep-previas-limpas") || 0; if(Date.now() - u < 864e5) return; localStorage.setItem("ep-previas-limpas", String(Date.now())); }catch(e){ return; }
+  var lim = new Date(Date.now() - 30 * 864e5).toISOString();
+  sb.from("mutirao_docs").select("id,data->previas,data->nuceApv").eq("col", "tasks").eq("data->nuceApv->>status", "approved").not("data->previas", "is", null).limit(200).then(function(r){
+    (r.data || []).filter(function(x){ return x.previas && x.previas.length && x.nuceApv && x.nuceApv.at < lim; }).forEach(function(x){
+      sb.storage.from(BUCKET).remove(x.previas.map(function(p){ return p.path; })).then(function(){ return sb.rpc("mutirao_merge_doc", {p_path:"tasks/" + x.id, p_patch:{previas:null, previasApagadas:agora()}}); }).catch(function(){}); }); }).catch(function(){});
+}
+function rota(){ var id = new URLSearchParams(location.search).get("t"); window.scrollTo(0, 0);
+  (id ? detalhe(id) : lista()).catch(function(e){ app.innerHTML = '<div class="vazio">Não consegui carregar: ' + esc(e && e.message || e) + "</div>"; }); }
+if(!window.EPAuth){ app.innerHTML = '<div class="vazio">Não foi possível carregar o login.</div>'; return; }
+EPAuth.pronto.then(function(x){ A = x; sb = A.sb; ME = "u:" + A.user.id; return base(); }).then(function(){ rota(); limpa(); });
+})();
+</script>
+</body>
+</html>

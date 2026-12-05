@@ -1,0 +1,21 @@
+# Referência da Escola do Parlamento. Não publica sozinho.
+# Cada escola liga o próprio site: workflow_dispatch, com os segredos do repositório
+# NETLIFY_AUTH_TOKEN e NETLIFY_SITE_ID. Não use o site de outra instituição.
+name: Publicar portal
+on:
+  workflow_dispatch:
+concurrency: publicar-portal
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Publicar (netlify deploy --prod)
+        working-directory: portal-ep/portal
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: npx --yes netlify-cli@latest deploy --prod --message "GitHub ${GITHUB_SHA::7}"

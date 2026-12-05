@@ -1,0 +1,30 @@
+# Operador de vídeos na ep-servidor: fica ligado e volta sozinho se cair ou se a máquina reiniciar.
+# Instalar:  sudo cp ep-operador.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now ep-operador
+# Ver:       systemctl status ep-operador   ·   journalctl -u ep-operador -f
+# Segredos ficam fora do repositório: ~/ep/erp-ep.env (Supabase) e ~/ep/operador.env (ElevenLabs), os dois com permissão 600.
+[Unit]
+Description=Operador de videos da Escola do Parlamento
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/ep/portal-ep/servicos/videos
+EnvironmentFile=/home/ubuntu/ep/erp-ep.env
+EnvironmentFile=-/home/ubuntu/ep/operador.env
+Environment=PATH=/home/ubuntu/ep/bin:/home/ubuntu/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+# modo enxuto (motores): voz provisória do rascunho (Piper, grátis) e Python da biblioteca com piper-tts
+Environment=PIPER_VOZ=/home/ubuntu/ep/voz/pt_BR-faber-medium.onnx
+Environment=EP_VIDEO_PY=/home/ubuntu/lemo-opuscar/.venv/bin/python
+# edição de vídeo gravado: brutos chegam pela página (ep-envios) nesta pasta; motor instalado por instalar-edicao.sh
+Environment=SHAREPOINT_VIDEOS=/home/ubuntu/ep/videos-brutos
+Environment=EDICAO_PY=/home/ubuntu/ep/edicao/.venv/bin/python
+Environment=EDICAO_DF_PY=/home/ubuntu/ep/edicao/.venv-df/bin/python
+Environment=PUBLICAR_SH=/home/ubuntu/ep/portal-ep/infra/ep-servidor/publicar.sh
+ExecStart=/usr/bin/python3 ferramentas/operador.py
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

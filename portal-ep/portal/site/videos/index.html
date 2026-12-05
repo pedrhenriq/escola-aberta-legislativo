@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vídeos · Serviços da Escola do Parlamento</title>
+<link rel="icon" href="/ep-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Source+Code+Pro:wght@400;500&display=swap">
+<style>
+:root{
+  --azul:#2E4884;--azul-2:#2E4884;--ouro:#C94A3B;--papel:#F6F0E4;
+  --fg:#1C2340;--muted:#5A6275;--line:#E2D9C6;--surface:#FFFDF8;--bg:#F6F0E4;--azul-soft:#DDE3F0;
+  --ok:#1F7A4D;--ok-soft:#E3F3EA;--warn:#8A5A12;--warn-soft:#F7ECD6;--bad:#B3261E;--bad-soft:#FBE7E5;--ai:#5B3FA6;--ai-soft:#EFEAFB;
+  --sans:'Source Sans 3','Segoe UI',Arial,sans-serif;--serif:'Bricolage Grotesque','Source Sans 3',sans-serif;--mono:'Source Code Pro',Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--azul-2)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--azul-2);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 24px 56px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:2px solid var(--azul)}
+.top img{height:56px;width:auto;display:block}
+.top nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.top nav a{padding:7px 12px;border-radius:7px;text-decoration:none;color:var(--muted);font-weight:600}
+.top nav a.on{background:var(--azul-soft);color:var(--azul)}
+.opchip{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;text-decoration:none}
+.dot{width:9px;height:9px;border-radius:50%;background:#aaa;display:inline-block}.dot.on{background:var(--ok)}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.6vw,36px);line-height:1.12;margin:26px 0 6px;color:var(--azul);text-wrap:balance}
+h2{font-family:var(--serif);font-weight:600;font-size:21px;margin:0;color:var(--azul)}
+h3{font-size:15px;margin:14px 0 6px}
+.lede{max-width:64ch;color:var(--muted);margin:0 0 18px}
+main{display:grid;gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.muted{color:var(--muted)}.small{font-size:14px}
+.pill{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.p-wait{background:var(--azul-soft);color:var(--azul)}.p-you{background:var(--warn-soft);color:var(--warn)}.p-ai{background:var(--ai-soft);color:var(--ai)}.p-ok{background:var(--ok-soft);color:var(--ok)}.p-bad{background:var(--bad-soft);color:var(--bad)}
+.btn{border:1px solid var(--line);background:var(--surface);padding:9px 15px;border-radius:8px;cursor:pointer;font:inherit;font-weight:700;color:var(--azul);text-decoration:none;display:inline-flex}
+.btn:hover{border-color:var(--azul-2)}
+.btn.pri{background:var(--azul);border-color:var(--azul);color:#fff}
+.btn:disabled{opacity:.5;cursor:wait}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--azul);border-radius:10px;padding:12px 14px}
+.stat b{font-family:var(--serif);font-size:28px;display:block;font-variant-numeric:tabular-nums;color:var(--azul)}
+.stat.you{border-left-color:var(--ouro)}.stat.ai{border-left-color:var(--ai)}.stat.ok{border-left-color:var(--ok)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted)}
+.linkrow{cursor:pointer}.linkrow:hover td{background:var(--azul-soft)}
+.prog{display:flex;gap:3px;min-width:130px}.prog i{flex:1;height:7px;border-radius:2px;background:var(--line)}
+.prog i.done{background:var(--ok)}.prog i.cur{background:var(--ouro)}.prog i.ai{background:var(--ai)}.prog i.bad{background:var(--bad)}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.layout{grid-template-columns:1fr}}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.steps li{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:7px;border-radius:8px;cursor:pointer}
+.steps li.sel{background:var(--azul-soft)}
+.steps .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;border:1.5px solid var(--line);color:var(--muted)}
+.steps li.done .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.steps li.you .n{border-color:var(--ouro);color:var(--warn);background:var(--warn-soft)}
+.steps li.ai .n{border-color:var(--ai);color:var(--ai);background:var(--ai-soft)}
+.steps li.bad .n{border-color:var(--bad);color:var(--bad);background:var(--bad-soft)}
+.steps .t{font-weight:700;font-size:15px}.steps .s{font-size:13px;color:var(--muted)}
+.who{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+label{font-weight:700;font-size:15px;display:block;margin-bottom:4px}
+.hint{font-size:13.5px;color:var(--muted);margin-top:3px}
+input[type=text],input[type=password],input[type=date],select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit}
+textarea{min-height:110px;resize:vertical}
+.form{display:grid;gap:18px}
+.styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.pick .style img{height:auto;aspect-ratio:9/16;object-fit:cover}
+.pick .style .bd{padding:8px 9px;gap:2px}
+.pick .style .cod{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.pick .style b{font-size:15px;line-height:1.2}
+.pickgrp{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 0 8px}
+.escolhido{margin-top:12px;border-left:3px solid var(--azul);background:var(--azul-soft);border-radius:0 8px 8px 0;padding:10px 14px;font-size:15px}
+.escolhido p{margin:4px 0}
+.chipnav{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.chipnav button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;color:var(--azul);cursor:pointer}
+.dna{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(200px,.6fr);gap:20px;background:#F6F0E4;border:1px solid var(--line);color:#2E4884;border-radius:12px;padding:20px;margin:6px 0}
+.dna h2{font-family:var(--sans);font-weight:800;font-size:24px;color:#2E4884}
+.dna .lead{font-family:var(--mono);font-size:13px;margin:2px 0 12px}
+.dna ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px 18px}
+.dna li{font-size:14.5px;color:#2b3550;border-top:1px solid #d9cfbd;padding-top:7px}
+.dna li b{display:block;font-family:var(--mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:#2E4884;margin-bottom:2px}
+.sw{display:flex;gap:6px;margin:4px 0 14px;flex-wrap:wrap}.sw span{flex:1;min-width:90px;height:46px;border-radius:4px;font-family:var(--mono);font-size:11px;display:flex;align-items:flex-end;padding:5px;color:#fff}
+.dna .end img{width:100%;max-width:240px;display:block;border-radius:6px}
+.dna .end p{font-family:var(--mono);font-size:12px;margin:6px 0 0}
+.mix{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:14px;scroll-margin-top:16px}
+.mixhead{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
+.mixhead .no{font-family:var(--mono);color:var(--ouro);font-size:14px;font-weight:500}
+.mixhead h2{font-size:26px}
+.mixhead .tag{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.mixhead .btn{margin-left:auto}
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.formula .ing{display:flex;gap:10px;align-items:center;background:var(--papel);border:1px solid var(--line);border-radius:8px;padding:6px 12px 6px 6px;flex:1 1 260px;max-width:380px;min-width:0}
+.formula .ing img{width:88px;flex:none;aspect-ratio:16/9;object-fit:cover;border-radius:4px;background:#ddd}
+.formula .ing div{min-width:0}
+.formula .ing b{display:block;font-size:15px;color:var(--azul)}.formula .ing span{font-size:13.5px;color:var(--muted);line-height:1.35;display:block}
+.formula .op{font-family:var(--serif);font-size:22px;color:var(--ouro)}
+.mixbody{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(0,2fr);gap:24px;align-items:start}
+.mixbody p{margin:0 0 10px;font-size:15.5px;line-height:1.55}
+.mixbody .lbl{font-family:var(--mono);font-size:12px;color:var(--ouro);text-transform:uppercase;letter-spacing:.08em;display:block;margin-top:12px;font-weight:500}
+.board{display:grid;grid-template-columns:repeat(3,minmax(140px,1fr));gap:12px;overflow-x:auto}
+.board figure{margin:0;min-width:0}
+.board img{width:100%;aspect-ratio:9/16;display:block;border-radius:6px;background:#1c1e2b;object-fit:contain}
+.board figcaption{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.35}
+.boldhead{border:1.5px solid var(--ouro);border-radius:12px;padding:20px;background:var(--surface);margin-top:12px}
+.boldhead h2{color:#8A5A12;font-size:28px;margin-bottom:6px}
+.boldhead p{margin:0 0 8px;max-width:70ch}.boldhead ul{margin:0;padding-left:20px;color:var(--muted)}
+@media (max-width:900px){.mixbody,.dna{grid-template-columns:1fr}.mixhead .btn{margin-left:0}}
+.avisolink{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.style{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);display:grid;text-align:left;padding:0;cursor:pointer;font:inherit;color:inherit}
+.style.sel{border-color:var(--azul);box-shadow:0 0 0 3px var(--azul-soft)}
+.style img{width:100%;height:170px;object-fit:cover;display:block}
+.style .bd{padding:10px 12px;display:grid;gap:4px}
+.lines{display:grid;gap:6px}
+.line .mini{border:1px solid var(--line);background:var(--surface);border-radius:6px;width:30px;height:30px;cursor:pointer;color:var(--muted);font:inherit;font-weight:700;line-height:1}
+.line .mini:hover{border-color:var(--azul-2);color:var(--azul)}
+.line .acts{display:flex;gap:4px;align-items:center}
+.line.mudou input{background:var(--warn-soft);border-color:#E3C9A8}
+tr.mudou textarea{background:var(--warn-soft);border-color:#E3C9A8}
+.edits{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 0;font-size:14.5px}
+.perg{display:grid;gap:10px;margin:6px 0 4px;padding:0;list-style:none}
+.perg li{background:var(--papel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.perg textarea{min-height:52px;margin-top:6px;background:#fff}
+.voltar{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 16px}
+.voltar summary{font-weight:700;color:var(--azul);cursor:pointer}
+.voltar p{margin:8px 0;font-size:15px;max-width:75ch}
+.decide{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:8px}
+.line{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center}
+.line .k{font-family:var(--mono);color:var(--muted);font-size:12px}
+.line input{font-family:inherit}
+.tag{font-family:var(--mono);font-size:13px;padding:0 4px;border-radius:4px;background:var(--ai-soft);color:var(--ai)}.tag.bad{background:var(--bad-soft);color:var(--bad)}
+.note{border-left:3px solid var(--azul-2);padding:8px 12px;background:var(--azul-soft);border-radius:0 8px 8px 0;font-size:15px}
+.note.bad{border-left-color:var(--bad);background:var(--bad-soft)}
+.pre{font-family:var(--mono);font-size:13px;white-space:pre-wrap;background:var(--papel);border:1px solid var(--line);border-radius:8px;padding:10px;max-height:260px;overflow:auto}
+.media{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:16px}@media (max-width:600px){.media{grid-template-columns:1fr}}
+video,img.prova{max-width:100%;border-radius:8px;background:#111}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--fg);color:#fff;padding:10px 16px;border-radius:8px;font-size:15px;z-index:20;max-width:90vw}
+.hidden{display:none!important}
+.parc{display:grid;grid-template-columns:1fr minmax(0,200px) minmax(0,200px) auto;gap:8px;align-items:center}
+.parc .arq{display:grid;gap:2px;font-size:13px;color:var(--muted)}
+.tlgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+@media (max-width:600px){.tlgrid{grid-template-columns:1fr}}
+.tlgrid label{font-size:14px}
+.fundos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+@media (max-width:600px){.fundos{grid-template-columns:1fr}}
+.fundo{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:var(--surface)}
+.fundo:has(input:checked){border-color:var(--azul);box-shadow:0 0 0 2px var(--azul) inset}
+.fundo input{margin-top:4px}
+.fundo b{font-size:15px}.fundo span.d{grid-column:2;font-size:13px;color:var(--muted)}
+.fundo .amostra{grid-column:2;height:30px;border-radius:6px;display:flex;align-items:center;gap:6px;padding:0 8px;font:700 11px/1 sans-serif;letter-spacing:.04em}
+@media (max-width:600px){.parc{grid-template-columns:1fr}}
+footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+
+/* tintas da Escola (20/11/2026) */
+body::before{content:"";display:block;height:6px;background:linear-gradient(90deg,#2E4884 0 60%,#EE6052 60% 88%,#F7BE28 88% 100%)}
+</style>
+<!-- login único do portal -->
+<script src="/mutirao/vendor/supabase.js"></script>
+<script src="/mutirao/config.js"></script>
+<script src="/ep-auth.js"></script>
+<script src="/ep-pecas.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/" aria-label="Serviços da Escola do Parlamento — início"><img src="/ep-logo.svg" alt="Escola do Parlamento · Câmara Municipal de São Paulo"></a>
+  <nav aria-label="Vídeos" id="nav" class="hidden">
+    <a href="#pedidos" data-v="pedidos">Pedidos</a>
+    <a href="#novo" data-v="novo">Novo pedido</a>
+    <a href="#estilos" data-v="estilos">Estilos</a>
+    <a class="opchip" href="#pedidos" title="O operador é o computador que faz os vídeos"><span class="dot" id="opdot"></span><span id="optxt">operador…</span></a>
+    <a href="guia/">Guia de uso</a>
+    <a href="#sair" data-v="sair">Sair</a>
+  </nav>
+</header>
+<main id="app"><p class="muted">Carregando…</p></main>
+<footer>Serviço de vídeos da Escola do Parlamento · versão 0.2 (teste) · animação e edição de vídeo gravado</footer>
+</div>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<script src="config.js"></script>
+<script src="estilos.js"></script>
+<script>
+const CFG = window.VIDEOS_CONFIG;
+// login único (30/11/2026): a sessão do Mutirão (ep-auth.js) fala com o banco; não há mais código de acesso.
+let sb = null;
+const ETAPAS = [
+ {id:"pedido",  nome:"Pedido",            quem:"estagiário"},
+ {id:"logos",   nome:"Logos de parceiros",quem:"operador, sem IA", aprova:"Aprovar os logos"},
+ {id:"roteiro", nome:"Roteiro e fatos",   quem:"IA", ia:true, aprova:"Aprovar fatos e locução"},
+ {id:"direcao", nome:"Direção de voz",    quem:"IA", ia:true, aprova:"Aprovar a direção de voz"},
+ {id:"voz",     nome:"Voz",               quem:"operador · ElevenLabs", aprova:"Aprovar a voz"},
+ {id:"imagem",  nome:"Imagem",            quem:"IA", ia:true},
+ {id:"previa",  nome:"Prévia",            quem:"operador, sem IA", aprova:"Aprovar e fazer a versão final"},
+ {id:"final",   nome:"Versão final",      quem:"operador, sem IA"},
+ {id:"entregue",nome:"Entregue",          quem:""},
+];
+const IDX = Object.fromEntries(ETAPAS.map((e,i)=>[e.id,i]));
+// edição de vídeo gravado (pedidos com fluxo "edicao"): outras etapas
+const ETAPAS_ED = [
+ {id:"pedido",  nome:"Pedido",            quem:"estagiário"},
+ {id:"arquivos",nome:"Arquivos e som",    quem:"operador, sem IA", aprova:"Aprovar e montar o roteiro"},
+ {id:"montagem",nome:"Roteiro de edição", quem:"IA", ia:true, aprova:"Aprovar o roteiro de edição"},
+ {id:"previa",  nome:"Prévia",            quem:"operador, sem IA", aprova:"Aprovar e fazer a versão final"},
+ {id:"final",   nome:"Versão final",      quem:"operador, sem IA"},
+ {id:"entregue",nome:"Entregue",          quem:""},
+];
+const IDX_ED = Object.fromEntries(ETAPAS_ED.map((e,i)=>[e.id,i]));
+const ED = p=>p && p.fluxo==="edicao";
+// modo enxuto (estilos com motor pronto, 04/12/2026): a IA escreve só as cenas; rascunho barato; voz e 1080p só no fim
+const ETAPAS_MO = [
+ {id:"pedido",  nome:"Pedido",            quem:"estagiário"},
+ {id:"logos",   nome:"Logos de parceiros",quem:"operador, sem IA", aprova:"Aprovar os logos"},
+ {id:"roteiro", nome:"Roteiro por cenas", quem:"IA", ia:true, aprova:"Aprovar o roteiro e fazer o rascunho"},
+ {id:"previa",  nome:"Rascunho",          quem:"operador, sem IA · ajuste: IA só nas cenas citadas", aprova:"Aprovar o rascunho e gerar a voz"},
+ {id:"voz",     nome:"Voz",               quem:"operador · ElevenLabs", aprova:"Aprovar a voz e fazer a versão final"},
+ {id:"final",   nome:"Versão final",      quem:"operador, sem IA"},
+ {id:"entregue",nome:"Entregue",          quem:""},
+];
+const IDX_MO = Object.fromEntries(ETAPAS_MO.map((e,i)=>[e.id,i]));
+const MO = p=>p && p.fluxo==="motor";
+const TEMPO_MO = {roteiro:"A IA está escrevendo o roteiro por cenas e conferindo os fatos (3 a 8 minutos).",
+  previa:"O operador está montando o rascunho (menos de 1 minuto; com ajuste da IA, 2 a 4 minutos).",
+  voz:"O operador está gerando a voz na ElevenLabs, só das cenas novas ou mudadas, e um rascunho com ela (1 a 3 minutos).",
+  final:"O operador está fazendo a versão final em 1080×1920 (3 a 8 minutos)."};
+const ET = p=>ED(p)?ETAPAS_ED:MO(p)?ETAPAS_MO:ETAPAS, IX = p=>ED(p)?IDX_ED:MO(p)?IDX_MO:IDX;
+const TEMPO_IA = {arquivos:"O operador está tratando o som, transcrevendo e achando os rostos (5 a 15 minutos por vídeo).",
+  montagem:"A IA está montando o roteiro de edição e conferindo os quadros (10 a 25 minutos).",
+  previa:"O operador está montando a prévia (3 a 10 minutos).", final:"O operador está fazendo a versão final em 1080×1920 (5 a 15 minutos)."};
+let PASTAS = null;
+const TAGS_OK = ["measured","lower, thoughtful","quiet, measured narration","quietly curious","gradually building energy","short pause","long pause","brief pause","thoughtful","warmly","curious","impressed","dramatically","surprised","sad","excited","delighted","softening, reflective","low, steady voice, restrained urgency","voice rising into firm resolve","warm, conversational tone, faint amusement","inhales deeply"];
+
+let LOGADO = false, NOME = "", DADOS = {pedidos:[], operador:null}, VER = {}, RASCUNHO = {};
+
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s ?? "").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.remove("hidden");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.add("hidden"),3500)}
+const EST = window.VIDEOS_ESTILOS || {painel:null, estilos:CFG.estilos};
+const ESTILOS = EST.estilos;
+const estilo = s=>ESTILOS.find(e=>e.slug===s) || {nome:s, duracao_s:{min:15,max:150,recomendada:40}};
+const VISIVEIS = ESTILOS.filter(e=>!e.fundido_em);   // estilos fundidos (20/11/2026) aparecem como variante do estilo principal
+const nomeEstilo = slug=>{ const e=estilo(slug); if(!e.fundido_em) { const p=ESTILOS.find(x=>(x.variantes||[]).some(v=>v.slug===slug)); const v=p&&(p.variantes||[]).find(v=>v.slug===slug); return p&&v?`${p.nome} · ${v.nome}`:e.nome; } const p=estilo(e.fundido_em), v=(p.variantes||[]).find(v=>v.slug===slug); return v?`${p.nome} · ${v.nome}`:e.nome; };
+let PRESEL = null;
+const dataBR = d=>d ? new Date(d).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}) : "";
+
+async function rpc(fn, args){
+  const {data, error} = await sb.rpc(fn, Object.assign({codigo: ""}, args||{}));
+  if (error) { if (/codigo invalido/.test(error.message)) throw new Error("Sua conta não está na lista da equipe."); throw new Error(error.message); }
+  return data;
+}
+async function carregar(){
+  if (!LOGADO) return;
+  try { DADOS = await rpc("video_listar"); render(); }
+  catch(e){ toast("Não consegui atualizar: " + e.message); }
+}
+function sair(){ LOGADO=false; if(window.EPAuth) EPAuth.sair(); }
+
+function situacao(p){
+  const e = ET(p)[IX(p)[p.etapa]] || {nome:p.etapa};
+  if ((p.conteudo||{}).trocar_logos && ["fila","rodando"].includes(p.estado)) return [p.estado==="rodando"?"Operador: preparando o logo novo":"Na fila: logo novo","p-wait"];
+  if (p.autorizacao==="recusado") return ["Não autorizado","p-bad"];
+  if (p.autorizacao==="pendente" && p.estado!=="enviando") return ["Aguardando autorização no Mutirão","p-wait"];
+  if (p.estado==="feito" || p.etapa==="entregue") return ["Entregue","p-ok"];
+  if (p.estado==="aprovar") return ["Aprovar: "+e.nome.toLowerCase(),"p-you"];
+  if (p.estado==="rodando") return [(e.ia?"IA trabalhando: ":"Operador: ")+e.nome.toLowerCase(),"p-ai"];
+  if (p.estado==="ajuste") return ["Ajuste na fila: "+e.nome.toLowerCase(),"p-ai"];
+  if (p.estado==="erro") return ["Erro em "+e.nome.toLowerCase(),"p-bad"];
+  if (p.estado==="enviando") return ["Enviando arquivos","p-wait"];
+  return ["Na fila: "+e.nome.toLowerCase(),"p-wait"];
+}
+function prog(p){const k=IX(p)[p.etapa], fim=p.etapa==="entregue";
+  return `<div class="prog">${ET(p).map((e,i)=>`<i class="${i<k||fim?"done":i===k?(p.estado==="aprovar"?"cur":p.estado==="erro"?"bad":"ai"):""}"></i>`).join("")}</div>`}
+function operadorOnline(){const o=DADOS.operador; return o && (Date.now()-new Date(o.visto_em).getTime() < 3*60*1000)}
+
+/* ------------------------------------------------ telas */
+function telaEntrar(){
+  return `<h1>Vídeos da Escola</h1><p class="lede">Entrando com o login do Mutirão…</p>`;
+}
+function telaPedidos(){
+  const ps = DADOS.pedidos || [], c={you:0,ai:0,fila:0,ok:0};
+  ps.forEach(p=>{const k=situacao(p)[1]; if(k==="p-you"||k==="p-bad")c.you++; else if(k==="p-ai")c.ai++; else if(k==="p-ok")c.ok++; else c.fila++});
+  return `<div class="row between"><h1>Pedidos de vídeo</h1><a class="btn pri" href="#novo">Novo pedido</a></div>
+  <div class="stats"><div class="stat you"><b>${c.you}</b>esperando alguém da equipe</div><div class="stat ai"><b>${c.ai}</b>com a IA ou o operador</div><div class="stat"><b>${c.fila}</b>na fila</div><div class="stat ok"><b>${c.ok}</b>entregues</div></div>
+  ${operadorOnline()?"":`<div class="note bad">O computador que faz os vídeos está desligado ou sem internet agora. Os pedidos ficam guardados e andam quando ele voltar.</div>`}
+  <div class="card tbl">${ps.length?`<table><thead><tr><th>Pedido</th><th>Situação</th><th>Etapas</th><th>Enviado</th></tr></thead><tbody>
+   ${ps.map(p=>{const [t,k]=situacao(p);return `<tr class="linkrow" tabindex="0" data-go="p-${p.id}"><td><b>${esc(p.titulo)}</b><div class="small muted">${esc(nomeEstilo(p.estilo))} · ${esc(p.solicitante||"")}</div></td><td><span class="pill ${k}">${t}</span></td><td>${prog(p)}</td><td class="small">${dataBR(p.criado_em)}</td></tr>`}).join("")}
+  </tbody></table>`:`<p class="muted">Nenhum pedido ainda. <a href="#novo">Faça o primeiro.</a></p>`}</div>`;
+}
+function cardPick(e, sel){
+  return `<button type="button" class="style ${sel?"sel":""}" data-estilo="${e.slug}" aria-pressed="${sel}"><img src="${e.miniatura}" alt="">
+   <div class="bd">${e.codigo_painel?`<span class="cod">${esc(e.codigo_painel)}</span>`:""}<b>${esc(e.nome)}</b>${e.maturidade==="testado"?`<span class="small" style="color:var(--ok);font-weight:700">já usado em vídeo</span>`:`<span class="small muted">novo</span>`}</div></button>`;
+}
+function variantesHTML(e, escolhida){
+  if(!(e.variantes||[]).length) return "";
+  const v0 = escolhida || e.variantes[0].slug;
+  return `<div class="variantes" style="margin:8px 0"><b>Variante:</b> ${e.variantes.map(v=>`<button type="button" class="btn ${v.slug===v0?"pri":""}" data-variante="${esc(v.slug)}" aria-pressed="${v.slug===v0}" style="margin:4px 6px 0 0">${esc(v.nome)}</button>`).join("")}
+    <div class="small" style="margin-top:6px">${esc((e.variantes.find(v=>v.slug===v0)||{}).descricao||"")}</div></div>`;
+}
+function detalheEstilo(e){
+  return variantesHTML(e) + `<b>${esc(e.nome)}</b>${e.codigo_painel?` <span class="small muted">· ${esc(e.codigo_painel)}</span>`:""}<p>${esc(e.essencia||e.descricao_curta||"")}</p>${e.uso?`<p><b>Para quê:</b> ${esc(e.uso)}</p>`:""}${e.roteiro?`<p><b>Atenção:</b> ${esc(e.roteiro)}</p>`:""}${e.maturidade==="testado"?"":`<p class="small muted">Estilo novo: ainda não rendeu um vídeo. Conte com uma rodada de ajuste a mais na prévia.</p>`}<p class="small"><a href="#estilos" data-ver-estilo="${e.slug}">Ver este estilo completo</a></p>`;
+}
+function telaNovo(){
+  const es = VISIVEIS.filter(e=>!(e.fluxo||[]).includes("edicao") || (e.fluxo||[]).includes("animacao")), e0 = estilo(PRESEL || es[0].slug); PRESEL = null;
+  const grupo = (t, lista)=> lista.length ? `<div class="pickgrp">${t}</div><div class="pick">${lista.map(e=>cardPick(e, e.slug===e0.slug)).join("")}</div>` : "";
+  return `<h1>Novo pedido de vídeo</h1><p class="lede">O pedido entra na fila. Você acompanha e aprova cada etapa na página do pedido. A IA só usa o que estiver no briefing e nos anexos.</p>${escolhaTipo("novo")}
+  <form class="card form" id="fnovo" novalidate>
+   <div><label>1. Estilo</label><div class="hint">Toque num estilo para ver a descrição. A página <a href="#estilos">Estilos</a> mostra cada um com os quadros de exemplo.</div>
+    ${grupo("Família Escola do Parlamento", es.filter(e=>e.familia==="escola"))}${grupo("Fora da caixa", es.filter(e=>e.familia==="ousada"))}${grupo("Outros", es.filter(e=>!e.familia))}
+    <div class="escolhido" id="fdet">${detalheEstilo(e0)}</div></div>
+   <div class="grid2"><div><label for="ftit">2. Título do pedido</label><input type="text" id="ftit" placeholder="ex.: Chamada da aula aberta sobre orçamento"></div>
+    <div><label for="ftipo">Tipo</label><select id="ftipo"><option>Divulgação de evento</option><option>Explicação de lei ou regra</option><option>Fato histórico</option><option>Balanço de atividade</option></select></div></div>
+   <div class="hint" style="margin-top:-6px">Convite curto, de até 15 segundos? Use o <a href="/designer-ep/">cartaz animado do Designer EP</a>: o vídeo sai na hora, a partir da própria arte, sem fila.</div>
+   <div><label for="fdur">3. Duração: <span id="fdurv">${e0.duracao_s.recomendada}</span> s</label><input type="range" id="fdur" min="${e0.duracao_s.min}" max="${e0.duracao_s.max}" value="${e0.duracao_s.recomendada}" step="5" style="width:100%"><div class="hint" id="fdurh">De ${e0.duracao_s.min} a ${e0.duracao_s.max} s neste estilo. Recomendado: ${e0.duracao_s.recomendada} s.</div></div>
+   <div><label for="fbri">4. Briefing</label><textarea id="fbri" placeholder="O que o vídeo precisa dizer, para quem, e qual é a chamada final (inscrição, data, link)."></textarea><div class="hint">Datas, horários e locais só entram se estiverem num anexo (convite, post) ou numa página oficial.</div></div>
+   <div><label for="fdes">Arte de referência (opcional)</label><textarea id="fdes" style="min-height:60px" placeholder="No Designer EP, abra a peça e use “Copiar a arte para um pedido de vídeo”; cole aqui."></textarea><div class="hint">Com a arte, o vídeo usa as cores e as fontes da peça; o estilo escolhido continua dando o movimento e a textura.</div></div>
+   <div><label for="ffon">5. Fontes oficiais (links, um por linha)</label><textarea id="ffon" style="min-height:70px" placeholder="https://www.saopaulo.sp.leg.br/..."></textarea>
+    <div class="row" style="margin-top:8px"><input type="file" id="fanex" multiple aria-label="Anexos: convite, post, PDF"><span class="hint">convite, post, PDF da lei (até 20 MB cada)</span></div></div>
+   <div><label>6. Parceiros na assinatura final</label><div class="hint">Um por linha, com o logo se tiver (PNG, JPG, PDF ou EPS). Se o parceiro tiver uma versão do logo para fundo escuro (letras brancas), mande também: ela é usada sobre o azul. O operador tira o fundo branco e confere a legibilidade; alguém da equipe aprova antes do vídeo.</div>
+    <div id="fparc" class="lines" style="margin-top:8px"></div><div><button type="button" class="btn" id="addparc" style="margin-top:8px">Adicionar parceiro</button></div></div>
+   <div><label>7. Fundo da régua de logos (assinatura final)</label><div class="hint">Define quais versões entram: as da Câmara e da Escola e a de cada parceiro. Se o parceiro só tem o logo para fundo claro, escolha fundo claro, ou mande também a versão para fundo escuro.</div>${escolhaFundo("ffundo","estilo")}</div>
+   <div><label>8. Logo da Prefeitura de São Paulo</label><div class="hint">Só quando for uma decisão da equipe (por exemplo, em parceria com uma secretaria municipal). Por padrão, não entra.</div>${escolhaPref("fpref","nao")}</div>
+   <div class="grid2"><div><label for="fpra">Prazo desejado</label><input type="date" id="fpra"></div><div><label for="fquem">Seu nome</label><input type="text" id="fquem" value="${esc(NOME)}"></div></div>
+   <div class="row"><button class="btn pri" type="submit" id="fenv">Enviar pedido</button><span class="small muted" id="fstatus"></span></div>
+  </form>`;
+}
+const FUNDOS = [
+  {v:"estilo", t:"O estilo decide", d:"a IA escolhe o fundo em que os logos ficam mais legíveis", a:"padding:0;overflow:hidden;border:1px solid #ddd", h:`<span style="flex:1;align-self:stretch;display:flex;align-items:center;justify-content:center;background:#F6F0E4;color:#2E4884">CLARO</span><span style="flex:1;align-self:stretch;display:flex;align-items:center;justify-content:center;background:#2E4884;color:#fff">OU ESCURO</span>`},
+  {v:"claro", t:"Fundo claro", d:"logos coloridos da Câmara e da Escola; versão para fundo claro dos parceiros", a:"background:#F6F0E4;color:#2E4884;border:1px solid #ddd"},
+  {v:"escuro", t:"Fundo escuro", d:"logos em branco da Câmara e da Escola; versão para fundo escuro dos parceiros", a:"background:#2E4884;color:#fff"}];
+const NOME_FUNDO = {estilo:"o estilo decide", claro:"claro", escuro:"escuro"};
+function escolhaFundo(nome, atual){ return `<div class="fundos" role="radiogroup">${FUNDOS.map(f=>`<label class="fundo"><input type="radio" name="${nome}" value="${f.v}"${f.v===(atual||"estilo")?" checked":""}><b>${f.t}</b><span class="d">${f.d}</span><span class="amostra" style="${f.a}">${f.h||"CÂMARA · ESCOLA · PARCEIRO"}</span></label>`).join("")}</div>`; }
+const PREF = [
+  {v:"nao", t:"Não incluir", d:"padrão: a Prefeitura não aparece"},
+  {v:"junto", t:"Incluir junto com os parceiros", d:"o logo da Prefeitura entra na linha de cima, ao lado dos parceiros"},
+  {v:"no_lugar", t:"Só a Prefeitura", d:"no lugar das secretarias parceiras: elas não aparecem na assinatura (a voz e a tela ainda podem citá-las)"}];
+const NOME_PREF = {nao:"não incluir", junto:"junto com os parceiros", no_lugar:"só a Prefeitura, no lugar das secretarias"};
+function escolhaPref(nome, atual){ return `<div class="fundos" role="radiogroup">${PREF.map(f=>`<label class="fundo"><input type="radio" name="${nome}" value="${f.v}"${f.v===(atual||"nao")?" checked":""}><b>${f.t}</b><span class="d">${f.d}</span></label>`).join("")}</div>`; }
+const ACEITA_LOGO = "image/png,image/jpeg,image/webp,.pdf,.eps,.ai";
+function linhaParceiro(){return `<div class="parc"><input type="text" placeholder="nome do parceiro, como deve aparecer" aria-label="nome do parceiro"><label class="arq">logo (fundo claro)<input type="file" accept="${ACEITA_LOGO}" data-logo="claro" aria-label="logo do parceiro para fundo claro"></label><label class="arq">versão para fundo escuro (opcional)<input type="file" accept="${ACEITA_LOGO}" data-logo="escuro" aria-label="logo do parceiro para fundo escuro"></label><button type="button" class="btn" data-rmparc>Remover</button></div>`}
+function cardMix(e){
+  const ing = (e.formula||[]).map((f,k)=>{
+    const img = f.slug==="riso-dossie" ? estilo("riso-dossie").miniatura : `estilos/lemo/${f.slug}.webp`;
+    return `${k?'<span class="op" aria-hidden="true">+</span>':""}<div class="ing"><img src="${img}" alt=""${f.slug==="riso-dossie"?' style="object-fit:contain;background:#2E4884"':""}><div><b>${esc(f.nome)}</b><span>${esc(f.papel)}</span></div></div>`}).join("");
+  const vars = (e.variantes||[]).length ? `<div class="small" style="margin:6px 0 0"><b>Variantes:</b> ${e.variantes.map(v=>`<b>${esc(v.nome)}</b> (${esc(v.descricao)})`).join(" · ")}</div>` : "";
+  return `<article class="mix" id="estilo-${e.slug}">
+   <div class="mixhead">${e.codigo_painel?`<span class="no">${esc(e.codigo_painel)}</span>`:""}<h2>${esc(e.nome)}</h2>${e.status_painel?`<span class="tag">${esc(e.status_painel)}</span>`:""}
+    ${e.maturidade==="testado"?`<span class="pill p-ok">já usado em vídeo</span>`:`<span class="pill p-wait">novo · ainda sem vídeo</span>`}
+    <a class="btn" href="#novo" data-usar="${e.slug}">Pedir vídeo neste estilo</a></div>
+   ${ing?`<div class="formula">${ing}</div>`:""}
+   <div class="mixbody"><div><p>${esc(e.variantes?e.descricao_curta:(e.essencia||e.descricao_curta||""))}</p>${vars}
+     <span class="lbl">Para quê</span><p>${esc(e.uso||(e.bom_para||[]).join(", "))}</p>
+     ${e.dna?`<span class="lbl">${esc(e.lbl||"O que mantém o DNA")}</span><p>${esc(e.dna)}</p>`:""}
+     ${e.roteiro?`<span class="lbl">Roteiro</span><p>${esc(e.roteiro)}</p>`:""}
+     <span class="lbl">Duração</span><p>${e.duracao_s.min} a ${e.duracao_s.max} s · recomendado ${e.duracao_s.recomendada} s · vertical 9:16</p></div>
+    <div class="board">${(e.frames&&e.frames.length?e.frames:[{img:e.miniatura,legenda:""}]).map(fr=>`<figure><img loading="lazy" src="${fr.img}" alt="${esc(fr.legenda)}"><figcaption>${esc(fr.legenda)}</figcaption></figure>`).join("")}</div></div>
+  </article>`;
+}
+function telaEstilos(){
+  const P = EST.painel, fam = VISIVEIS.filter(e=>e.familia==="escola"), ous = VISIVEIS.filter(e=>e.familia==="ousada"), out = VISIVEIS.filter(e=>!e.familia);
+  if (!P) return `<h1>Estilos</h1><div style="display:grid;gap:16px">${ESTILOS.map(cardMix).join("")}</div>`;
+  return `<h1>Estilos</h1><p class="lede">${esc(P.intro)}</p>
+  <div class="chipnav"><button type="button" data-rolar="grupo-escola">Família Escola do Parlamento · ${fam.length}</button><button type="button" data-rolar="grupo-ousadas">Fora da caixa · ${ous.length}</button></div>
+  <section class="dna" aria-label="${esc(P.dna_titulo)}"><div><h2>${esc(P.dna_titulo)}</h2><p class="lead">${esc(P.dna_lead)}</p>
+    <div class="sw">${P.paleta.map(([c,n])=>`<span style="background:${c};${c==="#F6F0E4"?"color:#2E4884;border:1px solid #d9cfbd":c==="#F7BE28"?"color:#2E4884":""}">${c} ${n}</span>`).join("")}</div>
+    <ol>${P.dna.map(([t,d])=>`<li><b>${esc(t)}</b>${esc(d)}</li>`).join("")}</ol></div>
+   <div class="end"><img src="${P.assinatura.img}" alt="Assinatura final"><p>${esc(P.assinatura.legenda)}</p></div></section>
+  <div id="grupo-escola" style="display:grid;gap:16px;scroll-margin-top:16px">${fam.map(cardMix).join("")}</div>
+  <section class="boldhead" id="grupo-ousadas" style="scroll-margin-top:16px"><h2>${esc(P.ousadas_titulo)}</h2><p>${esc(P.ousadas_texto)}</p><ul>${P.dna_min.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>
+  <div style="display:grid;gap:16px">${ous.map(cardMix).join("")}${out.map(cardMix).join("")}</div>`;
+}
+function telaPedido(id){
+  const p = (DADOS.pedidos||[]).find(x=>x.id===id); if(!p) return `<p>Pedido não encontrado. <a href="#pedidos">Voltar</a></p>`;
+  const k = IX(p)[p.etapa], sel = VER[id] ?? k, [t,cls] = situacao(p);
+  return `<div><a href="#pedidos" class="small">← Pedidos</a></div>
+  <div class="row between"><div><h1>${esc(p.titulo)}</h1><div class="small muted">${esc(nomeEstilo(p.estilo))} · ${p.duracao} s · ${esc(p.solicitante||"")} · ${p.ajustes} ajuste(s)</div></div><span class="pill ${cls}">${t}</span></div>
+  ${avisoLinks(p)}
+  ${voltarBox(p)}
+  ${logosBox(p)}
+  <div class="layout"><div class="card"><ol class="steps">${ET(p).map((e,i)=>{
+     const c = i<k||p.etapa==="entregue"?"done":i===k?(p.estado==="aprovar"?"you":p.estado==="erro"?"bad":"ai"):"";
+     const pulada = e.id==="logos" && !(p.parceiros||[]).length;
+     const s = pulada?"sem parceiros":i<k?"feito":i===k?situacao(p)[0]:e.quem;
+     return `<li class="${c} ${i===sel?"sel":""}" data-ver="${i}" tabindex="0"><span class="n">${i<k||p.etapa==="entregue"?"✓":i+1}</span><span><span class="t">${e.nome}</span><br><span class="s">${esc(s)}</span></span></li>`}).join("")}</ol></div>
+   <div style="display:grid;gap:16px;min-width:0">${painel(p,sel)}
+    <div class="card"><h2>Histórico</h2><div class="tbl"><table style="margin-top:6px"><tbody>${(p.historico||[]).slice().reverse().map(h=>`<tr><td class="small" style="white-space:nowrap">${esc(h.em)}</td><td><span class="who">${esc(h.quem)}</span></td><td class="small">${esc(h.texto)}</td></tr>`).join("")}</tbody></table></div></div>
+   </div></div>`;
+}
+function voltarBox(p){
+  if (ED(p)){
+    if (!["previa","final","entregue"].includes(p.etapa) || p.estado==="rodando") return "";
+    return `<details class="voltar" data-voltarbox${RASCUNHO[p.id+":voltar"]?" open":""}><summary>Mudar o roteiro de edição ou refazer o som</summary>
+     <p><b>Reabrir o roteiro de edição:</b> para trocar trechos, a ordem, os textos das animações ou os cartões. Você aprova de novo e a prévia é refeita.</p>
+     <p><b>Refazer arquivos e som:</b> quando o som ficou ruim ou a pasta mudou (vídeo novo, vídeo trocado). O operador trata o som e transcreve de novo; depois o roteiro de edição é refeito.</p>
+     <div class="row"><button type="button" class="btn" data-voltar="montagem">Reabrir o roteiro de edição</button><button type="button" class="btn" data-voltar="arquivos">Refazer arquivos e som</button></div></details>`;
+  }
+  if (MO(p)){
+    if (!["previa","voz","final","entregue"].includes(p.etapa) || p.estado==="rodando") return "";
+    const depoisVoz = ["voz","final","entregue"].includes(p.etapa);
+    return `<details class="voltar" data-voltarbox${RASCUNHO[p.id+":voltar"]?" open":""}><summary>Mudar o roteiro${depoisVoz?" ou voltar ao rascunho":""}</summary>
+     <p><b>Reabrir o roteiro:</b> para mudar informações, a ordem ou as cenas, com a IA. Você aprova de novo e o rascunho é refeito.</p>
+     ${depoisVoz?`<p><b>Voltar ao rascunho:</b> para ajustar cenas com o rascunho barato. A voz da ElevenLabs só é gerada de novo para as cenas que mudarem.</p>`:""}
+     <div class="row"><button type="button" class="btn" data-voltar="roteiro">Reabrir o roteiro</button>${depoisVoz?`<button type="button" class="btn" data-voltar="previa">Voltar ao rascunho</button>`:""}</div></details>`;
+  }
+  if (!["voz","imagem","previa","final","entregue"].includes(p.etapa) || p.estado==="rodando") return "";
+  const c = p.conteudo||{};
+  return `<details class="voltar" data-voltarbox${RASCUNHO[p.id+":voltar"]?" open":""}><summary>Mudar o texto, a direção de voz ou refazer o vídeo</summary>
+   <p><b>Reabrir o roteiro:</b> para mudar uma informação, uma frase ou a ordem. Você edita as linhas (ou pede revisão à IA) e aprova de novo; depois a direção de voz, a voz e o vídeo são refeitos.</p>
+   <p><b>Reabrir a direção de voz:</b> para mudar uma palavra, a pronúncia ou o jeito de falar sem mexer no resto do roteiro. Depois a voz e o vídeo são refeitos.</p>
+   <p class="small muted">Se o vídeo já tinha sido desenhado, ele é ajustado à nova voz (de 10 a 40 minutos). A versão anterior continua no computador do operador.</p>
+   ${["previa","final","entregue"].includes(p.etapa)&&c.voz?`<p><b>Refazer o vídeo do zero:</b> quando o desenho ficou ruim (dessincronizado, feio, confuso) e é melhor começar de novo do que corrigir. Mantém o roteiro e a voz aprovados; a IA desenha tudo outra vez (20 a 40 minutos). A versão anterior fica guardada no computador do operador.</p>`:""}
+   <div class="row">${c.locucao?`<button type="button" class="btn" data-voltar="roteiro">Reabrir o roteiro</button>`:""}${c.direcao?`<button type="button" class="btn" data-voltar="direcao">Reabrir a direção de voz</button>`:""}${["previa","final","entregue"].includes(p.etapa)&&c.voz?`<button type="button" class="btn" data-voltar="imagem">Refazer o vídeo do zero</button>`:""}</div></details>`;
+}
+function logosBox(p){
+  if (ED(p) || ["rodando","enviando"].includes(p.estado)) return "";
+  const ps = p.parceiros||[], depois = ["previa","final","entregue"].includes(p.etapa);
+  const quando = p.etapa==="logos" ? "O operador prepara os logos de novo e você aprova a prova, como antes."
+    : MO(p) && ["previa","voz","final","entregue"].includes(p.etapa) ? "O operador prepara o logo e refaz o rascunho com ele (sem IA, cerca de 1 minuto)."
+    : depois ? "O operador prepara o logo e a IA troca só os logos no vídeo (de 10 a 30 minutos). Depois sai uma prévia nova para aprovar; o resto do vídeo não muda."
+    : "O operador prepara o logo agora, e o vídeo, quando for desenhado, já usa o arquivo novo.";
+  return `<details class="voltar" data-logosbox${RASCUNHO[p.id+":logos"]?" open":""}><summary>Logos e fundo da assinatura final (inclui a Prefeitura)</summary>
+   <h3 style="margin:10px 0 0">Fundo da régua de logos</h3>
+   <p class="small muted" style="margin:4px 0">Hoje: <b>${NOME_FUNDO[(p.conteudo||{}).assinatura_fundo||"estilo"]}</b>. ${depois?"Se mudar agora, a IA refaz só a assinatura (10 a 30 minutos) e sai uma prévia nova.":"O vídeo vai seguir esta escolha."}</p>
+   ${escolhaFundo("tlfundo",(p.conteudo||{}).assinatura_fundo)}
+   <div class="row" style="margin-top:8px"><button type="button" class="btn" id="tlsalvafundo">Salvar o fundo</button></div>
+   <h3 style="margin:16px 0 0">Logo da Prefeitura de São Paulo</h3>
+   <p class="small muted" style="margin:4px 0">Hoje: <b>${NOME_PREF[(p.conteudo||{}).prefeitura||"nao"]}</b>. Só entra por decisão da equipe. ${depois?"Se mudar agora, a IA refaz só a assinatura e sai uma prévia nova.":"O vídeo vai seguir esta escolha."}</p>
+   ${escolhaPref("tlpref",(p.conteudo||{}).prefeitura)}
+   <div class="row" style="margin-top:8px"><button type="button" class="btn" id="tlsalvapref">Salvar</button></div>
+   <h3 style="margin:16px 0 0">Trocar ou acrescentar logo de parceiro</h3>
+   <p>Use quando o logo aprovado não ficou bom (fundo branco sobre o azul, baixa resolução, versão errada) ou quando faltou um parceiro. Se o parceiro tiver uma versão para fundo escuro, com letras brancas, mande também: ela entra sobre o azul, sem caixa branca atrás.</p>
+   <p class="small muted">${quando} O arquivo anterior fica guardado no computador do operador.</p>
+   <div class="tlgrid"><div><label for="tlparc">Parceiro</label><select id="tlparc">${ps.map(x=>`<option>${esc(x.nome)}</option>`).join("")}<option value="">Outro parceiro (escrever o nome)…</option></select>
+     <input type="text" id="tlnovo" placeholder="nome do parceiro, como deve aparecer" style="margin-top:6px${ps.length?";display:none":""}" aria-label="nome do novo parceiro"></div><div></div>
+    <div><label for="tlclaro">Logo para fundo claro</label><input type="file" id="tlclaro" accept="${ACEITA_LOGO}"><div class="small muted">letras escuras ou coloridas</div></div>
+    <div><label for="tlescuro">Logo para fundo escuro</label><input type="file" id="tlescuro" accept="${ACEITA_LOGO}"><div class="small muted">letras brancas; é a que aparece sobre o azul</div></div></div>
+   <div class="row"><button type="button" class="btn pri" id="tlenviar">Enviar logo</button><span class="small muted" id="tlstatus"></span></div></details>`;
+}
+function linksOff(p){ const l=(p.conteudo||{}).links; return !!(l && l.ok===false); }
+function avisoLinks(p){
+  const l=(p.conteudo||{}).links; if(!l) return "";
+  if (l.ok!==false){
+    const ate=new Date(l.expira_em).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+    return `<div class="note${p.etapa==="entregue"?" bad":""}">${p.etapa==="entregue"?"<b>Baixe o vídeo final agora.</b> ":""}Os arquivos deste pedido ficam no servidor até <b>${ate}</b> (24 horas depois da última atualização) e depois saem de lá para não ocupar espaço. Uma cópia continua no computador do operador.</div>`;
+  }
+  return `<div class="note avisolink"><span>${p.republicar?"Pedido enviado: o operador publica os arquivos de novo em até 1 minuto, se estiver ligado.":"Os arquivos deste pedido saíram do servidor depois de 24 horas. Eles continuam guardados no computador do operador."}</span>${p.republicar?"":`<button class="btn pri" data-acao="links">Gerar os links de novo</button>`}</div>`;
+}
+const FORA = `<p class="muted">Arquivo retirado do servidor. Use “Gerar os links de novo”, no alto da página.</p>`;
+function editorLinhas(p, campo, orig, atual, aguarda, pintar){
+  const attr = campo==="locucao" ? "data-loc" : "data-dir";
+  if (!aguarda) return `<div class="lines">${atual.map((l,j)=>`<div class="line"><span class="k">${String(j+1).padStart(2,"0")}</span><span>${pintar?pinta(l):esc(l)}</span><span class="small muted">${campo==="locucao"?l.length:""}</span></div>`).join("")}</div>`;
+  const n = nEdicoes(orig, atual);
+  return `<div class="lines">${atual.map((l,j)=>`<div class="line ${orig[j]===l?"":"mudou"}" style="grid-template-columns:30px 1fr auto"><span class="k">${String(j+1).padStart(2,"0")}</span>
+    <input type="text" value="${esc(l)}" ${attr}="${j}" aria-label="linha ${j+1}"${orig[j]!==l&&orig[j]!==undefined?` title="Antes: ${esc(orig[j])}"`:""}>
+    <span class="acts">${campo==="locucao"?`<span class="small" data-cnt style="min-width:24px;text-align:right;color:${l.length>45?"var(--bad)":"var(--muted)"}">${l.length}</span>`:""}<button type="button" class="mini" data-linha="+" data-campo="${campo}" data-i="${j}" title="Inserir linha abaixo" aria-label="Inserir linha abaixo da ${j+1}">+</button><button type="button" class="mini" data-linha="-" data-campo="${campo}" data-i="${j}" title="Apagar esta linha" aria-label="Apagar a linha ${j+1}">×</button></span></div>`).join("")}</div>
+   <div class="edits" id="edits-${campo}">${n?`<span class="pill p-you">${n} linha(s) editada(s)</span><button type="button" class="btn" data-desfazer="${campo}">Desfazer minhas edições</button>`:`<span class="small muted">Para mudar uma frase, edite direto na linha. As linhas que você mudar ficam em amarelo.</span>`}</div>`;
+}
+function nEdicoes(a, b){ let n=Math.abs(a.length-b.length); for(let i=0;i<Math.min(a.length,b.length);i++) if(a[i]!==b[i]) n++; return n; }
+function rascunho(id, campo, p){ return RASCUNHO[id+":"+campo] || null; }
+function respostas(id){ return RASCUNHO[id+":resp"] || {}; }
+function decisao(p, rotulo){
+  if (p.etapa==="voz"){
+    return `<div class="decide"><div class="row"><button class="btn pri" data-acao="aprovar">Aprovar a voz</button><span class="small muted">Quando a voz estiver boa. O vídeo é desenhado a partir dela.</span></div>
+     <div class="row"><button class="btn" data-acao="ajuste">Gerar a voz de novo com as minhas edições</button><span class="small muted">Edite as linhas acima (texto ou etiquetas) e clique aqui. Usa créditos da ElevenLabs.</span></div></div>`;
+  }
+  if (p.etapa==="roteiro" || p.etapa==="direcao"){
+    const campo = p.etapa==="roteiro" ? "locucao" : "direcao";
+    const ed = !!RASCUNHO[p.id+":"+campo] && nEdicoes(p.conteudo[campo]||[], RASCUNHO[p.id+":"+campo])>0;
+    return `<div class="decide"><div class="row"><button class="btn pri" data-acao="aprovar">${ed?"Aprovar com as minhas edições":rotulo}</button><span class="small muted">Use quando estiver bom do jeito que está na tela, com ou sem as suas edições.</span></div>
+     <label for="ajtxt" style="margin-top:8px">Pedir revisão à IA</label>
+     <textarea id="ajtxt" placeholder="Opcional. O que mais a IA deve mudar? Ex.: deixe a abertura mais curta; troque a ordem das linhas 5 e 6.">${esc(RASCUNHO[p.id+":obs"]||"")}</textarea>
+     <div class="row"><button class="btn" data-acao="ajuste">Enviar para a IA revisar</button><span class="small muted">A IA recebe automaticamente as linhas que você editou e as respostas às perguntas, e mantém as suas edições.</span></div></div>`;
+  }
+  return `<div style="margin-top:16px;display:grid;gap:8px"><label for="ajtxt">Pedir ajuste (opcional)</label><textarea id="ajtxt" placeholder="Diga o que mudar e onde. Ex.: na linha 4, trocar 'documentário' por 'filme'. Na prévia, diga o segundo."></textarea>
+   <div class="row"><button class="btn pri" data-acao="aprovar">${rotulo}</button><button class="btn" data-acao="ajuste">Enviar pedido de ajuste</button></div>
+   <div class="hint">Cada ajuste nas etapas com IA roda o agente de novo (alguns minutos).</div></div>`;
+}
+function painel(p, i){
+  const e = ET(p)[i], k = IX(p)[p.etapa], atual = i===k, c = p.conteudo||{}, aguarda = atual && p.estado==="aprovar";
+  const cab = `<div class="row between"><h2>${i+1}. ${e.nome}</h2><span class="who">${e.quem}</span></div>`;
+  if (i>k && p.etapa!=="entregue") return `<div class="card">${cab}<p class="muted">Ainda não chegou nesta etapa.</p></div>`;
+  if (atual && ["fila","ajuste","enviando"].includes(p.estado)) return `<div class="card">${cab}<div class="note" style="margin-top:10px">Na fila do operador${p.estado==="ajuste"?", com o pedido de ajuste":""}. ${operadorOnline()?"Ele pega em até 1 minuto.":"O operador está desligado; o pedido anda quando ele voltar."}</div></div>`;
+  if (atual && p.estado==="rodando" && MO(p) && TEMPO_MO[e.id]) return `<div class="card">${cab}<p>${TEMPO_MO[e.id]} Esta página se atualiza sozinha.</p></div>`;
+  if (atual && p.estado==="rodando" && ED(p)) return `<div class="card">${cab}<p>${TEMPO_IA[e.id]||"O operador está rodando esta etapa."} Esta página se atualiza sozinha.</p></div>`;
+  if (atual && p.estado==="rodando") return `<div class="card">${cab}<p>${e.ia?"A IA está trabalhando nesta etapa. Roteiro leva uns 5 a 10 minutos; imagem, 20 a 40.":"O operador está rodando esta etapa."} Esta página se atualiza sozinha.</p></div>`;
+  let corpo = "";
+  if (atual && p.estado==="erro"){
+    const ult = (p.historico||[]).slice().reverse().find(h=>/^Erro/.test(h.texto));
+    corpo += `<div class="note bad" style="margin-top:10px">${esc(ult?ult.texto:"Erro nesta etapa.")}</div><div class="row" style="margin-top:10px"><button class="btn pri" data-acao="tentar">Tentar de novo</button></div>`;
+  }
+  if (ED(p)) return painelEdicao(p, e, i, k, atual, aguarda, c, cab, corpo);
+  if (MO(p) && ["roteiro","previa","voz"].includes(e.id)) return painelMotor(p, e, i, k, atual, aguarda, c, cab, corpo);
+  if (e.id==="pedido") corpo = `<p>${esc(p.briefing)}</p>${p.fontes?`<h3>Fontes</h3><div class="pre">${esc(p.fontes)}</div>`:""}<p class="small muted">Anexos: ${(p.anexos||[]).map(a=>esc(a.nome)).join(", ")||"nenhum"} · Parceiros: ${(p.parceiros||[]).map(a=>esc(a.nome)).join(", ")||"nenhum"}</p>`;
+  if (e.id==="logos"){ if(!(p.parceiros||[]).length) corpo="<p class='muted'>Sem parceiros: etapa pulada.</p>"; else corpo += `${c.prova_logos?`<img class="prova" src="${esc(c.prova_logos)}" alt="prova dos logos sobre papel claro e mesa azul">`:""}
+     <div class="row" style="margin-top:10px">${(c.logos||[]).map(l=>`<span class="pill ${l.status==="usar"?"p-ok":l.status==="usar pequeno"?"p-you":"p-bad"}">${esc(l.nome)}: ${esc(l.status)}${l.arquivo_fundo_escuro?" · com versão para fundo escuro":""}</span>`).join("")}</div>
+     <p class="small muted">Fundo da assinatura: <b>${NOME_FUNDO[c.assinatura_fundo||"estilo"]}</b>. Prefeitura: <b>${NOME_PREF[c.prefeitura||"nao"]}</b>. Na prova, à esquerda o logo sobre o papel claro e à direita sobre o azul. Para trocar um logo ou mandar a versão para fundo escuro, ou mudar o fundo, use “Logos e fundo da assinatura final”, no alto da página, em qualquer etapa.</p>
+     ${c.relatorio_logos?`<h3>Relatório</h3><div class="pre">${esc(c.relatorio_logos)}</div>`:""}`; }
+  if (e.id==="roteiro" && c.facts){
+    const loc = RASCUNHO[p.id+":locucao"] || c.locucao || [], rs = respostas(p.id);
+    corpo += `<h3>Fatos</h3><div class="tbl"><table><thead><tr><th>Afirmação</th><th>Status</th><th>Fonte</th></tr></thead><tbody>${c.facts.map(f=>`<tr><td>${esc(f[0])}</td><td><span class="pill ${f[1]==="ok"?"p-ok":f[1]==="warn"?"p-you":"p-bad"}">${f[1]==="ok"?"conferido":f[1]==="warn"?"só no convite":"sem fonte"}</span></td><td class="small">${linkar(f[2])}</td></tr>`).join("")}</tbody></table></div>
+     ${(c.perguntas||[]).length?`<h3>Perguntas da IA</h3>${aguarda?`<p class="small muted" style="margin:0">Responda só as que quiser. As respostas vão para a IA quando você pedir revisão.</p>`:""}<ol class="perg">${c.perguntas.map((q,j)=>`<li>${esc(q)}${aguarda?`<textarea data-resp="${j}" aria-label="Resposta à pergunta ${j+1}" placeholder="Sua resposta (opcional)">${esc(rs[j]||"")}</textarea>`:""}</li>`).join("")}</ol>`:""}
+     <h3>Locução</h3>${editorLinhas(p,"locucao",c.locucao||[],loc,aguarda,false)}
+     <p class="small muted">Para a voz pronunciar diferente do que aparece na legenda, use "texto || fala". Ex.: <code>OSCs || ó-ésse-cês</code>.</p>
+     ${c.arq_treatment?`<p class="small"><a href="${esc(c.arq_treatment)}" target="_blank" rel="noopener">Ver o tratamento (cena por cena)</a></p>`:""}`; }
+  if (e.id==="direcao" && c.direcao){
+    const d = RASCUNHO[p.id+":direcao"] || c.direcao;
+    corpo += `<p class="small">Etiquetas em <span class="tag">roxo</span> são reconhecidas pelo Eleven v4. Em <span class="tag bad">vermelho</span>, não são, e a voz poderia lê-las em voz alta. "texto || fala" quer dizer: na tela aparece o texto, a voz lê a fala.</p>
+     ${editorLinhas(p,"direcao",c.direcao,d,aguarda,true)}
+     <p class="small" id="dirinfo">${infoTags(d)}</p>${c.notas_voz?`<h3>Notas da direção</h3><div class="pre">${esc(c.notas_voz)}</div>`:""}`; }
+  if (linksOff(p) && ["logos","voz","imagem","previa","final","entregue"].includes(e.id) && i<=k){ return `<div class="card">${cab}${FORA}${aguarda && e.aprova ? decisao(p, e.aprova) : ""}</div>`; }
+  if (e.id==="voz" && c.voz) corpo += `<audio controls src="${esc(c.voz)}" style="width:100%;margin-top:10px"></audio><p class="small muted">${(c.voz_fim_s||0).toFixed(1)} s de fala</p>${(c.voz_avisos||[]).length?`<div class="note bad">${c.voz_avisos.map(esc).join("<br>")}</div>`:""}
+    ${aguarda && c.direcao ? `<h3>Texto da voz</h3><p class="small muted" style="margin:0 0 6px">Para corrigir uma informação ou uma palavra, edite a linha aqui e gere a voz de novo. O que está antes de "||" é a legenda; o que vem depois é o que a voz fala. As etiquetas entre colchetes mudam o jeito de falar.</p>${editorLinhas(p,"direcao",c.direcao,RASCUNHO[p.id+":direcao"]||c.direcao,true,true)}<p class="small" id="dirinfo">${infoTags(RASCUNHO[p.id+":direcao"]||c.direcao)}</p>` : ""}`;
+  if (e.id==="imagem") corpo += (c.quadros||[]).length?`<div class="row" style="margin-top:10px">${c.quadros.map(q=>`<img src="${esc(q)}" alt="quadro de controle" style="width:110px;border-radius:6px">`).join("")}</div>`:`<p class="muted">Feito. A prévia vem logo em seguida.</p>`;
+  if (e.id==="previa" && c.previa) corpo += `<div class="media" style="margin-top:10px"><video controls playsinline src="${esc(c.previa)}"></video><div><p style="margin-top:0">Assista com som. A voz e a legenda batem? Os logos estão legíveis e sem fundo branco? Algum dado que não estava no roteiro aprovado?</p><p class="small muted">Prévia em resolução reduzida. A versão final sai em 1080×1920.</p></div></div>`;
+  if (e.id==="final" || e.id==="entregue"){ const f=c.final||{}; corpo += Object.keys(f).length?`<div class="tbl"><table><tbody>${Object.entries(f).map(([n,u])=>`<tr><td>${esc(n)}</td><td><a class="btn" href="${esc(u)}" target="_blank" rel="noopener" download>Baixar</a></td></tr>`).join("")}</tbody></table></div>${epBotoes(p)}${c.conferencia?`<h3>Conferência automática</h3><div class="pre">${esc(c.conferencia)}</div>`:""}`:(atual?"":"<p class='muted'>Feito.</p>"); }
+  if (!corpo) corpo = i<k ? `<p class="muted">Feito.</p>` : "";
+  return `<div class="card">${cab}${corpo}${aguarda && e.aprova ? decisao(p, e.aprova) : ""}</div>`;
+}
+/* ------------------------------------------------ modo enxuto (motor) */
+function tabelaCenas(p, c, aguarda){
+  const cenas = c.cenas||[], f = RASCUNHO[p.id+":falas"] || cenas.map(x=>x.fala);
+  const n = cenas.filter((x,j)=>(f[j]??x.fala)!==x.fala).length;
+  return `<div class="tbl"><table><thead><tr><th>Cena</th><th>O que aparece</th><th>Fala (locução e legenda)</th></tr></thead><tbody>${cenas.map((x,j)=>`<tr class="${(f[j]??x.fala)!==x.fala?"mudou":""}"><td class="small" style="white-space:nowrap"><b>${x.n}</b> · ${esc(x.tipo)}</td><td class="small">${esc(x.mostra)}</td>
+    <td>${aguarda?`<textarea data-fala="${j}" aria-label="fala da cena ${x.n}" style="min-height:52px">${esc(f[j]??x.fala)}</textarea>`:esc(x.fala)}${x.fala_tts?`<div class="small muted">voz: ${esc(x.fala_tts)}</div>`:""}</td></tr>`).join("")}</tbody></table></div>
+   ${aguarda?`<div class="edits" id="edits-falas">${n?`<span class="pill p-you">${n} fala(s) editada(s)</span><button type="button" class="btn" data-desfazer="falas">Desfazer minhas edições</button>`:`<span class="small muted">Para mudar uma frase, edite direto na cena. Isso não usa IA.</span>`}</div>`:""}`;
+}
+function decisaoMotor(p, e){
+  const ed = nFalas(p)>0, voz = p.etapa==="voz";
+  return `<div class="decide"><div class="row"><button class="btn pri" data-acao="aprovar">${ed?"Aprovar com as minhas edições":e.aprova}</button><span class="small muted">${p.etapa==="previa"?"A voz da ElevenLabs só é gerada depois desta aprovação.":voz?"A versão final em 1080×1920 só sai depois desta aprovação.":"Com ou sem as suas edições nas falas."}</span></div>
+   <label for="ajtxt" style="margin-top:8px">${p.etapa==="roteiro"?"Pedir revisão à IA":"Pedir ajuste em cenas"}</label>
+   <textarea id="ajtxt" placeholder="${p.etapa==="roteiro"?"Opcional. Ex.: junte as cenas 3 e 4; troque o dado da cena 5 pelo de 2024.":voz?"Ex.: cena 2: a voz deve falar 'pê-ésse-dê'; cena 4: mais calma.":"Cite a cena (o número aparece no alto do rascunho). Ex.: cena 4: troque o título por 'Quem vota'; cena 6: tire."}">${esc(RASCUNHO[p.id+":obs"]||"")}</textarea>
+   <div class="row"><button class="btn" data-acao="ajuste">${ed&&!(RASCUNHO[p.id+":obs"]||"").trim()?"Refazer com as minhas edições":"Enviar o ajuste"}</button><span class="small muted">${p.etapa==="roteiro"?"A IA recebe as falas que você editou e as respostas às perguntas.":"Falas editadas entram direto, sem IA. O texto vai para a IA, que mexe só nas cenas citadas; o rascunho é refeito em seguida."}${voz?" Só as cenas que mudarem usam créditos da ElevenLabs.":""}</span></div></div>`;
+}
+function nFalas(p){ const f=RASCUNHO[p.id+":falas"]; if(!f) return 0; return ((p.conteudo||{}).cenas||[]).filter((x,j)=>f[j]!==undefined && f[j].trim()!==x.fala).length; }
+function painelMotor(p, e, i, k, atual, aguarda, c, cab, corpo){
+  const rs = respostas(p.id);
+  if (e.id==="roteiro" && c.cenas){
+    corpo += `<p class="small muted" style="margin-top:8px">${c.cenas.length} cenas · cerca de ${c.duracao_estimada||"?"} s. O motor do estilo desenha cada cena; a assinatura com os logos entra sozinha no fim.</p>
+     ${tabelaCenas(p,c,aguarda)}
+     ${(c.facts||[]).length?`<h3>Fatos</h3><div class="tbl"><table><thead><tr><th>Afirmação</th><th>Status</th><th>Fonte</th></tr></thead><tbody>${c.facts.map(f=>`<tr><td>${esc(f[0])}</td><td><span class="pill ${f[1]==="ok"?"p-ok":f[1]==="warn"?"p-you":"p-bad"}">${f[1]==="ok"?"conferido":f[1]==="warn"?"só no convite":"sem fonte"}</span></td><td class="small">${linkar(f[2])}</td></tr>`).join("")}</tbody></table></div>`:""}
+     ${(c.perguntas||[]).length?`<h3>Perguntas da IA</h3><ol class="perg">${c.perguntas.map((q,j)=>`<li>${esc(q)}${aguarda?`<textarea data-resp="${j}" aria-label="Resposta à pergunta ${j+1}" placeholder="Sua resposta (opcional)">${esc(rs[j]||"")}</textarea>`:""}</li>`).join("")}</ol>`:""}`;
+  }
+  if (linksOff(p) && ["previa","voz"].includes(e.id) && i<=k) return `<div class="card">${cab}${FORA}${aguarda ? decisaoMotor(p, e) : ""}</div>`;
+  if (e.id==="previa" && c.previa){
+    corpo += `<div class="media" style="margin-top:10px"><video controls playsinline src="${esc(c.previa)}"></video><div><p style="margin-top:0">Rascunho em baixa resolução, com uma voz provisória (grátis) e o número da cena e o tempo no alto. Confira o desenho, a ordem, os textos e o ritmo.</p><p class="small muted">A voz da ElevenLabs e a versão em 1080×1920 vêm depois, só com o rascunho aprovado.</p>${c.folha?`<img src="${esc(c.folha)}" alt="quadros do rascunho" style="width:100%;border-radius:6px">`:""}</div></div>
+     ${(c.perguntas||[]).length?`<div class="note" style="margin-top:10px"><b>Da IA:</b><br>${c.perguntas.map(esc).join("<br>")}</div>`:""}
+     <h3>Cenas</h3>${tabelaCenas(p,c,aguarda)}`;
+  }
+  if (e.id==="voz" && c.previa_voz){
+    corpo += `<div class="media" style="margin-top:10px"><video controls playsinline src="${esc(c.previa_voz)}"></video><div><p style="margin-top:0">Rascunho com a voz da ElevenLabs. Ouça a pronúncia, o tom e o ritmo de cada cena.</p><p class="small muted">${esc((c.voz_info||[]).join(" "))}</p></div></div>
+     <h3>Cenas</h3>${tabelaCenas(p,c,aguarda)}`;
+  }
+  if (!corpo) corpo = i<k ? `<p class="muted">Feito.</p>` : "";
+  return `<div class="card">${cab}${corpo}${aguarda ? decisaoMotor(p, e) : ""}</div>`;
+}
+/* ------------------------------------------------ edição de vídeo gravado */
+const ATEN = [{v:"12",t:"Leve",d:"tira pouco ruído; a voz fica mais natural"},{v:"18",t:"Equilíbrio",d:"padrão: ruído bem menor sem deformar as palavras"},
+  {v:"30",t:"Forte",d:"para lugares muito barulhentos; pode deixar a voz metálica"},{v:"0",t:"Total",d:"o fundo some; algumas palavras podem embolar"}];
+function painelEdicao(p, e, i, k, atual, aguarda, c, cab, corpo){
+  const ed = c.edicao||{};
+  if (e.id==="pedido") corpo = `<p>${esc(p.briefing)}</p><p class="small"><b>Pasta dos vídeos:</b> ${esc((p.pasta||{}).nome||"—")}${(p.pasta||{}).link?` · <a href="${esc(p.pasta.link)}" target="_blank" rel="noopener">abrir</a>`:""}<br>
+    <b>Quem fala:</b> ${(ed.pessoas||[]).map(x=>esc(x.nome+(x.cargo?" · "+x.cargo:""))).join("; ")||"—"}<br><b>Quem entrevista:</b> ${esc(ed.entrevistador||"—")}<br><b>Evento:</b> ${esc(ed.evento||"—")}<br>
+    <b>Logos no fim:</b> ${esc((ed.logos||["Escola do Parlamento"]).join(", "))}</p>`;
+  if (e.id==="arquivos" && (c.takes||[]).length){
+    const esc0 = RASCUNHO[p.id+":escolha"] || Object.assign({take:c.recomendado, lado:(c.takes.find(t=>t.take===c.recomendado)||{}).lado_entrevistado, atenuacao:c.atenuacao||"18"}, c.escolha||{});
+    RASCUNHO[p.id+":escolha"] = esc0;
+    corpo += `<p class="small muted" style="margin-top:8px">A nota mede o quanto a fala se entende depois do tratamento. Ouça a amostra: primeiro o som original, depois o tratado.</p>
+     <div style="display:grid;gap:12px">${c.takes.map(t=>`<div class="card" style="padding:12px;${t.take===esc0.take?"border-color:var(--azul);box-shadow:0 0 0 2px var(--azul-soft)":""}">
+       <div class="row between"><label style="margin:0;display:flex;gap:8px;align-items:center">${aguarda?`<input type="radio" name="edtake" value="${esc(t.take)}"${t.take===esc0.take?" checked":""}>`:""}<b>${esc(t.arquivo||t.take)}</b></label>
+        <span>${t.take===c.recomendado?`<span class="pill p-ok">recomendado</span> `:""}<span class="pill ${t.nota>=7?"p-ok":t.nota>=5?"p-you":"p-bad"}">nota ${t.nota}</span></span></div>
+       <p class="small muted" style="margin:4px 0">${Math.round(t.dur)} s · fala clara: ${Math.round(t.fala_boa_s)} s · clareza ${t.clareza} · ruído: ${t.snr_bruto_db} → ${t.snr_tratado_db} dB · pessoas: ${(t.pessoas||[]).join(" e ")||"nenhum rosto achado"}</p>
+       ${t.contato?`<img src="${esc(t.contato)}" alt="quadros do vídeo com os rostos marcados" style="width:100%;border-radius:6px">`:""}
+       ${t.amostra?`<audio controls src="${esc(t.amostra)}" style="width:100%;margin-top:6px"></audio>`:""}
+       <details style="margin-top:6px"><summary class="small" style="cursor:pointer;font-weight:700;color:var(--azul)">Transcrição automática</summary><div class="pre" style="max-height:320px">${(t.transcricao||[]).map(esc).join("\n")}</div></details></div>`).join("")}</div>
+     ${aguarda?`<h3>Quem é a pessoa entrevistada?</h3><div class="row">${["esquerda","direita"].map(l=>`<label style="font-weight:400;display:flex;gap:6px;align-items:center"><input type="radio" name="edlado" value="${l}"${esc0.lado===l?" checked":""}> a pessoa da ${l} (como no quadro marcado)</label>`).join("")}</div>
+      <h3>Tratamento do som</h3><div class="fundos" role="radiogroup" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">${ATEN.map(a=>`<label class="fundo"><input type="radio" name="edaten" value="${a.v}"${String(esc0.atenuacao)===a.v?" checked":""}><b>${a.t}</b><span class="d">${a.d}</span></label>`).join("")}</div>
+      <p class="small muted">Hoje: ${esc((ATEN.find(a=>a.v===String(c.atenuacao||"18"))||{}).t||"")}. Se mudar, use “Refazer o som”.</p>
+      <label for="edobs" style="margin-top:8px">Observações para a montagem (opcional)</label><textarea id="edobs" style="min-height:60px" placeholder="Ex.: use só a parte em que ela fala do sistema; o nome certo é …">${esc(esc0.obs||"")}</textarea>
+      <div class="decide"><div class="row"><button class="btn pri" data-acao="aprovar">Aprovar e montar o roteiro</button><span class="small muted">A IA monta o roteiro de edição com o vídeo e a pessoa escolhidos.</span></div>
+       <div class="row"><button class="btn" data-acao="ajuste" data-edsom="1">Refazer o som com esta intensidade</button></div></div>`:""}`;
+    return `<div class="card">${cab}${corpo}</div>`;
+  }
+  if (e.id==="montagem" && c.roteiro_edicao){
+    const r = c.roteiro_edicao, rs = respostas(p.id);
+    corpo += `<p class="small muted" style="margin-top:8px">${Math.round(r.dur)} s no total. Confira se os trechos contam a história do enfoque, se os textos das animações dizem só o que a pessoa disse e se o nome e o cargo estão certos.</p>
+     <div class="tbl"><table><thead><tr><th>#</th><th>Tempo</th><th>Tela</th><th>O que se ouve</th><th>O que aparece</th></tr></thead><tbody>${r.linhas.map(l=>`<tr><td class="small">${l.n}</td><td class="small" style="white-space:nowrap">${esc(l.tempo)}</td><td class="small">${esc(l.tela)}</td><td>${esc(l.ouve)}</td><td class="small">${esc(l.aparece)}</td></tr>`).join("")}</tbody></table></div>
+     ${(r.fora||[]).length?`<h3>Trechos deixados de fora</h3><ul class="small">${r.fora.map(f=>`<li>${esc(f.de)}–${esc(f.ate)} s: ${esc(f.motivo)}</li>`).join("")}</ul>`:""}
+     ${(r.avisos||[]).length?`<div class="note">${r.avisos.map(esc).join("<br>")}</div>`:""}
+     ${c.folha?`<h3>Quadros de controle</h3><img src="${esc(c.folha)}" alt="quadros do vídeo editado" style="width:100%;border-radius:6px"><p class="small muted">Um quadro de cada bloco, em resolução reduzida. A prévia com som vem depois da aprovação.</p>`:""}
+     ${(c.perguntas||[]).length?`<h3>Perguntas da IA</h3><ol class="perg">${c.perguntas.map((q,j)=>`<li>${esc(q)}${aguarda?`<textarea data-resp="${j}" aria-label="Resposta à pergunta ${j+1}" placeholder="Sua resposta (opcional)">${esc(rs[j]||"")}</textarea>`:""}</li>`).join("")}</ol>`:""}`;
+  }
+  if (linksOff(p) && ["arquivos","montagem","previa","final","entregue"].includes(e.id) && i<=k && e.id!=="montagem") return `<div class="card">${cab}${FORA}${aguarda && e.aprova ? decisao(p, e.aprova) : ""}</div>`;
+  if (e.id==="previa" && c.previa) corpo += `<div class="media" style="margin-top:10px"><video controls playsinline src="${esc(c.previa)}"></video><div><p style="margin-top:0">Assista com som. A legenda bate com a fala? Alguma informação ou a cabeça da pessoa fica coberta pela legenda? As animações aparecem na hora certa? O nome e o cargo estão certos?</p><p class="small muted">Prévia em resolução reduzida (540×960). A versão final sai em 1080×1920.</p><p class="small muted">No pedido de ajuste, diga o segundo e o que mudar. Ex.: “aos 12 s, o título da cena está cortado”; “tire o trecho em que ela repete a ideia”.</p></div></div>`;
+  if (e.id==="final" || e.id==="entregue"){ const f=c.final||{}; corpo += Object.keys(f).length?`${c.sharepoint?(c.sharepoint.oracle?`<div class="note" style="margin-top:8px">Vídeo em qualidade máxima: <a href="${esc(c.sharepoint.link)}" target="_blank" rel="noopener">baixar</a> (o link vale 14 dias).</div>`:`<div class="note" style="margin-top:8px">O vídeo em qualidade máxima está no SharePoint: <b>${esc(c.sharepoint.caminho)}</b>${c.sharepoint.link?` · <a href="${esc(c.sharepoint.link)}" target="_blank" rel="noopener">abrir</a>`:""}</div>`):""}<div class="tbl"><table><tbody>${Object.entries(f).map(([n,u])=>`<tr><td>${esc(n)}</td><td><a class="btn" href="${esc(u)}" target="_blank" rel="noopener" download>Baixar</a></td></tr>`).join("")}</tbody></table></div>${epBotoes(p)}${c.conferencia?`<div class="pre">${esc(c.conferencia)}</div>`:""}`:(atual?"":"<p class='muted'>Feito.</p>"); }
+  if (!corpo) corpo = i<k ? `<p class="muted">Feito.</p>` : "";
+  return `<div class="card">${cab}${corpo}${aguarda && e.aprova ? decisao(p, e.aprova) : ""}</div>`;
+}
+async function carregarPastas(){ try{ PASTAS = await rpc("video_listar_pastas"); }catch(e){ PASTAS = []; toast("Não consegui ler as pastas: "+e.message); } }
+function linhaPessoa(){return `<div class="parc" style="grid-template-columns:1fr 1fr auto"><input type="text" placeholder="nome completo, como no letreiro" aria-label="nome"><input type="text" placeholder="cargo e órgão (ex.: Secretaria Municipal de Direitos Humanos e Cidadania (SMDHC))" aria-label="cargo"><button type="button" class="btn" data-rmparc>Remover</button></div>`}
+function escolhaTipo(v){ return `<div class="fundos" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-bottom:6px">
+  <a class="fundo" href="#novo" style="text-decoration:none;color:inherit;${v==="novo"?"border-color:var(--azul);box-shadow:0 0 0 2px var(--azul) inset":""}"><b>Vídeo animado</b><span class="d" style="grid-column:1/-1">a partir de um texto: a IA escreve o roteiro, a voz é sintética e tudo é desenhado</span></a>
+  <a class="fundo" href="#novo-edicao" style="text-decoration:none;color:inherit;${v==="novo-edicao"?"border-color:var(--azul);box-shadow:0 0 0 2px var(--azul) inset":""}"><b>Edição de vídeo gravado</b><span class="d" style="grid-column:1/-1">entrevistas e falas filmadas pela equipe: a IA escolhe os trechos, limpa o som e põe animações e legenda</span></a></div>`; }
+function listaPastas(ps, sel){
+  if (PASTAS===null) return `<p class="muted">Carregando as pastas…</p>`;
+  if (!ps.length) return `<div class="note" style="margin-top:8px">Nenhuma pasta com vídeo ainda. Mande os vídeos acima.</div>`;
+  return `<div style="display:grid;gap:8px;margin-top:8px">${ps.map((x,j)=>`<label class="fundo" style="grid-template-columns:auto 1fr"><input type="radio" name="fpasta" value="${esc(x.nome)}"${(sel?x.nome===sel:j===0)?" checked":""}><b>${esc(x.nome)}</b><span class="d">${(x.arquivos||[]).map(a=>`${esc(a.nome)} (${a.mb} MB${a.dur?` · ${Math.round(a.dur)} s`:""})`).join(" · ")}</span></label>`).join("")}</div>`;
+}
+async function atualizarPastas(sel){
+  await carregarPastas();
+  const ps=PASTAS||[]; sel = sel || (document.querySelector("[name=fpasta]:checked")||{}).value;
+  if($("#fpastas")) $("#fpastas").innerHTML = listaPastas(ps, sel);
+  if($("#fenvpastas")) $("#fenvpastas").innerHTML = ps.map(x=>`<option value="${esc(x.nome)}">`).join("");
+}
+/* envio dos vídeos brutos (banco 018 + serviço ep-envios na ep-servidor): o arquivo vai direto para a Oracle */
+const espera = ms=>new Promise(r=>setTimeout(r,ms));
+async function esperarEnvio(id, quer, limite){
+  const t0=Date.now();
+  for(;;){ const e = await rpc("video_envio_ver",{envio:id});
+    if (e && quer.includes(e.estado)) return e;
+    if (e && (e.estado==="recusado"||e.estado==="expirado")) throw new Error(e.erro||e.estado);
+    if (Date.now()-t0>limite) throw new Error(quer.includes("liberado")?"o serviço de envio não respondeu; avise o responsável":"a máquina ainda não confirmou; veja de novo em alguns minutos");
+    await espera(2500); }
+}
+function mandar(url, f, prog){
+  return new Promise((ok, falha)=>{ const x=new XMLHttpRequest(); x.open("PUT", url); x.setRequestHeader("Content-Type", f.type||"video/mp4");
+    x.upload.onprogress = ev=>{ if(ev.lengthComputable) prog(ev.loaded/ev.total) };
+    x.onload = ()=> x.status>=200&&x.status<300 ? ok() : falha(new Error("a Oracle respondeu "+x.status));
+    x.onerror = ()=> falha(new Error("a conexão caiu durante o envio")); x.send(f); });
+}
+async function enviarBrutos(){
+  const pasta=$("#fenvpasta").value.trim().replace(/\s+/g," "), fs=[...$("#fenvarq").files], lst=$("#fenvlista"), btn=$("#fenvbtn");
+  if(!pasta){toast("Dê um nome para a pasta.");return}
+  if(!fs.length){toast("Escolha os arquivos de vídeo.");return}
+  btn.disabled=true; let n=0;
+  lst.innerHTML = fs.map((f,i)=>`<div id="fenv-${i}">${esc(f.name)} (${Math.round(f.size/1048576)} MB): <span>na fila</span></div>`).join("");
+  const st=(i,t)=>{ const s=document.querySelector(`#fenv-${i} span`); if(s) s.textContent=t; };
+  for (const [i,f] of fs.entries()){
+    try{
+      st(i,"pedindo o link…");
+      const id = await rpc("video_envio_pedir",{pasta, arquivo:f.name, bytes:f.size, quem:NOME||null});
+      const e = await esperarEnvio(id, ["liberado"], 120000);
+      await mandar(e.url, f, r=>st(i,`enviando ${Math.round(r*100)}%`));
+      await rpc("video_envio_enviado",{envio:id}); st(i,"conferindo na máquina…");
+      await esperarEnvio(id, ["recebido"], 30*60000); st(i,"recebido ✓"); n++;
+    }catch(err){ st(i,"não foi: "+err.message); }
+  }
+  btn.disabled=false; if(n){ toast(`${n} vídeo(s) recebido(s) na pasta ${pasta}.`); $("#fenvarq").value=""; await atualizarPastas(pasta); }
+}
+function telaNovoEdicao(){
+  const es = ESTILOS.filter(e=>(e.fluxo||[]).includes("edicao")); const e0 = es[0] || estilo("escola-vox-riso");
+  const ps = PASTAS||[];
+  return `<h1>Novo pedido de edição</h1><p class="lede">Para vídeos gravados pela equipe. Primeiro mande os vídeos brutos; depois o pedido diz qual pasta usar e qual é o enfoque.</p>${escolhaTipo("novo-edicao")}
+  <form class="card form" id="fnovoE" novalidate>
+   <div><label>1. Vídeos brutos</label><div class="hint">Mande os vídeos do jeito que saíram do celular ou da câmera (.mp4, .mov ou .m4v, até 3 GB cada). Use uma pasta por gravação; o nome da pasta vira o nome do projeto. Os arquivos vão direto para a máquina da Escola na Oracle; deixe esta página aberta até aparecer “recebido”.</div>
+    <div class="grid2" style="margin-top:8px"><div><label for="fenvpasta" style="font-size:14px">Pasta (nova ou existente)</label><input type="text" id="fenvpasta" list="fenvpastas" maxlength="60" placeholder="ex.: 2026-12-04 seminário emendas"><datalist id="fenvpastas">${ps.map(x=>`<option value="${esc(x.nome)}">`).join("")}</datalist></div>
+     <div><label for="fenvarq" style="font-size:14px">Arquivos</label><input type="file" id="fenvarq" multiple accept="video/mp4,video/quicktime,video/x-m4v,.mp4,.mov,.m4v"></div></div>
+    <div class="row" style="margin-top:8px"><button type="button" class="btn" id="fenvbtn">Enviar os vídeos</button></div>
+    <div id="fenvlista" class="small" role="status" style="margin-top:6px"></div>
+    <label style="margin-top:14px;font-size:14px">Escolha a pasta deste pedido</label>
+    <div id="fpastas">${listaPastas(ps)}</div>
+    <div class="row" style="margin-top:8px"><button type="button" class="btn" id="fpastarec">Atualizar a lista</button></div></div>
+   <div><label>2. Estilo</label><div class="pick">${es.map(x=>cardPick(x, x.slug===e0.slug)).join("")||`<p class="muted">Nenhum estilo de edição publicado.</p>`}</div><div class="escolhido" id="fdet">${es.length?detalheEstilo(e0):""}</div></div>
+   <div class="grid2"><div><label for="ftit">3. Título do pedido</label><input type="text" id="ftit" placeholder="ex.: Relato do seminário de emendas de direitos humanos"></div>
+    <div><label for="ftipo">Tipo</label><select id="ftipo"><option>Relato de atividade</option><option>Entrevista</option><option>Depoimento</option><option>Divulgação de evento</option></select></div></div>
+   <div><label for="fdur">4. Duração: <span id="fdurv">${e0.duracao_s.recomendada}</span> s</label><input type="range" id="fdur" min="${e0.duracao_s.min}" max="${e0.duracao_s.max}" value="${e0.duracao_s.recomendada}" step="5" style="width:100%"><div class="hint" id="fdurh">De ${e0.duracao_s.min} a ${e0.duracao_s.max} s neste estilo. Recomendado: ${e0.duracao_s.recomendada} s.</div></div>
+   <div><label for="fbri">5. Briefing e enfoque</label><textarea id="fbri" placeholder="Do que o vídeo trata, para quem, e qual parte das falas importa. Ex.: relato da atividade, com foco no que os entrevistados disseram sobre modernização administrativa e acompanhamento do trâmite das emendas."></textarea><div class="hint">A IA só usa o que as pessoas disseram no vídeo; o briefing diz o que escolher e como organizar.</div></div>
+   <div><label>6. Quem fala no vídeo</label><div class="hint">Nome e cargo exatamente como devem aparecer no letreiro.</div><div id="fpess" class="lines" style="margin-top:8px"></div><div><button type="button" class="btn" id="addpess" style="margin-top:8px">Adicionar pessoa</button></div></div>
+   <div class="grid2"><div><label for="fentr">7. Quem entrevista</label><input type="text" id="fentr" placeholder="ex.: Alícia, estagiária da Escola do Parlamento"><div class="hint">A voz de quem entrevista não entra: as perguntas viram cartões.</div></div>
+    <div><label for="fevt">8. Evento ou atividade (cartão final)</label><input type="text" id="fevt" placeholder="ex.: Seminário Direitos Humanos e Emendas Parlamentares · 17/11/2026"></div></div>
+   <div class="grid2"><div><label for="fselo">9. Assunto para o selo no alto (opcional)</label><input type="text" id="fselo" placeholder="ex.: SISTEMA CENTRAL DE DIREITOS HUMANOS"></div>
+    <div><label>10. Logos no cartão final</label><label style="font-weight:400;display:flex;gap:6px;align-items:center"><input type="checkbox" checked disabled> Escola do Parlamento</label><label style="font-weight:400;display:flex;gap:6px;align-items:center"><input type="checkbox" id="flcm"> Câmara Municipal de São Paulo</label></div></div>
+   <div class="grid2"><div><label for="fpra">Prazo desejado</label><input type="date" id="fpra"></div><div><label for="fquem">Seu nome</label><input type="text" id="fquem" value="${esc(NOME)}"></div></div>
+   <div class="row"><button class="btn pri" type="submit" id="fenv">Enviar pedido</button><span class="small muted" id="fstatus"></span></div>
+  </form>`;
+}
+function linkar(t){return esc(t).replace(/https?:\/\/[^\s<"]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u.length>50?u.slice(0,50)+"…":u}</a>`)}
+function pinta(l){return esc(l).replace(/\[([^\]]+)\]/g,(m,t)=>`<span class="tag ${TAGS_OK.includes(t.trim().toLowerCase())?"":"bad"}">[${t}]</span>`)}
+function tagsRuins(a){return a.flatMap(l=>[...l.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1].trim().toLowerCase())).filter(t=>!TAGS_OK.includes(t))}
+function infoTags(a){const n=(a.join(" ").match(/\[[^\]]+\]/g)||[]).length, r=tagsRuins(a);return r.length?`<b style="color:var(--bad)">Não reconhecidas: ${[...new Set(r)].map(esc).join(", ")}. Corrija antes de aprovar.</b>`:`${n} etiqueta(s), todas reconhecidas.`}
+
+/* ------------------------------------------------ roteamento */
+function vista(){return location.hash.slice(1)||"pedidos"}
+function render(){
+  const logado = LOGADO; $("#nav").classList.toggle("hidden",!logado);
+  let v = vista(); if (v==="sair"){ sair(); return; }
+  if (!logado){ $("#app").innerHTML = telaEntrar(); return; }
+  const foco = document.activeElement && document.activeElement.id;
+  if (v==="novo" && $("#fnovo")) return;               // não apaga o formulário enquanto a pessoa escreve
+  if (v==="novo-edicao" && $("#fnovoE")) return;
+  if (v==="novo-edicao" && PASTAS===null){ $("#app").innerHTML = telaNovoEdicao(); carregarPastas().then(()=>{ $("#app").innerHTML=""; render(); }); return; }
+  if (document.activeElement && document.activeElement.matches("[data-loc],[data-dir],[data-resp],[data-fala],#ajtxt,#edobs")) return;
+  if ([...document.querySelectorAll("#app audio, #app video")].some(m=>!m.paused && !m.ended)) return;  // não interrompe voz ou prévia tocando
+  $("#app").innerHTML = v.startsWith("p-") ? telaPedido(v.slice(2)) : ({novo:telaNovo,"novo-edicao":telaNovoEdicao,estilos:telaEstilos}[v]||telaPedidos)();
+  document.querySelectorAll("#nav a[data-v]").forEach(a=>a.classList.toggle("on", a.dataset.v===v || (v.startsWith("p-")&&a.dataset.v==="pedidos") || (v==="novo-edicao"&&a.dataset.v==="novo")));
+  const on = operadorOnline(); $("#opdot").classList.toggle("on",on);
+  $("#optxt").textContent = on ? "operador ligado" + (DADOS.operador.tarefa?" · trabalhando":"") : "operador desligado";
+  if (v==="novo"){ $("#fparc").insertAdjacentHTML("beforeend", linhaParceiro()); const d=$("#fdur"); d.oninput=()=>$("#fdurv").textContent=d.value; }
+  if (v==="novo-edicao" && $("#fpess")){ $("#fpess").insertAdjacentHTML("beforeend", linhaPessoa()); const d=$("#fdur"); d.oninput=()=>$("#fdurv").textContent=d.value; }
+}
+window.addEventListener("hashchange", ()=>{ window.scrollTo(0,0); if(vista()==="novo-edicao") PASTAS=null; if(!$("#fnovo")||vista()!=="novo") { $("#app").innerHTML=""; } render(); });
+
+/* ------------------------------------------------ ações */
+const limpaNome = n=>n.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-zA-Z0-9._-]+/g,"-").slice(-80);
+async function subir(caminho, arquivo){
+  const {error} = await sb.storage.from("video-entrada").upload(caminho, arquivo, {upsert:false, contentType: arquivo.type || undefined});
+  if (error) throw new Error("falha ao enviar " + arquivo.name + ": " + error.message);
+  return caminho;
+}
+document.addEventListener("submit", async ev=>{
+  ev.preventDefault();
+  if (ev.target.id==="fnovoE"){
+    const tit=$("#ftit").value.trim(), bri=$("#fbri").value.trim(), pasta=(document.querySelector("[name=fpasta]:checked")||{}).value;
+    if(!pasta){toast("Escolha a pasta com os vídeos.");return}
+    if(!tit||!bri){toast("Preencha pelo menos o título e o briefing.");return}
+    const pessoas=[...document.querySelectorAll("#fpess .parc")].map(l=>{const [n,c]=l.querySelectorAll("input");return {nome:n.value.trim(), cargo:c.value.trim()}}).filter(x=>x.nome);
+    if(!pessoas.length){toast("Diga quem fala no vídeo (nome e cargo, para o letreiro).");return}
+    const btn=$("#fenv"); btn.disabled=true; const quem=$("#fquem").value.trim()||NOME; NOME=quem;
+    const px=(PASTAS||[]).find(x=>x.nome===pasta)||{};
+    try{
+      const id = await rpc("video_criar",{dados:{fluxo:"edicao", titulo:tit, tipo:$("#ftipo").value, estilo:(document.querySelector("[data-estilo].sel")||{dataset:{}}).dataset.estilo||"escola-vox-riso",
+        duracao:+$("#fdur").value, briefing:bri, prazo:$("#fpra").value, solicitante:quem,
+        pasta:{nome:pasta, link:null, arquivos:px.arquivos||[]},
+        edicao:{pessoas, entrevistador:$("#fentr").value.trim(), evento:$("#fevt").value.trim(), selo:$("#fselo").value.trim(),
+                logos:["Escola do Parlamento"].concat($("#flcm").checked?["Câmara Municipal de São Paulo"]:[])}}});
+      toast("Pedido enviado. Ele roda assim que for autorizado no Mutirão."); $("#app").innerHTML=""; location.hash="p-"+id; await carregar();
+    }catch(e){ toast("Não foi possível enviar: "+e.message); btn.disabled=false; }
+    return;
+  }
+  if (ev.target.id==="fnovo"){
+    const tit=$("#ftit").value.trim(), bri=$("#fbri").value.trim();
+    if(!tit||!bri){toast("Preencha pelo menos o título e o briefing.");return}
+    const btn=$("#fenv"); btn.disabled=true; const st=$("#fstatus");
+    try{
+      const parcs=[...document.querySelectorAll("#fparc .parc")].map(l=>({nome:l.querySelector("input[type=text]").value.trim(), f:l.querySelector("[data-logo=claro]").files[0], fe:l.querySelector("[data-logo=escuro]").files[0]})).filter(x=>x.nome);
+      const quem=$("#fquem").value.trim()||NOME; NOME=quem;
+      st.textContent="Criando o pedido…";
+      const id = await rpc("video_criar",{dados:{titulo:tit,tipo:$("#ftipo").value,estilo:(c=>c.dataset.envio||((estilo(c.dataset.estilo).variantes||[])[0]||{}).slug||c.dataset.estilo)(document.querySelector("[data-estilo].sel")),duracao:+$("#fdur").value,briefing:bri+(($("#fdes")&&$("#fdes").value.trim())?"\n\n"+$("#fdes").value.trim():""),fontes:$("#ffon").value.trim(),voz:"Mariana (ElevenLabs)",prazo:$("#fpra").value,solicitante:quem,parceiros:parcs.map(x=>({nome:x.nome}))}});
+      const parceiros=[], anexos=[];
+      for (const x of parcs){ const it={nome:x.nome}; st.textContent="Enviando logo de "+x.nome+"…";
+        if(x.f) it.arquivo = await subir(`${id}/parceiros/${limpaNome(x.f.name)}`, x.f);
+        if(x.fe) it.arquivo_escuro = await subir(`${id}/parceiros/escuro-${limpaNome(x.fe.name)}`, x.fe);
+        parceiros.push(it) }
+      for (const f of $("#fanex").files){ st.textContent="Enviando "+f.name+"…"; anexos.push({nome:f.name, arquivo: await subir(`${id}/anexos/${limpaNome(f.name)}`, f)}) }
+      const fundo=(document.querySelector("[name=ffundo]:checked")||{}).value||"estilo";
+      if(fundo!=="estilo") await rpc("video_assinatura",{pedido:id, fundo, quem});
+      const pref=(document.querySelector("[name=fpref]:checked")||{}).value||"nao";
+      if(pref!=="nao") await rpc("video_prefeitura",{pedido:id, opcao:pref, quem});
+      await rpc("video_anexos",{pedido:id, parceiros, anexos});
+      toast("Pedido enviado. Ele roda assim que for autorizado no Mutirão.");
+      $("#app").innerHTML=""; location.hash="p-"+id; await carregar();
+    }catch(e){ toast("Não foi possível enviar: "+e.message); btn.disabled=false; st.textContent=""; }
+  }
+});
+document.addEventListener("click", async ev=>{
+  const t=ev.target;
+  const go=t.closest("[data-go]"); if(go){location.hash=go.dataset.go;return}
+  const va=t.closest("[data-variante]"); if(va){ const card=document.querySelector("[data-estilo].sel"); if(card) card.dataset.envio=va.dataset.variante;
+    const e=estilo(card?card.dataset.estilo:va.dataset.variante), ev=estilo(va.dataset.variante), d=$("#fdur");
+    $("#fdet").innerHTML=variantesHTML(e, va.dataset.variante)+detalheEstilo(e).replace(variantesHTML(e),"");
+    if(d){d.min=ev.duracao_s.min; d.max=ev.duracao_s.max; d.value=ev.duracao_s.recomendada; $("#fdurv").textContent=d.value; $("#fdurh").textContent=`De ${ev.duracao_s.min} a ${ev.duracao_s.max} s neste estilo. Recomendado: ${ev.duracao_s.recomendada} s.`;}
+    return}
+  const es=t.closest("[data-estilo]"); if(es){document.querySelectorAll("[data-estilo]").forEach(b=>{b.classList.toggle("sel",b===es);b.setAttribute("aria-pressed",b===es)});
+    const e=estilo(es.dataset.estilo), d=$("#fdur"); d.min=e.duracao_s.min; d.max=e.duracao_s.max; d.value=e.duracao_s.recomendada; $("#fdurv").textContent=d.value;
+    $("#fdet").innerHTML=detalheEstilo(e);
+    $("#fdurh").textContent=`De ${e.duracao_s.min} a ${e.duracao_s.max} s neste estilo. Recomendado: ${e.duracao_s.recomendada} s.`; return}
+  if(t.id==="addparc"){$("#fparc").insertAdjacentHTML("beforeend",linhaParceiro());return}
+  if(t.id==="addpess"){$("#fpess").insertAdjacentHTML("beforeend",linhaPessoa());return}
+  if(t.id==="fpastarec"){ t.disabled=true; await atualizarPastas(); t.disabled=false; return }
+  if(t.id==="fenvbtn"){ await enviarBrutos(); return }
+  if(t.matches("[data-rmparc]")){t.closest(".parc").remove();return}
+  const li=t.closest("[data-ver]"); if(li){VER[vista().slice(2)]=+li.dataset.ver; render(); return}
+  const us=t.closest("[data-usar]"); if(us){ PRESEL=us.dataset.usar; return; }
+  const ve=t.closest("[data-ver-estilo]"); if(ve){ ev.preventDefault(); const sl=ve.dataset.verEstilo; $("#app").innerHTML=""; location.hash="estilos"; setTimeout(()=>document.getElementById("estilo-"+sl)?.scrollIntoView({behavior:"smooth"}),80); return; }
+  const ro=t.closest("[data-rolar]"); if(ro){ document.getElementById(ro.dataset.rolar)?.scrollIntoView({behavior:"smooth"}); return; }
+  const lk=t.closest('[data-acao="links"]'); if(lk){ const id=vista().slice(2); lk.disabled=true;
+    try{ await rpc("video_pedir_links",{pedido:id, quem:NOME||"equipe"}); toast("Pedido enviado ao operador."); await carregar(); }catch(e){ toast(e.message); lk.disabled=false; } return; }
+  const ln=t.closest("[data-linha]"); if(ln){ const id=vista().slice(2), p=DADOS.pedidos.find(x=>x.id===id); const cp=ln.dataset.campo, i=+ln.dataset.i;
+    const a=RASCUNHO[id+":"+cp] ||= [...(p.conteudo[cp]||[])];
+    if(ln.dataset.linha==="+") a.splice(i+1,0,""); else if(a.length>1) a.splice(i,1);
+    document.activeElement.blur(); render(); if(ln.dataset.linha==="+") setTimeout(()=>document.querySelector(`[${cp==="locucao"?"data-loc":"data-dir"}="${i+1}"]`)?.focus(),30); return; }
+  const vt=t.closest("[data-voltar]"); if(vt){
+    if(!vt.dataset.ok){ vt.dataset.ok="1"; vt.textContent="Confirmar: reabrir e refazer as etapas seguintes"; vt.classList.add("pri"); return; }
+    const id=vista().slice(2); vt.disabled=true;
+    try{ await rpc("video_voltar",{pedido:id, destino:vt.dataset.voltar, quem:NOME||"equipe"}); ["locucao","direcao","resp","obs","falas"].forEach(k=>delete RASCUNHO[id+":"+k]); const pv=DADOS.pedidos.find(x=>x.id===id); if(vt.dataset.voltar!=="imagem"&&vt.dataset.voltar!=="arquivos"&&IX(pv)[vt.dataset.voltar]!==undefined) VER[id]=IX(pv)[vt.dataset.voltar]; toast(vt.dataset.voltar==="imagem"?"Pedido enviado: o vídeo vai ser desenhado de novo.":"Etapa reaberta. Faça as mudanças e aprove de novo."); await carregar(); window.scrollTo(0,0); }
+    catch(e){ toast(e.message); vt.disabled=false; } return; }
+  if(t.id==="tlsalvafundo"){ const id=vista().slice(2), fundo=(document.querySelector("[name=tlfundo]:checked")||{}).value;
+    t.disabled=true; try{ await rpc("video_assinatura",{pedido:id, fundo, quem:NOME||"equipe"}); toast("Fundo salvo: "+NOME_FUNDO[fundo]+"."); await carregar(); }
+    catch(e){ toast(e.message); t.disabled=false; } return; }
+  if(t.id==="tlsalvapref"){ const id=vista().slice(2), opcao=(document.querySelector("[name=tlpref]:checked")||{}).value;
+    t.disabled=true; try{ await rpc("video_prefeitura",{pedido:id, opcao, quem:NOME||"equipe"}); toast("Prefeitura: "+NOME_PREF[opcao]+"."); await carregar(); }
+    catch(e){ toast(e.message); t.disabled=false; } return; }
+  if(t.id==="tlenviar"){ const id=vista().slice(2), st=$("#tlstatus");
+    const nome=($("#tlparc").value||$("#tlnovo").value).trim(), fc=$("#tlclaro").files[0], fe=$("#tlescuro").files[0];
+    if(!nome){toast("Escolha o parceiro ou escreva o nome.");return} if(!fc&&!fe){toast("Escolha pelo menos um arquivo de logo.");return}
+    t.disabled=true;
+    try{ const novos=[], marca=Date.now();
+      if(fc){ st.textContent="Enviando o logo para fundo claro…"; novos.push({parceiro:nome, fundo:"claro", arquivo: await subir(`${id}/logos/${marca}-claro-${limpaNome(fc.name)}`, fc)}) }
+      if(fe){ st.textContent="Enviando o logo para fundo escuro…"; novos.push({parceiro:nome, fundo:"escuro", arquivo: await subir(`${id}/logos/${marca}-escuro-${limpaNome(fe.name)}`, fe)}) }
+      await rpc("video_trocar_logos",{pedido:id, novos, quem:NOME||"equipe"});
+      RASCUNHO[id+":logos"]=false; toast("Logo enviado. O operador prepara em seguida."); await carregar(); window.scrollTo(0,0);
+    }catch(e){ toast("Não foi possível enviar: "+e.message); t.disabled=false; st.textContent=""; } return; }
+  const dz=t.closest("[data-desfazer]"); if(dz){ delete RASCUNHO[vista().slice(2)+":"+dz.dataset.desfazer]; render(); return; }
+  const ac=t.closest("[data-acao]"); if(!ac) return;
+  const id=vista().slice(2), p=DADOS.pedidos.find(x=>x.id===id); if(!p) return;
+  let edicao=null;
+  if(ED(p) && p.etapa==="arquivos" && ac.dataset.acao!=="tentar"){
+    const es0 = RASCUNHO[id+":escolha"]||{};
+    const escolha = {take:(document.querySelector("[name=edtake]:checked")||{}).value||es0.take, lado:(document.querySelector("[name=edlado]:checked")||{}).value||es0.lado,
+      atenuacao:(document.querySelector("[name=edaten]:checked")||{}).value||es0.atenuacao||"18", obs:($("#edobs")?.value||"").trim()};
+    const acao0 = ac.dataset.acao;
+    if(acao0==="ajuste" && String(escolha.atenuacao)===String((p.conteudo||{}).atenuacao||"18")){ toast("Escolha outra intensidade de tratamento do som antes de refazer."); return; }
+    ac.disabled=true;
+    try{ await rpc("video_decidir",{pedido:id, etapa_atual:p.etapa, acao:acao0, texto: acao0==="ajuste" ? `Refazer o som com a intensidade ${escolha.atenuacao} dB.` : null, edicao:{escolha}, quem:NOME||"equipe"});
+      delete RASCUNHO[id+":escolha"]; delete VER[id]; toast(acao0==="aprovar"?"Aprovado. A IA vai montar o roteiro de edição.":"O som vai ser tratado de novo."); await carregar(); }
+    catch(e){ toast(e.message); ac.disabled=false; }
+    return;
+  }
+  if(MO(p) && ac.dataset.acao!=="tentar"){
+    const f = RASCUNHO[id+":falas"], cenas=(p.conteudo||{}).cenas||[];
+    const edf = nFalas(p) ? {falas: cenas.map((x,j)=>(f[j]??x.fala).trim())} : null;
+    const acao0 = ac.dataset.acao, obs0 = ($("#ajtxt")?.value || "").trim(), rs0 = respostas(id), perg0 = (p.conteudo||{}).perguntas||[];
+    const resp0 = Object.entries(rs0).filter(([k,v])=>v && v.trim()).map(([k,v])=>`- Pergunta: ${perg0[+k]}\n  Resposta: ${v.trim()}`);
+    if(acao0==="aprovar" && resp0.length){ toast("Você respondeu perguntas da IA. Para ela usar as respostas, clique em “Enviar o ajuste”. Ou apague as respostas e aprove."); return; }
+    let texto0 = null;
+    if(acao0==="ajuste"){
+      const partes=[]; if(obs0) partes.push(obs0); if(resp0.length) partes.push("Respostas do revisor às perguntas:\n"+resp0.join("\n"));
+      texto0 = partes.join("\n\n") || (edf ? "[só falas] O revisor editou falas; refazer sem IA." : "");
+      if(!texto0){ toast("Edite uma fala ou escreva o que mudar (cite a cena)."); return; }
+    }
+    ac.disabled=true;
+    try{ await rpc("video_decidir",{pedido:id, etapa_atual:p.etapa, acao:acao0, texto:texto0, edicao:edf, quem:NOME||"equipe"}); ["falas","resp","obs"].forEach(k=>delete RASCUNHO[id+":"+k]); delete VER[id];
+      toast(acao0==="aprovar"?"Aprovado. A próxima etapa entrou na fila.":"Ajuste enviado."); document.activeElement.blur(); await carregar(); }
+    catch(e){ toast(e.message); ac.disabled=false; }
+    return;
+  }
+  if(p.etapa==="roteiro" && RASCUNHO[id+":locucao"]) edicao={locucao:RASCUNHO[id+":locucao"].map(s=>s.trim()).filter(Boolean)};
+  if((p.etapa==="direcao"||p.etapa==="voz") && RASCUNHO[id+":direcao"]) edicao={direcao:RASCUNHO[id+":direcao"].map(s=>s.trim()).filter(Boolean)};
+  if(edicao){ const cp=Object.keys(edicao)[0]; if(!nEdicoes(p.conteudo[cp]||[], edicao[cp])) edicao=null; }
+  const acao = ac.dataset.acao==="tentar" ? "ajuste" : ac.dataset.acao;
+  const obs = ($("#ajtxt")?.value || "").trim(), rs = respostas(id), perg = (p.conteudo||{}).perguntas||[];
+  const resp = Object.entries(rs).filter(([k,v])=>v && v.trim()).map(([k,v])=>`- Pergunta: ${perg[+k]}\n  Resposta: ${v.trim()}`);
+  if(acao==="aprovar" && resp.length){ toast("Você respondeu perguntas da IA. Para ela usar as respostas, clique em “Enviar para a IA revisar”. Ou apague as respostas e aprove."); return; }
+  if(p.etapa==="voz" && ac.dataset.acao!=="tentar"){
+    if(acao==="aprovar" && edicao){ toast("Você editou o texto da voz. Clique em “Gerar a voz de novo”, ou desfaça as edições para aprovar a voz atual."); return; }
+    if(acao==="ajuste" && !edicao){ toast("Edite as linhas do texto da voz antes. Para mudar mais coisas, use “Mudar o texto ou a direção de voz”, no alto da página."); return; }
+    if(acao==="ajuste" && tagsRuins(edicao.direcao).length){ toast("Corrija as etiquetas em vermelho antes de gerar a voz."); return; }
+  }
+  let texto = ac.dataset.acao==="tentar" ? "Tentar de novo depois do erro." : obs;
+  if(acao==="ajuste" && ac.dataset.acao!=="tentar"){
+    const partes=[]; if(obs) partes.push(obs);
+    if(resp.length) partes.push("Respostas do revisor às perguntas:\n"+resp.join("\n"));
+    if(edicao) partes.push(p.etapa==="voz" ? "O revisor editou o texto da voz; gerar a voz de novo." : "O revisor editou linhas diretamente; as edições seguem junto e devem ser mantidas.");
+    texto = partes.join("\n\n");
+  }
+  if(acao==="aprovar" && p.etapa==="direcao" && tagsRuins(edicao?edicao.direcao:p.conteudo.direcao).length){toast("Corrija as etiquetas em vermelho antes de aprovar.");return}
+  if(acao==="ajuste" && !texto.trim()){toast(p.etapa==="roteiro"||p.etapa==="direcao" ? "Edite alguma linha, responda uma pergunta ou escreva o que a IA deve mudar." : "Escreva o que precisa mudar.");return}
+  ac.disabled=true;
+  try{ await rpc("video_decidir",{pedido:id, etapa_atual:p.etapa, acao, texto, edicao, quem:NOME||"equipe"}); ["locucao","direcao","resp","obs"].forEach(k=>delete RASCUNHO[id+":"+k]); delete VER[id];
+    toast(acao==="aprovar"?"Aprovado. A próxima etapa entrou na fila.":"Pedido de ajuste enviado."); document.activeElement.blur(); await carregar(); }
+  catch(e){ toast(e.message); ac.disabled=false; }
+});
+document.addEventListener("input", ev=>{
+  const id=vista().slice(2), p=(DADOS.pedidos||[]).find(x=>x.id===id); if(!p) return;
+  const marca=(el,cp,a)=>{ const j=+(el.dataset.loc??el.dataset.dir), orig=p.conteudo[cp]||[]; el.closest(".line").classList.toggle("mudou", orig[j]!==a[j]);
+    const n=nEdicoes(orig,a), box=$("#edits-"+cp); if(box) box.innerHTML = n?`<span class="pill p-you">${n} linha(s) editada(s)</span><button type="button" class="btn" data-desfazer="${cp}">Desfazer minhas edições</button>`:`<span class="small muted">Para mudar uma frase, edite direto na linha. As linhas que você mudar ficam em amarelo.</span>`;
+    const ap=document.querySelector('[data-acao="aprovar"]'); if(ap && p.etapa===(cp==="locucao"?"roteiro":"direcao")) ap.textContent = n ? "Aprovar com as minhas edições" : ET(p)[IX(p)[p.etapa]].aprova; };
+  const l=ev.target.closest("[data-loc]"); if(l){ const a=RASCUNHO[id+":locucao"] ||= [...p.conteudo.locucao]; a[+l.dataset.loc]=l.value; const cn=l.closest(".line").querySelector("[data-cnt]"); if(cn){cn.textContent=l.value.length; cn.style.color=l.value.length>45?"var(--bad)":"var(--muted)";} marca(l,"locucao",a); return }
+  const d=ev.target.closest("[data-dir]"); if(d){ const a=RASCUNHO[id+":direcao"] ||= [...p.conteudo.direcao]; a[+d.dataset.dir]=d.value; const di=$("#dirinfo"); if(di) di.innerHTML=infoTags(a); marca(d,"direcao",a); return }
+  const fl=ev.target.closest("[data-fala]"); if(fl){ const a=RASCUNHO[id+":falas"] ||= ((p.conteudo||{}).cenas||[]).map(x=>x.fala); a[+fl.dataset.fala]=fl.value;
+    fl.closest("tr").classList.toggle("mudou", fl.value.trim()!==((p.conteudo.cenas||[])[+fl.dataset.fala]||{}).fala); const n=nFalas(p), box=$("#edits-falas");
+    if(box) box.innerHTML = n?`<span class="pill p-you">${n} fala(s) editada(s)</span><button type="button" class="btn" data-desfazer="falas">Desfazer minhas edições</button>`:`<span class="small muted">Para mudar uma frase, edite direto na cena. Isso não usa IA.</span>`;
+    const ap=document.querySelector('[data-acao="aprovar"]'); if(ap) ap.textContent = n ? "Aprovar com as minhas edições" : ET(p)[IX(p)[p.etapa]].aprova; return }
+  const r=ev.target.closest("[data-resp]"); if(r){ const o=RASCUNHO[id+":resp"] ||= {}; o[r.dataset.resp]=r.value; return }
+  if(ev.target.id==="ajtxt"){ RASCUNHO[id+":obs"]=ev.target.value; }
+  if(ev.target.id==="edobs"){ (RASCUNHO[id+":escolha"] ||= {}).obs=ev.target.value; }
+});
+document.addEventListener("toggle",ev=>{ if(ev.target.matches && ev.target.matches("[data-voltarbox]")) RASCUNHO[vista().slice(2)+":voltar"]=ev.target.open;
+  if(ev.target.matches && ev.target.matches("[data-logosbox]")) RASCUNHO[vista().slice(2)+":logos"]=ev.target.open; }, true);
+document.addEventListener("change",ev=>{
+  if(ev.target.matches && ev.target.matches("[name=edtake],[name=edlado],[name=edaten]")){ const id=vista().slice(2); const o=RASCUNHO[id+":escolha"] ||= {}; o[{edtake:"take",edlado:"lado",edaten:"atenuacao"}[ev.target.name]]=ev.target.value; return; }
+  if(ev.target.id==="tlparc"){ const n=$("#tlnovo"); n.style.display=ev.target.value?"none":""; if(!ev.target.value) n.focus(); } });
+document.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target.matches("[data-go],[data-ver]"))ev.target.click()});
+// não redesenha a página enquanto alguém escolhe um logo para enviar (perderia os arquivos escolhidos)
+const escolhendoLogo = ()=>["#tlclaro","#tlescuro"].some(q=>$(q)?.files?.length) || !!$("#tlnovo")?.value || $("#tlenviar")?.disabled
+  || (()=>{ const r=document.querySelector("[name=tlfundo]:checked"), p=(DADOS.pedidos||[]).find(x=>x.id===vista().slice(2)); const q=document.querySelector("[name=tlpref]:checked");
+       return !!(r&&p&&r.value!==((p.conteudo||{}).assinatura_fundo||"estilo")) || !!(q&&p&&q.value!==((p.conteudo||{}).prefeitura||"nao")); })();
+setInterval(()=>{ if(LOGADO && !document.hidden && !escolhendoLogo()) carregar(); }, 20000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden && !escolhendoLogo()) carregar(); });
+render();
+if (window.EPAuth) EPAuth.pronto.then(A=>{ sb = A.sb; NOME = A.nome || ""; LOGADO = true; carregar(); });
+else $("#app").innerHTML = `<h1>Vídeos da Escola</h1><p class="lede">O login do portal não está configurado nesta cópia.</p>`;
+
+/* ---------- pasta da equipe e aprovação no Mutirão (usa /ep-pecas.js) ---------- */
+var EP_ULT = {};   /* var: pode ser lido antes desta linha rodar */
+function epBotoes(p){
+  if(!window.EPPecas) return ""; const c=p.conteudo||{}, f=c.final||{}; if(!Object.keys(f).length) return "";
+  const u=EP_ULT[p.id];
+  return `<div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap">${c.sharepoint&&c.sharepoint.link?"":`<button type="button" class="btn" data-epsalvar="${esc(p.id)}">Salvar na pasta da equipe</button>`}<button type="button" class="btn pri" data-epenviar="${esc(p.id)}">Enviar para aprovação no Mutirão</button></div><p class="small muted" id="epst-${esc(p.id)}" role="status">${u?`Gravado em ${esc(u.pasta)}.`:""}</p>`;
+}
+document.addEventListener("click", async ev=>{
+  const sv=ev.target.closest("[data-epsalvar]"), en=ev.target.closest("[data-epenviar]"); if(!sv && !en) return;
+  const id=(sv||en).dataset[sv?"epsalvar":"epenviar"], p=DADOS.pedidos.find(x=>x.id===id); if(!p) return; const c=p.conteudo||{}, f=c.final||{}, st=document.getElementById("epst-"+id);
+  if(sv){
+    if(!EPPecas.temPasta){ if(st) st.textContent="Este navegador não grava direto na pasta. Use o Chrome ou o Edge do computador, ou baixe os arquivos e arraste para a pasta da equipe."; return; }
+    if(st) st.textContent="Baixando do servidor e gravando na pasta…";
+    const r=await EPPecas.salvar(p.titulo, async()=>Promise.all(Object.entries(f).map(async([n,u])=>{ const b=await (await fetch(u)).blob(); return {nome:/\.[a-z0-9]{2,4}$/i.test(n)?n:n+".mp4", blob:b}; })), "Vídeos");
+    if(r.ok){ EP_ULT[id]=r; if(st) st.textContent=`Gravado em ${r.pasta} (${r.n} arquivos). O OneDrive sobe sozinho.`+(r.link?"":" Falta o endereço da pasta no SharePoint."); }
+    else if(r.motivo!=="cancelado" && st) st.textContent="Não foi possível gravar na pasta"+(r.erro?` (${r.erro})`:"")+". Baixe os arquivos e arraste para a pasta da equipe.";
+    return;
+  }
+  const u=EP_ULT[id], sp=c.sharepoint||{};
+  EPPecas.enviar({titulo:p.titulo, origem:"videos", formatos:Object.keys(f), link:sp.link||(u&&u.link)||"", pasta:sp.caminho||(u&&u.pasta)||"", n:Object.keys(f).length, detalhes:[nomeEstilo(p.estilo), p.duracao?p.duracao+" s":"", p.solicitante?"pedido por "+p.solicitante:""].filter(Boolean).join(" · ")});
+});
+</script>
+</body>
+</html>

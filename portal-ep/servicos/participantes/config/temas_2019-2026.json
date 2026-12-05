@@ -1,0 +1,17 @@
+{
+  "_como_usar": "Eixos temáticos das atividades. Uma atividade recebe TODOS os eixos cujas palavras aparecem no nome (sem diferença de acento/maiúscula). Se nenhuma bater, recebe 'Outros temas'. Edite à vontade; vale na próxima análise.",
+  "eixos": [
+    {"eixo": "Educação e políticas educacionais", "contem": ["educa", "escola", "fundeb", "pedagog", "curricul", "docente", "ensino", "aprendiz", "alfabetiz", "dre ", "paulo freire", "jovens e adultos", "ccas", "educacao infantil", "diretor"]},
+    {"eixo": "Democracia, cidadania e participação", "contem": ["democra", "cidada", "cidadan", "participa", "eleiç", "eleitora", "eleic", "partidos", "politica importa", "assembleias cidadas", "conselhos de representantes", "advocacy", "escuta"]},
+    {"eixo": "Legislativo e Câmara", "contem": ["legislativ", "camara", "vereador", "cpi", "parlamentar", "legistica", "lei organica", "cerimonial", "procuradoria", "emendas", "dinamica normativa", "gabinete"]},
+    {"eixo": "Gestão pública, orçamento e políticas públicas", "contem": ["politicas publicas", "orcament", "dinheiro publico", "tributari", "licita", "transicao de governo", "gestao publica", "avaliacao de politicas", "implementa", "fiscal", "oscs", "sociedade civil", "lgpd", "lei complementar", "transparencia", "programa de metas", "capacidades estatais", "superendividamento"]},
+    {"eixo": "Cidade, urbanismo e meio ambiente", "contem": ["urban", "plano diretor", "habitac", "moradia", "cidades", "residuos", "arboriza", "clima", "poluic", "fundiaria", "mobilidade", "seguranca urbana", "sustentab", "joelma"]},
+    {"eixo": "Direitos humanos, diversidade e inclusão", "contem": ["direitos humanos", "racia", "etnico", "raca", "genero", "mulher", "deficiencia", "autis", "libras", "acessibilidade", "idadismo", "situacao de rua", "juventude", "violencia", "racismo", "equidade", "desigualdade", "lilas", "parentalidade"]},
+    {"eixo": "Cultura, livro, memória e comunicação", "contem": ["livro", "leitura", "bibliotec", "cultur", "cinema", "memoria", "arquivo", "acervo", "jornalismo", "comunica", "linguagem simples", "midias", "revista", "rps", "projetos culturais"]},
+    {"eixo": "Filosofia e pensamento político", "contem": ["filosofia", "kant", "dilthey", "justica como equidade", "ciencia politica"]},
+    {"eixo": "Desenvolvimento, economia e relações internacionais", "contem": ["desenvolvimento", "paradiplomacia", "sul-norte", "latino-american", "ciencia, tecnologia", "cop30", "economia"]},
+    {"eixo": "Tecnologia, dados e IA", "contem": ["inteligencia artificial", "dados", "seguranca da informacao", "tecnologia", "inteligentes"]},
+    {"eixo": "Saúde e segurança", "contem": ["saude", "tabagismo", "funerario", "seguranca publica", "drogadic", "acidentes"]}
+  ],
+  "padrao": "Outros temas"
+}

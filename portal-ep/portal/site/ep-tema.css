@@ -1,0 +1,29 @@
+/* Escola do Parlamento · tintas e tipos comuns do portal (20/11/2026)
+   Referência: as tintas dos vídeos (Escola-Vox Riso). Regra das três tintas: azul e amarelo nunca aparecem
+   sozinhos — o coral entra sempre, com peso parecido, para a combinação não lembrar cores partidárias.
+   - azul: fundos fortes, títulos, botão principal
+   - coral: sombras deslocadas, rótulos, faixas, item ativo, destaques
+   - amarelo: só marca-texto e pequenos sinais (nunca fundo grande sozinho com o azul)
+   Texto em coral usa --ep-coral-tinta (contraste 4,9:1 no papel); texto sobre coral usa --ep-tinta. */
+:root{
+  --ep-azul:#2E4884; --ep-azul-esc:#22376A; --ep-azul-cl:#DDE3F0;
+  --ep-coral:#EE6052; --ep-coral-tinta:#B8402F; --ep-coral-cl:#FBE1DB;
+  --ep-amarelo:#F7BE28; --ep-amarelo-cl:#FCEDC2;
+  --ep-papel:#F6F0E4; --ep-cartao:#FBF7EE; --ep-tinta:#1C2340; --ep-suave:#5A6275; --ep-linha:#E2D9C6;
+  --ep-titulo:'Bricolage Grotesque','Source Sans 3',system-ui,sans-serif;
+  --ep-rotulo:'IBM Plex Mono','Courier New',ui-monospace,monospace;
+  --ep-texto:'Source Sans 3',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --ep-sombra:6px 7px 0 var(--ep-coral);
+  --ep-sombra-azul:6px 7px 0 var(--ep-azul);
+}
+/* faixa de três tintas: topo das páginas */
+.ep-faixa{height:8px;background:linear-gradient(90deg,var(--ep-azul) 0 60%,var(--ep-coral) 60% 88%,var(--ep-amarelo) 88% 100%)}
+.ep-rotulo{font-family:var(--ep-rotulo);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ep-coral-tinta)}
+.ep-marca{background:linear-gradient(transparent 12%,var(--ep-amarelo) 12% 88%,transparent 88%);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ep-cartao{background:var(--ep-cartao);border:2px solid var(--ep-azul);border-radius:6px;box-shadow:var(--ep-sombra)}
+.ep-btn{display:inline-flex;align-items:center;gap:8px;background:var(--ep-azul);color:#fff;font-family:var(--ep-texto);font-weight:700;font-size:16px;text-decoration:none;
+  padding:11px 18px;border:0;border-radius:6px;box-shadow:4px 5px 0 var(--ep-coral);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.ep-btn:hover{transform:translate(-1px,-1px);box-shadow:5px 6px 0 var(--ep-coral)}
+.ep-btn:active{transform:translate(3px,4px);box-shadow:1px 1px 0 var(--ep-coral)}
+.ep-btn.coral{background:var(--ep-coral);color:var(--ep-tinta);box-shadow:4px 5px 0 var(--ep-azul)}
+@media (prefers-reduced-motion:reduce){.ep-btn{transition:none}}

@@ -1,0 +1,79 @@
+{
+  "slug": "azulejo",
+  "nome": "Azulejo Cívico",
+  "descricao_curta": "Um painel de azulejos modernistas, daqueles de prédio público: módulos iguais de um quarto de círculo que giram na batida até formar a figura.",
+  "bom_para": [
+    "Vinhetas",
+    "aberturas",
+    "identidade de série",
+    "telões de evento"
+  ],
+  "evitar_para": [],
+  "formatos": [
+    "1080x1920"
+  ],
+  "duracao_s": {
+    "min": 15,
+    "max": 90,
+    "recomendada": 35
+  },
+  "fps": 24,
+  "lemo_base": [
+    "pictogram-motion",
+    "bauhaus-shapes",
+    "silkscreen-poster"
+  ],
+  "motor": "canvas",
+  "status": "aprovado",
+  "miniatura": "miniatura.jpg",
+  "referencias": [
+    "referencia/painel-0.jpg",
+    "referencia/painel-1.jpg",
+    "referencia/painel-2.jpg"
+  ],
+  "som": "som.json",
+  "grao_mux": 0,
+  "codigo_painel": "OUSADA 02",
+  "familia": "ousada",
+  "ordem": 13,
+  "status_painel": "Ousada",
+  "formula": [
+    {
+      "slug": "pictogram-motion",
+      "nome": "Pictogramas em movimento",
+      "papel": "base: um grid de módulos que deslizam e giram na batida",
+      "descricao": "Filme na batida feito de três coisas: um grid de círculos e meios-discos que deslizam, pictogramas geométricos e tipografia."
+    },
+    {
+      "slug": "bauhaus-shapes",
+      "nome": "Formas Bauhaus",
+      "papel": "formas simples em escala",
+      "descricao": "Explicação só com círculos, quadrados, triângulos e linhas em cor opaca sobre papel fosco. Cada forma é uma quantidade em escala: a área é o valor."
+    },
+    {
+      "slug": "silkscreen-poster",
+      "nome": "Cartaz em serigrafia",
+      "papel": "cor chapada, sem degradê",
+      "descricao": "Tintas chapadas puxadas cor por cor: 4 a 6 cores, faixas em degrau no lugar de degradê, frestas brancas onde o registro escorrega."
+    }
+  ],
+  "essencia": "Um painel de azulejos modernistas, daqueles de prédio público: módulos iguais de um quarto de círculo que giram na batida até formar a figura. Sem personagens, sem texto corrido; só ritmo, padrão e uma palavra.",
+  "uso": "Vinhetas, aberturas, identidade de série, telões de evento, fundo para letreiros.",
+  "dna": "O azulejo modular é a linguagem visual dos edifícios públicos brasileiros. A imagem diz por si: peças iguais, que só fazem sentido juntas.",
+  "lbl": "Por que cabe na Escola",
+  "frames": [
+    {
+      "legenda": "Módulos soltos",
+      "img": "referencia/painel-0.jpg"
+    },
+    {
+      "legenda": "Os giros formam o padrão",
+      "img": "referencia/painel-1.jpg"
+    },
+    {
+      "legenda": "O painel vira plenário",
+      "img": "referencia/painel-2.jpg"
+    }
+  ],
+  "maturidade": "novo"
+}

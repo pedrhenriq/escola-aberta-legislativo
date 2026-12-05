@@ -1,0 +1,205 @@
+{
+  "_como_usar": "Acrescente aqui nomes completos da equipe, números de processo que a Escola acompanha e outros termos. A rotina soma estes aos padrões que já estão no doc_camara.py. Atenção: termos de 'interesse' casam pelo começo da palavra (ex.: 'APEL' pegaria 'apelação'), por isso use nomes por extenso. Levantamento de 22/11/2026 a partir das publicações do próprio Diário Oficial. A lista 'pessoas' é a que a rotina usa; '_equipe' e '_externos' são só referência (como chamar, função e registro) e a rotina ignora essas chaves.",
+  "escola": [
+    "Professor Coordenador da Escola",
+    "Coordenador da Escola do Parlamento",
+    "Diretor Executivo da Escola",
+    "Comissão de Avaliação e Credenciamento",
+    "Ato nº 1388/2017",
+    "Ato nº 1.388/2017",
+    "Ato nº 1459/2020",
+    "Ato nº 1.459/2020",
+    "Lei nº 15.506",
+    "atendimento.ep@saopaulo.sp.leg.br",
+    "escoladoparlamento@saopaulo.sp.leg.br"
+  ],
+  "interesse": [
+    "Associação Brasileira das Escolas do Legislativo",
+    "Associação Paulista de Escolas do Legislativo",
+    "Escola Superior de Gestão e Contas",
+    "Escola Municipal de Administração Pública",
+    "Conselho Estadual de Educação",
+    "extensão universitária",
+    "Delibera Brasil",
+    "Cebrap",
+    "Rede NEC",
+    "RedeNEC",
+    "Cidade Constitucional",
+    "Fundação Escola de Sociologia e Política",
+    "Fundação Getulio Vargas",
+    "Universidade de São Paulo",
+    "Secretaria Municipal de Educação",
+    "Diretoria de Comunicação Externa",
+    "Centro de Comunicação Institucional",
+    "TV Câmara",
+    "programa de estágios",
+    "Grupo de Acessibilidade e Inclusão",
+    "Sympla",
+    "Muganga",
+    "Vereador Mirim"
+  ],
+  "pessoas": [
+    "Maria Exemplo",
+    "João Exemplo",
+    "Ana Exemplo",
+    "Admin Exemplo",
+    "Jonas Exemplo",
+    "Carlos Exemplo",
+    "Paulo Exemplo",
+    "Lucia Exemplo",
+    "Rita Exemplo",
+    "Marcos Exemplo",
+    "Diego Exemplo",
+    "Sandra Exemplo",
+    "Tiago Exemplo",
+    "Bruno Exemplo",
+    "Vera Exemplo",
+    "Heitor Exemplo",
+    "Helena Exemplo",
+    "Valter Exemplo",
+    "Joaquim Exemplo"
+  ],
+  "processos": [],
+  "_equipe": [
+    {
+      "nome": "Maria Exemplo",
+      "chamar": "Maria",
+      "grupo": "Diretoria",
+      "funcao": "Diretora-Presidente",
+      "registro": "RF 00.001"
+    },
+    {
+      "nome": "João Exemplo",
+      "chamar": "João",
+      "grupo": "Diretoria",
+      "funcao": "Diretor Acadêmico",
+      "registro": "RF 00.002"
+    },
+    {
+      "nome": "Ana Exemplo",
+      "chamar": "Ana",
+      "grupo": "Diretoria",
+      "funcao": "Diretora Executiva",
+      "registro": "RF 00.003"
+    },
+    {
+      "nome": "Admin Exemplo",
+      "chamar": "Admin",
+      "grupo": "Coordenação",
+      "funcao": "Professor Coordenador (Portaria 000/00)",
+      "registro": "RF 00.004"
+    },
+    {
+      "nome": "Jonas Exemplo",
+      "chamar": "Jonas",
+      "grupo": "Coordenação",
+      "funcao": "Professor Coordenador (Portaria 000/00) — confirmar se segue na Escola",
+      "registro": "RF 00.005"
+    },
+    {
+      "nome": "Carlos Exemplo",
+      "chamar": "Carlos",
+      "grupo": "Coordenação",
+      "funcao": "Coordenador da Escola; substitui a Diretora Executiva",
+      "registro": "RF 00.006"
+    },
+    {
+      "nome": "Paulo Exemplo",
+      "chamar": "Paulo",
+      "grupo": "Equipe",
+      "funcao": "Técnico Legislativo; substitui o Coordenador",
+      "registro": "RF 00.007"
+    },
+    {
+      "nome": "Lucia Exemplo",
+      "chamar": "Lucia",
+      "grupo": "Equipe",
+      "funcao": "Servidora cedida; suplente da CAC",
+      "registro": "RF 00.008"
+    },
+    {
+      "nome": "Rita Exemplo",
+      "chamar": "Rita",
+      "grupo": "Equipe",
+      "funcao": "Técnico Legislativo; suplente da CAC",
+      "registro": "RF 00.009"
+    },
+    {
+      "nome": "Marcos Exemplo",
+      "chamar": "Marcos",
+      "grupo": "Equipe",
+      "funcao": "Técnico Legislativo",
+      "registro": "RF 00.010"
+    },
+    {
+      "nome": "Diego Exemplo",
+      "chamar": "Diego",
+      "grupo": "Equipe",
+      "funcao": "Consultor Técnico Legislativo",
+      "registro": "RF 00.011"
+    },
+    {
+      "nome": "Sandra Exemplo",
+      "chamar": "Sandra",
+      "grupo": "Equipe",
+      "funcao": "Lotada na Escola",
+      "registro": ""
+    },
+    {
+      "nome": "Tiago Exemplo",
+      "chamar": "Tiago",
+      "grupo": "Equipe",
+      "funcao": "Funcionário da Prefeitura cedido à Câmara",
+      "registro": "registro 00.000"
+    },
+    {
+      "nome": "Bruno Exemplo",
+      "chamar": "Bruno",
+      "grupo": "Estagiários",
+      "funcao": "Estagiário de comunicação",
+      "registro": ""
+    },
+    {
+      "nome": "Vera Exemplo",
+      "chamar": "Vera",
+      "grupo": "Estagiários",
+      "funcao": "Estagiária de comunicação",
+      "registro": ""
+    },
+    {
+      "nome": "Alicia Exemplo",
+      "chamar": "Alicia",
+      "grupo": "Estagiários",
+      "funcao": "Estagiária de comunicação — fora da busca (nome muito comum; decisão de 22/11/2026)",
+      "registro": ""
+    },
+    {
+      "nome": "Heitor Exemplo",
+      "chamar": "Heitor",
+      "grupo": "Estagiários",
+      "funcao": "Estagiário de comunicação",
+      "registro": ""
+    },
+    {
+      "nome": "Helena Exemplo",
+      "chamar": "Helena",
+      "grupo": "Estagiários",
+      "funcao": "Estagiária (GPP)",
+      "registro": ""
+    }
+  ],
+  "_externos": [
+    {
+      "nome": "Valter Exemplo",
+      "chamar": "Valter",
+      "grupo": "Externos",
+      "funcao": "Credenciado e contratado pela Escola"
+    },
+    {
+      "nome": "Joaquim Exemplo",
+      "chamar": "Joaquim",
+      "grupo": "Externos",
+      "funcao": "Diretor da DCE (Diretoria de Comunicação Externa)"
+    }
+  ]
+}

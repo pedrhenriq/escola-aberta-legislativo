@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credenciamento · Escola do Parlamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/ep-logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: barra institucional fixa no topo, navegação por abas, e a ficha em duas metades (dados | janela de conferência). */
+:root{
+  --bg:#F6F0E4; --surface:#ffffff; --surface-2:#EFE7D7; --ink:#1C2340; --muted:#5b6780; --line:#E2D9C6;
+  --accent:#2E4884; --accent-ink:#ffffff; --accent-soft:#DDE3F0;
+  --good:#1d7a4f; --good-soft:#dff2e8; --warn:#9a6200; --warn-soft:#fbeed2; --bad:#b3261e; --bad-soft:#fbe3e1; --doubt:#6b3fa0; --doubt-soft:#ece3f8;
+  --paper:#fffef9; --paper-ink:#222;
+  --f-body:"Source Sans 3","Segoe UI",Arial,sans-serif;
+  --f-display:"Bricolage Grotesque","Source Sans 3",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#10151f; --surface:#19202d; --surface-2:#222b3b; --ink:#e6ebf5; --muted:#9aa6bd; --line:#313c50;
+    --accent:#8fb4f5; --accent-ink:#0d1626; --accent-soft:#22324f;
+    --good:#6fd3a3; --good-soft:#173527; --warn:#f0c064; --warn-soft:#3a2e12; --bad:#ff9a92; --bad-soft:#40201e; --doubt:#c6a6f2; --doubt-soft:#2f2445;
+    --paper:#e9e6dc; --paper-ink:#222;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#10151f; --surface:#19202d; --surface-2:#222b3b; --ink:#e6ebf5; --muted:#9aa6bd; --line:#313c50;
+  --accent:#8fb4f5; --accent-ink:#0d1626; --accent-soft:#22324f;
+  --good:#6fd3a3; --good-soft:#173527; --warn:#f0c064; --warn-soft:#3a2e12; --bad:#ff9a92; --bad-soft:#40201e; --doubt:#c6a6f2; --doubt-soft:#2f2445;
+  --paper:#e9e6dc; --paper-ink:#222;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;font-weight:600}
+h1{font-size:20px} h2{font-size:19px} h3{font-size:15px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+p{margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1320px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.brand{display:flex;flex-direction:column;gap:2px;margin-right:auto}
+.brand small{color:var(--muted);font-size:12px}
+.ctl{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--muted)}
+select,input[type=text],input[type=number],textarea{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-height:34px}
+textarea{width:100%;min-height:64px;resize:vertical}
+.fict{background:var(--warn-soft);color:var(--warn);font-size:13px;text-align:center;padding:6px 16px;border-bottom:1px solid var(--line)}
+nav{max-width:1320px;margin:0 auto;padding:10px 16px 0;display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:8px 12px;border-radius:6px 6px 0 0;color:var(--muted);text-decoration:none;font-weight:500;border:1px solid transparent;border-bottom:none}
+nav a[aria-current]{background:var(--surface);color:var(--ink);border-color:var(--line)}
+nav a .n{font-family:var(--f-mono);font-size:12px;background:var(--doubt-soft);color:var(--doubt);border-radius:10px;padding:1px 7px;margin-left:4px}
+main{max-width:1320px;margin:0 auto;padding:0 16px 48px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:0 8px 8px 8px;padding:18px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.tile{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface)}
+.tile b{display:block;font-family:var(--f-mono);font-size:26px;font-weight:500;font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;color:var(--muted)}
+.tile.attn{border-left:4px solid var(--doubt)}
+.bar{display:grid;grid-template-columns:170px 1fr 44px;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:3px;background:var(--accent);min-width:2px}
+.bar .trk{background:var(--surface-2);border-radius:3px}
+.bar b{font-family:var(--f-mono);font-weight:500;text-align:right}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.03em;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.num,th.num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+tr.click{cursor:pointer} tr.click:hover td{background:var(--surface-2)}
+.mono{font-family:var(--f-mono);font-size:13px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;white-space:nowrap;background:var(--surface-2);color:var(--muted)}
+.pill.good{background:var(--good-soft);color:var(--good)} .pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)} .pill.doubt{background:var(--doubt-soft);color:var(--doubt)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:6px 12px;cursor:pointer;min-height:34px;font-weight:500}
+.btn:hover{background:var(--surface-2)}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;border-right:1px solid var(--line);background:var(--surface);padding:5px 10px;cursor:pointer;font-size:13px;min-height:32px}
+.seg button:last-child{border-right:0}
+.seg{align-self:flex-start}
+.item .hd .btn{align-self:flex-start;white-space:nowrap}
+.seg button[aria-pressed=true]{font-weight:600}
+.seg button[aria-pressed=true].good{background:var(--good-soft);color:var(--good)}
+.seg button[aria-pressed=true].warn{background:var(--warn-soft);color:var(--warn)}
+.seg button[aria-pressed=true].bad{background:var(--bad-soft);color:var(--bad)}
+.seg button[aria-pressed=true].doubt{background:var(--doubt-soft);color:var(--doubt)}
+.note{font-size:13px;color:var(--muted)}
+.box{border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.box.doubt{border-left:4px solid var(--doubt)} .box.warn{border-left:4px solid var(--warn);background:var(--warn-soft)}
+.box.good{border-left:4px solid var(--good)} .box.bad{border-left:4px solid var(--bad)}
+.ficha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.janela{position:sticky;top:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);display:flex;flex-direction:column;overflow:hidden}
+.janela header{padding:8px 10px;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--line);background:var(--surface)}
+.doctabs{display:flex;gap:4px;flex-wrap:wrap}
+.doctabs button{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:3px 10px;font-size:12px;cursor:pointer}
+.doctabs button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.sheetwrap{padding:14px;height:560px;overflow:auto}
+.sheet{background:var(--paper);color:var(--paper-ink);box-shadow:0 1px 4px rgba(0,0,0,.25);padding:28px 26px;min-height:500px;font-family:Georgia,"Times New Roman",serif;font-size:14px;display:flex;flex-direction:column;gap:10px}
+.sheet h4{margin:0;font-size:15px;text-align:center;letter-spacing:.06em}
+.sheet .stamp{font-family:var(--f-mono);font-size:11px;color:#8a5a00;border:1px dashed #b98a2e;padding:4px 6px;align-self:flex-start}
+.sheet.blur p,.sheet.blur li{filter:blur(3.5px)}
+.sheet ul{margin:0;padding-left:18px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabs button{border:0;background:none;padding:8px 10px;cursor:pointer;color:var(--muted);font-weight:500;border-bottom:2px solid transparent}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;font-size:14px}
+.kv dt{color:var(--muted)} .kv dd{margin:0}
+.item{border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.item.st-duvida{border-left:4px solid var(--doubt)} .item.st-aceito{border-left:4px solid var(--good)} .item.st-recusado{border-left:4px solid var(--bad)}
+.item .hd{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.sum{display:grid;grid-template-columns:1fr auto auto;gap:4px 16px;font-size:14px}
+.sum .h{font-size:12px;color:var(--muted);text-transform:uppercase}
+.sum .n{font-family:var(--f-mono);text-align:right}
+.sum .t{font-weight:600;border-top:1px solid var(--line);padding-top:4px}
+.pub{background:var(--paper);color:var(--paper-ink);padding:26px;border:1px solid var(--line);font-family:"Arial Narrow",Arial,sans-serif;font-size:14px;display:flex;flex-direction:column;gap:10px}
+.pub .c{text-align:center;font-weight:700}
+.pub table{font-size:13px;color:var(--paper-ink)} .pub th{color:#444} .pub td,.pub th{border:1px solid #999;padding:4px 6px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:6px;font-size:14px}
+details summary{cursor:pointer;font-weight:500}
+@media (max-width:900px){
+  .ficha{grid-template-columns:1fr}
+  .janela{position:static}
+  .sheetwrap{height:440px}
+  .bar{grid-template-columns:120px 1fr 36px}
+  .kv{grid-template-columns:1fr}
+}
+.brand a{color:var(--accent)}
+h1,h2{color:var(--accent)}
+h3{font-family:var(--f-body);font-weight:700}
+body{font-size:16px}
+.top{border-bottom:2px solid var(--accent)}
+.quem{color:var(--ink);font-size:14px}
+.sheetwrap.real{padding:0;display:flex;flex-direction:column}
+.arqbar{display:flex;gap:6px;flex-wrap:wrap;padding:8px;background:var(--surface);border-bottom:1px solid var(--line)}
+.arqbar .btn{font-size:13px;min-height:30px;padding:4px 10px;text-decoration:none;color:var(--ink)}
+.arqbar .btn[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+iframe.visor{flex:1;width:100%;border:0;background:#fff;min-height:420px}
+.vazio{padding:40px 20px;text-align:center;color:var(--muted)}
+[hidden]{display:none!important}
+.editor section{border-top:1px solid var(--line);padding-top:14px}
+.bloco{border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--surface)}
+.bloco .bloco{background:var(--bg)}
+.bloco-hd{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;align-items:start}
+.grid2 .larga{grid-column:span 2}
+@media (max-width:560px){.grid2 .larga{grid-column:auto}}
+.ctl .dica{font-size:12px;color:var(--muted)}
+.ctl input[type=text],.ctl textarea,.ctl select{width:100%}
+.chk{font-size:14px;gap:6px}
+.sub-t{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.btn.mini{min-height:28px;padding:2px 8px;font-size:13px}
+.barra-salvar{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px 0}
+.pub td.c{text-align:center;font-weight:400}
+.pub .int{color:#C00000}
+
+.kv dd{overflow-wrap:anywhere;min-width:0}
+.ident{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px 14px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2)}
+.ident span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ident .larga{grid-column:span 2}
+.ident small,.desc-cand small{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.ident b{font-weight:600;overflow-wrap:anywhere}
+.kv.resp{grid-template-columns:minmax(140px,34%) 1fr}
+.kv.resp dt{font-size:13px;line-height:1.35}
+.kv.resp dd{white-space:pre-line}
+.desc-cand{border-left:3px solid var(--line);padding:4px 10px;font-size:14px;white-space:pre-line;overflow-wrap:anywhere;color:var(--ink)}
+.crit-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.crit-hd h3{margin:0}
+.pleito{font-size:15px;margin-top:2px}
+.jan-hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ficha.larga{grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr)}
+.janela{top:8px}
+.sheetwrap.real{height:calc(100vh - 150px);min-height:560px}
+.doctabs button.comp{border-style:dashed}
+table.imp tr.ign td{color:var(--muted)}
+table.imp tr.pont td:first-child{border-left:3px solid var(--good)}
+table.imp tr.arq td:first-child{border-left:3px solid var(--accent)}
+@media (max-width:900px){.sheetwrap.real{height:70vh}.ficha.larga{grid-template-columns:1fr}.ident .larga{grid-column:auto}}
+
+nav a.ajuda{margin-left:auto;color:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+td input[type=text]{width:100%;min-width:160px}
+
+/* tintas da Escola (20/11/2026) */
+body::before{content:"";display:block;height:6px;background:linear-gradient(90deg,#2E4884 0 60%,#EE6052 60% 88%,#F7BE28 88% 100%)}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <div class="brand"><h1>Credenciamento · Escola do Parlamento</h1><small><a href="../">← Portal de serviços da EP</a> · Gestão de inscrições e avaliação</small></div>
+  <div class="row" id="topctl"></div>
+</div></div>
+<div class="fict" id="fict" hidden>Modo demonstração: dados fictícios, nada é gravado. Os documentos na janela de conferência são simulações.</div>
+<nav id="nav"></nav>
+<main><div class="panel" id="view"></div></main>
+<div id="toast"></div>
+
+<script src="vendor/supabase.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script src="config.js"></script>
+<script>
+"use strict";
+const CFG=window.CRED_CONFIG||{};
+const DEMO=!!CFG.demo||!CFG.url||!CFG.key||!window.supabase;
+/* ---------- Configuração dos editais (é isto que se cadastra a cada edital) ---------- */
+const DOCS_BASE=[
+ {k:'cv',nome:'Currículo',art:'art. 8º, II, “a”'},
+ {k:'id',nome:'Documento de identidade com foto',art:'art. 8º, II, “b”'},
+ {k:'dip',nome:'Diploma de graduação (frente e verso)',art:'art. 8º, II, “d”',sanavel:true},
+ {k:'end',nome:'Comprovante de endereço (até 90 dias)',art:'art. 8º, II, “f”',sanavel:true},
+ {k:'aut',nome:'Declaração de autenticidade assinada',art:'art. 8º, II, “g”',sanavel:true}
+];
+const MOTIVOS={
+ cv:['Currículo não apresentado','Arquivo inacessível'],
+ id:['Documento ilegível','Documento sem foto'],
+ dip:['Diploma sem o verso','Apresentou atestado de conclusão em lugar do diploma','Diploma não apresentado'],
+ end:['Comprovante com data superior a 90 dias','Comprovante sem data','Comprovante não demonstra vínculo com o titular'],
+ aut:['Declaração sem assinatura','Declaração não apresentada'],
+ mem:['Memorial não apresentado','Memorial fora do modelo do edital']
+};
+DOCS_BASE.forEach(d=>{d.motivos=MOTIVOS[d.k]});
+const MOT_ITEM=['Sem comprovação documental','Comprovação parcial: reconhecida apenas a quantidade atestada','Atividade não se enquadra no subcritério','Atividade já pontuada em outro subcritério','Fora do objeto do edital'];
+const MODELOS={
+ A:{id:'A',numero:'EP 90/2027',titulo:'Oficinas de Mediação de Debates Públicos',modelo:'pontos',minimo:40,artMin:'art. 26, § 1º',prazoPend:'5 dias úteis',
+  docs:DOCS_BASE,
+  criterios:[
+   {k:'tit',nome:'Titulação acadêmica',curto:'Titulação',teto:20,modo:'maior',subs:[{k:'esp',nome:'Especialização',pts:5,un:'título'},{k:'mes',nome:'Mestrado',pts:10,un:'título'},{k:'dou',nome:'Doutorado',pts:20,un:'título'}]},
+   {k:'exp',nome:'Experiência profissional',curto:'Experiência',teto:80,modo:'soma',subs:[{k:'ofi',nome:'Condução de oficinas',pts:4,teto:40,un:'oficina'},{k:'fac',nome:'Facilitação em processos participativos',pts:5,teto:50,un:'processo'},{k:'ins',nome:'Experiência institucional',pts:5,teto:40,un:'semestre'}]},
+   {k:'pro',nome:'Produção técnica ou acadêmica',curto:'Produção',teto:40,modo:'soma',subs:[{k:'art',nome:'Artigo ou capítulo',pts:5,teto:20,un:'publicação'},{k:'mat',nome:'Material metodológico',pts:10,teto:20,un:'material'}]}
+  ],
+  desempate:'experiência profissional, produção, titulação e idade',
+  crono:[['Inscrições','01 a 12/03/2027'],['Resultado de habilitação','19/03/2027'],['Saneamento de pendências','até 26/03/2027'],['Resultado preliminar','09/04/2027'],['Recursos','até 14/04/2027'],['Resultado definitivo','23/04/2027']]},
+ B:{id:'B',numero:'EP 91/2027',titulo:'Pesquisa diagnóstica sobre participação nos bairros',modelo:'dimensoes',prazoPend:'5 dias úteis',
+  docs:DOCS_BASE.concat([{k:'mem',nome:'Memorial Descritivo de Adequação',art:'art. 7º, III',motivos:MOTIVOS.mem}]),
+  dims:[{k:'d1',nome:'Dimensão 1 — Formação'},{k:'d2',nome:'Dimensão 2 — Experiência em pesquisa aplicada'},{k:'d3',nome:'Dimensão 3 — Familiaridade com o objeto',chave:true},{k:'d4',nome:'Dimensão 4 — Capacidade de execução'}],
+  regra:'Credencia-se quem não tem “não atende” em nenhuma dimensão e tem ao menos duas em “atende plenamente”, sendo uma delas a Dimensão 3 (art. 11). Havendo mais de um credenciado, sorteio público (art. 12).',
+  crono:[['Inscrições','05 a 16/04/2027'],['Resultado de habilitação','23/04/2027'],['Análise por dimensões','até 14/05/2027'],['Resultado preliminar','18/05/2027'],['Sorteio público','28/05/2027']]}
+};
+let EDITAIS={};
+let USERS=[{k:'coord',nome:'Coordenação',papel:'coord'},{k:'a',nome:'Avaliador A',papel:'avaliador'},{k:'b',nome:'Avaliador B',papel:'avaliador'},{k:'c',nome:'Avaliador C',papel:'avaliador'},{k:'cac',nome:'Membro da CAC',papel:'cac'}];
+const NIVEIS={pleno:'Atende plenamente',parcial:'Atende parcialmente',nao:'Não atende'};
+
+/* ---------- Geração dos dados fictícios ---------- */
+const NOMES=['Adélia','Bento','Cecília','Davi','Elisa','Fabrício','Graça','Heitor','Iara','Joaquim','Lívia','Murilo','Noêmia','Otávio','Paula','Quirino','Rosa','Samuel','Tereza','Ulisses','Vera','Wagner','Yara','Zeca'];
+const SOBR=['Antunes','Barreto','Camargo','Dornelas','Esteves','Figueira','Godói','Henriques','Itaborahy','Junqueira','Lacerda','Meireles','Noronha','Ourique','Pestana','Queiroga','Rezende','Sardinha','Taveira','Uchoa','Valadares','Xavier','Zanetti','Bragança'];
+const DESC={
+ ofi:['Oficinas de orçamento participativo em associação de bairro','Oficinas de mediação de conflitos em escolas públicas','Oficinas de leitura do orçamento municipal para conselheiros'],
+ fac:['Facilitação de audiências públicas do plano de bairro','Mediação de plenárias de conselho gestor de saúde','Facilitação de conferência municipal de juventude'],
+ ins:['Coordenação de programa de educação cidadã em organização da sociedade civil','Assessoria técnica em conselho participativo','Equipe de formação de escola de governo'],
+ art:['Artigo sobre participação social em periódico','Capítulo de livro sobre conselhos gestores'],
+ mat:['Guia metodológico de oficinas participativas','Caderno de atividades de educação política'],
+ esp:['Especialização em Gestão Pública'],mes:['Mestrado em Ciências Sociais'],dou:['Doutorado em Educação']
+};
+function rng(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function cpfValido(r){const d=[];for(let i=0;i<9;i++)d.push(Math.floor(r()*10));
+ let s=0;for(let i=0;i<9;i++)s+=d[i]*(10-i);let v=(s*10)%11%10;d.push(v);
+ s=0;for(let i=0;i<10;i++)s+=d[i]*(11-i);v=(s*10)%11%10;d.push(v);return d.join('')}
+function cpfOk(c){if(!/^\d{11}$/.test(c))return false;const d=c.split('').map(Number);
+ let s=0;for(let i=0;i<9;i++)s+=d[i]*(10-i);if((s*10)%11%10!==d[9])return false;
+ s=0;for(let i=0;i<10;i++)s+=d[i]*(11-i);return (s*10)%11%10===d[10]}
+const DECISAO_FATO={ok:['conforme',''],ilegivel:['ilegivel','Documento ilegível'],inacessivel:['irregular','Arquivo inacessível'],semverso:['pendente','Diploma sem o verso'],atestado:['pendente','Apresentou atestado de conclusão em lugar do diploma'],antigo:['pendente','Comprovante com data superior a 90 dias'],semassinatura:['pendente','Declaração sem assinatura']};
+function gerar(edId,n,seed){
+ const r=rng(seed),ed=EDITAIS[edId],out=[];let seq=0;
+ const novoItem=(sub,qtd,comp)=>({id:'i'+(++seq),sub,desc:DESC[sub][Math.floor(r()*DESC[sub].length)],qtd,comp,st:null,qtdRec:0,motivo:''});
+ for(let i=0;i<n;i++){
+  const c={id:edId+String(i+1).padStart(3,'0'),ed:edId,insc:i+1,
+   nome:NOMES[(i*5+seed)%24]+' '+SOBR[(i*7+3)%24]+' '+SOBR[(i*11+5+seed)%24],
+   cpf:cpfValido(r),nasc:1962+Math.floor(r()*36),cidade:['São Paulo','Osasco','Guarulhos','Santo André','Diadema'][Math.floor(r()*5)],
+   lote:i<18?['a','b','c'][i%3]:null,docs:{},fatos:{},itens:[],duvidas:[],hist:[],concl:null,rev:null,flags:[]};
+  c.email=c.nome.toLowerCase().normalize('NFD').replace(/[^a-z ]/g,'').split(' ').slice(0,2).join('.')+'@exemplo.org';
+  for(const d of ed.docs){c.docs[d.k]={st:null,motivo:''};c.fatos[d.k]='ok'}
+  const limpo=i<8||i===12||i===13||i===17;
+  if(!limpo){
+   if(i===8)c.fatos.id='ilegivel'; else if(i===9)c.fatos.cv='inacessivel';
+   else if(i===10)c.fatos.dip='semverso'; else if(i===11)c.fatos.aut='semassinatura';
+   else{const x=r(); if(x<.12)c.fatos.end='antigo'; else if(x<.2)c.fatos.dip='atestado'; else if(x<.26)c.fatos.aut='semassinatura'; else if(x<.3)c.fatos.id='ilegivel';}
+  }
+  if(ed.modelo==='pontos'){
+   const t=r(); const tit=t<.3?null:t<.55?'esp':t<.85?'mes':'dou';
+   if(tit)c.itens.push(novoItem(tit,1,r()<.9?1:0));
+   const q=(max,p0)=>r()<p0?0:1+Math.floor(r()*max);
+   const add=(sub,qtd)=>{if(qtd>0){const x=r();c.itens.push(novoItem(sub,qtd,x<.62?qtd:x<.85?Math.max(1,Math.floor(qtd/2)):0))}};
+   add('ofi',q(11,.25));add('fac',q(7,.4));add('ins',q(8,.35));add('art',q(4,.5));add('mat',q(2,.6));
+   c.resumo='Atuo com '+(c.itens.find(x=>x.sub==='ofi')?'oficinas e formação comunitária':'educação e pesquisa')+' desde '+(2009+Math.floor(r()*12))+'. Declaro as experiências listadas ao lado, com os comprovantes anexados.';
+  }else{
+   c.dims={};for(const d of ed.dims)c.dims[d.k]={n:null,f:''};
+   c.perfil=ed.dims.map(()=>{const x=r();return x<.45?'pleno':x<.85?'parcial':'nao'});
+   if(i===0)c.perfil=['pleno','parcial','pleno','pleno']; if(i===1)c.perfil=['parcial','pleno','pleno','parcial'];
+   c.memorial='Memorial fictício. Formação: '+['graduação em Ciências Sociais e mestrado em andamento','doutorado em Sociologia','graduação em Pedagogia e especialização'][Math.floor(r()*3)]+'. Pesquisa aplicada: '+['dois surveys com conselhos de bairro','sem experiência anterior em coleta de campo','coordenação de três diagnósticos territoriais'][Math.floor(r()*3)]+'. Familiaridade com o objeto: '+['atuação de cinco anos em fóruns de bairro da zona leste','leituras gerais sobre participação, sem atuação direta','pesquisa de mestrado sobre associações de moradores'][Math.floor(r()*3)]+'. Execução: disponibilidade de '+(8+Math.floor(r()*13))+' horas semanais.';
+  }
+  c.resp={'Ano de nascimento':String(c.nasc),'Município':c.cidade};c.resp[ed.modelo==='pontos'?'Apresentação':'Memorial']=c.resumo||c.memorial;c.arq={};c.versao=0;
+  out.push(c);
+ }
+ // sinalizações de entrada
+ if(n>16){out[14].cpf=out[14].cpf.slice(0,10)+((+out[14].cpf[10]+1)%10);out[14].flags.push('CPF inválido');
+  out[16].cpf=out[15].cpf;out[16].nome=out[15].nome;out[16].email=out[15].email;out[15].flags.push('Inscrição duplicada');out[16].flags.push('Inscrição duplicada');}
+ // estado inicial: parte do trabalho já feita
+ const quem=k=>USERS.find(u=>u.k===k).nome;
+ out.forEach((c,i)=>{
+  const feito=i<8,docsOk=feito||(i>=8&&i<=13);
+  if(docsOk){for(const d of ed.docs){const [st,m]=DECISAO_FATO[c.fatos[d.k]];c.docs[d.k]={st,motivo:m}}c.hist.push({q:quem(c.lote),t:'15/03/2027',o:'Conferência documental registrada'})}
+  if(ed.modelo==='pontos'&&(feito||i===12||i===13)){
+   c.itens.forEach((it,j)=>{ if((i===12||i===13)&&j===c.itens.length-1&&it.sub!=='esp'&&it.sub!=='mes'&&it.sub!=='dou'){
+      it.st='duvida';c.duvidas.push({id:'d'+it.id,alvo:it.id,texto:i===12?'O comprovante descreve uma única atuação contínua. Conta como várias unidades ou como experiência institucional?':'A atividade parece já ter sido pontuada no subcritério de oficinas. Pode pontuar aqui também?',autor:quem(c.lote),aberta:true});
+     }else if(it.comp>=it.qtd){it.st='aceito';it.qtdRec=it.qtd}
+     else if(it.comp>0){it.st='aceito';it.qtdRec=it.comp;it.motivo=MOT_ITEM[1]}
+     else{it.st='recusado';it.motivo=MOT_ITEM[0]} });
+   c.hist.push({q:quem(c.lote),t:'22/03/2027',o:'Pré-avaliação de mérito registrada'});
+  }
+  if(ed.modelo==='dimensoes'&&i<4){ed.dims.forEach((d,j)=>{c.dims[d.k]={n:c.perfil[j],f:c.perfil[j]==='pleno'?'O memorial demonstra o requisito com exemplos verificáveis.':c.perfil[j]==='parcial'?'O memorial indica o requisito de forma genérica.':'O memorial não traz elementos sobre o requisito.'}});c.hist.push({q:quem(c.lote),t:'05/05/2027',o:'Análise por dimensões registrada'})}
+  if(ed.modelo==='dimensoes'&&i===4){c.duvidas.push({id:'dg'+c.id,alvo:'geral',texto:'A experiência de campo foi em outro município. Vale para a Dimensão 3?',autor:quem(c.lote),aberta:true})}
+  if(feito&&i<6){c.concl=c.lote;c.hist.push({q:quem(c.lote),t:'23/03/2027',o:'Pré-avaliação concluída'})}
+  if(feito&&i<3){c.rev=c.lote==='a'?'b':'a';c.hist.push({q:quem(c.rev),t:'24/03/2027',o:'2ª leitura confirmada'})}
+ });
+ if(edId==='A'){const c=out[17];for(const d of ed.docs)c.docs[d.k]={st:'conforme',motivo:''};c.fatos.end='conjuge';c.docs.end={st:'duvida',motivo:''};
+  c.duvidas.push({id:'dh'+c.id,alvo:'doc:end',tipo:'duvida',texto:'O comprovante está em nome do cônjuge, com certidão de casamento anexada. Isso supre o vínculo com o titular?',autor:quem(c.lote),aberta:true});
+  c.hist.push({q:quem(c.lote),t:'16/03/2027',o:'Dúvida de habilitação enviada à CAC'})}
+ return out;
+}
+const ENT0=[
+ {t:'Sem comprovação documental não há pontuação, ainda que a experiência seja declarada no formulário.',ed:'entendimento anterior'},
+ {t:'A mesma atividade não pontua em dois subcritérios; a experiência institucional é residual e só alcança o que não é oficina nem facilitação.',ed:'entendimento anterior'}
+];
+function novoEstado(){return {cands:{A:gerar('A',24,7),B:gerar('B',9,3)},entend:ENT0.map(x=>({...x})),motExtra:{}}}
+
+/* ---------- Estado ---------- */
+let dados={cands:{},entend:[],motExtra:{}};
+const ui={fase:'carregando',erro:'',status:'',ed:null,user:null,view:'painel',ficha:null,tab:'hab',doc:'doc:cv',senha:false,docIdx:0,filtro:{sit:'todas',lote:'todos',q:''},pub:'hab',sel:{},distF:'sem',editando:null,imp:null};
+function salvar(){}
+const ed=()=>EDITAIS[ui.ed];
+const lista=()=>dados.cands[ui.ed]||[];
+const achar=id=>lista().find(c=>c.id===id);
+const nomeUser=k=>(USERS.find(u=>u.k===k)||{nome:'—'}).nome;
+const nomeLote=k=>k?nomeUser(k):'Sem avaliador';
+const avaliadores=()=>USERS.filter(u=>u.papel==='avaliador'||u.papel==='coord').map(u=>u.k);
+const souCoord=()=>{const u=USERS.find(x=>x.k===ui.user);return !!u&&u.papel==='coord'};
+const motivos=k=>{const d=(ed().docs||[]).find(x=>x.k===k)||{};return (d.motivos||[]).concat((dados.motExtra[ui.ed]||{})[k]||[])};
+const ROT={conforme:'conforme',pendente:'pendente',irregular:'irregular',ilegivel:'ilegível'};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const mask=c=>'***.'+c.slice(3,6)+'.'+c.slice(6,9)+'-**';
+const fmt=c=>c.slice(0,3)+'.'+c.slice(3,6)+'.'+c.slice(6,9)+'-'+c.slice(9);
+const hoje=()=>new Date().toLocaleDateString('pt-BR');
+
+/* ---------- Regras ---------- */
+function hab(c){const v=(EDITAIS[c.ed].docs||[]).map(d=>(c.docs[d.k]||{}).st||null);
+ if(v.some(s=>s===null))return 'analise'; if(v.some(s=>s==='irregular'||s==='ilegivel'))return 'nao'; if(v.some(s=>s==='duvida'))return 'duvida'; if(v.some(s=>s==='pendente'))return 'pend'; return 'hab'}
+function pontos(c,modo){const e=EDITAIS[c.ed],res={total:0,crit:{}};
+ for(const cr of e.criterios){let v=0;const subs={};
+  for(const s of cr.subs){if(s.tipo==='nota'){let p=0;for(const it of c.itens)if(it.sub===s.k&&it.st==='aceito')p+=it.qtdRec;p=Math.min(p,s.teto||p);subs[s.k]=p;v=cr.modo==='maior'?Math.max(v,p):v+p;continue}let q=0;for(const it of c.itens)if(it.sub===s.k)q+=modo==='ple'?it.qtd:(it.st==='aceito'?it.qtdRec:0);
+   let p=q*s.pts;if(s.teto)p=Math.min(p,s.teto);subs[s.k]=p;v=cr.modo==='maior'?Math.max(v,p):v+p}
+  v=Math.min(v,cr.teto);res.crit[cr.k]={v,subs};res.total+=v}
+ return res}
+function regraDims(c){const e=EDITAIS[c.ed],n=e.dims.map(d=>c.dims[d.k].n);
+ if(n.some(x=>x===null))return null; if(n.some(x=>x==='nao'))return false;
+ const plenos=n.filter(x=>x==='pleno').length,chave=e.dims.findIndex(d=>d.chave);return plenos>=2&&n[chave]==='pleno'}
+const duvAbertas=c=>c.duvidas.filter(d=>d.aberta).length;
+function merito(c){const h=hab(c);if(h==='analise'||h==='nao'||h==='duvida')return null;const e=EDITAIS[c.ed];
+ if(e.modelo==='pontos'){if(c.itens.some(i=>i.st===null))return 'analise';if(duvAbertas(c))return 'duvida';return atinge(c)?'cred':'naocred'}
+ const r=regraDims(c);if(r===null)return 'analise';if(duvAbertas(c))return 'duvida';return r?'cred':'naocred'}
+const HAB_P={duvida:['Dúvida na CAC','doubt'],analise:['A conferir',''],hab:['Habilitada','good'],pend:['Pendência documental','warn'],nao:['Não habilitada','bad']};
+const MER_P={analise:['Mérito em análise',''],duvida:['Dúvida na CAC','doubt'],cred:['Credenciada','good'],naocred:['Não credenciada','bad']};
+const pill=(p)=>'<span class="pill '+p[1]+'">'+p[0]+'</span>';
+function registrar(c,o,manter){c.hist.push({q:nomeUser(ui.user),t:hoje(),o});if(!manter&&c.concl){c.concl=null;c.rev=null;c.hist.push({q:'Sistema',t:hoje(),o:'Conclusão e 2ª leitura desfeitas por alteração posterior'})}persist(c);DB.log(c,o)}
+function fundHab(c){const e=EDITAIS[c.ed];return e.docs.filter(d=>['pendente','irregular','ilegivel'].includes(c.docs[d.k].st)).map(d=>(c.docs[d.k].motivo||'motivo a descrever')+' ('+d.art+')').join('; ')}
+function fundMer(c){return fundMerito(c)||'Pontuação comprovada inferior ao mínimo.'}
+
+/* ---------- Vistas ---------- */
+const VIEWS=[['painel','Painel'],['candidaturas','Candidaturas'],['distribuicao','Distribuição'],['pauta-cac','Pauta da CAC'],['publicacoes','Publicações'],['edital','Edital'],['importar','Importar',1],['equipe','Equipe',1]];
+function renderNav(){const n=lista().reduce((s,c)=>s+duvAbertas(c),0);
+ document.getElementById('nav').innerHTML=VIEWS.filter(v=>!v[2]||souCoord()).map(([k,t])=>'<a href="#'+k+'"'+(ui.view===k?' aria-current="page"':'')+'>'+t+(k==='pauta-cac'&&n?'<span class="n">'+n+'</span>':'')+'</a>').join('')+'<a href="ajuda/" target="_blank" rel="noopener" class="ajuda">Ajuda <span aria-hidden="true">↗</span><span class="sr"> (abre em nova aba)</span></a>'}
+function vPainel(){const L=lista(),e=ed(),ct=f=>L.filter(f).length;
+ const h={duvida:ct(c=>hab(c)==='duvida'),analise:ct(c=>hab(c)==='analise'),hab:ct(c=>hab(c)==='hab'),pend:ct(c=>hab(c)==='pend'),nao:ct(c=>hab(c)==='nao')};
+ const m={analise:ct(c=>merito(c)==='analise'),duvida:ct(c=>merito(c)==='duvida'),cred:ct(c=>merito(c)==='cred'),naocred:ct(c=>merito(c)==='naocred')};
+ const duv=L.reduce((s,c)=>s+duvAbertas(c),0),rev=ct(c=>c.concl&&!c.rev),tot=L.length;
+ const bar=(t,v)=>'<div class="bar"><span>'+t+'</span><div class="trk"><i style="width:'+(tot?v/tot*100:0)+'%"></i></div><b>'+v+'</b></div>';
+ const sem=ct(c=>!c.lote);
+ const porAv=avaliadores().map(k=>{const mine=L.filter(c=>c.lote===k);return '<tr><td>'+nomeUser(k)+'</td><td class="num">'+mine.length+'</td><td class="num">'+mine.filter(c=>hab(c)!=='analise').length+'</td><td class="num">'+mine.filter(c=>c.concl).length+'</td><td class="num">'+mine.filter(c=>c.rev).length+'</td></tr>'}).join('')+(sem?'<tr><td>Sem avaliador</td><td class="num">'+sem+'</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>':'');
+ return '<div class="stack"><div><h2>Edital '+e.numero+'</h2><p class="note">'+esc(e.titulo)+' · avaliação por '+(e.modelo==='pontos'?'pontos, mínimo de '+e.minimo:'dimensões e níveis')+'</p></div>'+
+ '<div class="grid"><div class="tile"><b>'+tot+'</b><span>inscrições</span></div><div class="tile"><b>'+h.analise+'</b><span>a conferir</span></div><div class="tile attn"><b>'+duv+'</b><span>dúvidas abertas para a CAC</span></div><div class="tile"><b>'+rev+'</b><span>aguardando 2ª leitura</span></div></div>'+
+ '<div class="stack" style="gap:6px"><h3>Habilitação</h3>'+bar('Habilitadas',h.hab)+bar('Com pendência',h.pend)+bar('Não habilitadas',h.nao)+bar('Com dúvida na CAC',h.duvida)+bar('A conferir',h.analise)+'</div>'+
+ '<div class="stack" style="gap:6px"><h3>Mérito</h3>'+bar('Credenciadas',m.cred)+bar('Não credenciadas',m.naocred)+bar('Com dúvida na CAC',m.duvida)+bar('Em análise',m.analise)+'</div>'+
+ '<div><h3>Andamento por avaliador</h3><div class="tw"><table><thead><tr><th>Lote</th><th class="num">Inscrições</th><th class="num">Conferidas</th><th class="num">Concluídas</th><th class="num">2ª leitura</th></tr></thead><tbody>'+porAv+'</tbody></table></div></div>'+
+ '<div><h3>Cronograma</h3><div class="tw"><table><tbody>'+(e.crono||[]).map(x=>'<tr><td>'+x[0]+'</td><td class="mono">'+x[1]+'</td></tr>').join('')+'</tbody></table></div></div></div>'}
+function passa(c){const f=ui.filtro,h=hab(c),m=merito(c);
+ if(f.lote==='sem'){if(c.lote)return false}else if(f.lote==='meu'){if(avaliadores().includes(ui.user)&&c.lote!==ui.user)return false}else if(f.lote!=='todos'&&c.lote!==f.lote)return false;
+ const s=f.sit; if(s==='conferir'&&h!=='analise')return false; if(s==='pend'&&h!=='pend')return false; if(s==='nao'&&h!=='nao')return false;
+ if(s==='analise'&&m!=='analise')return false; if(s==='duvida'&&!duvAbertas(c))return false; if(s==='cred'&&m!=='cred')return false; if(s==='naocred'&&m!=='naocred')return false; if(s==='rev'&&!(c.concl&&!c.rev))return false;
+ if(f.q){const q=f.q.toLowerCase();if(!(c.nome.toLowerCase().includes(q)||c.cpf.includes(q.replace(/\D/g,'')||'§')))return false}
+ return true}
+function vLista(){const f=ui.filtro,opt=(v,t,cur)=>'<option value="'+v+'"'+(cur===v?' selected':'')+'>'+t+'</option>';
+ const L=lista().filter(passa),e=ed();
+ const rows=L.map(c=>{const h=hab(c),m=merito(c);let pts='';
+  if(m&&e.modelo==='pontos')pts=pontos(c,'rec').total;
+  return '<tr class="click" data-a="abrir" data-id="'+c.id+'"><td class="mono">'+String(c.insc).padStart(3,'0')+'</td><td><strong>'+esc(c.nome)+'</strong>'+(c.flags.length?'<br>'+c.flags.map(x=>'<span class="pill warn">'+x+'</span>').join(' '):'')+'</td><td class="mono">'+mask(c.cpf)+'</td><td>'+nomeLote(c.lote)+'</td><td>'+pill(HAB_P[h])+'</td><td>'+(m?pill(MER_P[m]):'<span class="note">—</span>')+'</td><td class="num">'+pts+'</td><td>'+(duvAbertas(c)?'<span class="pill doubt">'+duvAbertas(c)+' dúvida</span> ':'')+(c.rev?'<span class="pill good">2ª leitura</span>':c.concl?'<span class="pill">aguarda 2ª leitura</span>':'')+'</td></tr>'}).join('');
+ return '<div class="stack"><div class="row"><label class="ctl" for="f-sit">Situação<select id="f-sit">'+[['todas','Todas'],['conferir','A conferir'],['pend','Com pendência'],['nao','Não habilitadas'],['analise','Mérito em análise'],['duvida','Com dúvida aberta'],['cred','Credenciadas'],['naocred','Não credenciadas'],['rev','Aguardando 2ª leitura']].map(x=>opt(x[0],x[1],f.sit)).join('')+'</select></label>'+
+ '<label class="ctl" for="f-lote">Lote<select id="f-lote">'+[['todos','Todos'],['meu','Meu lote'],['sem','Sem avaliador']].concat(avaliadores().map(k=>[k,nomeUser(k)])).map(x=>opt(x[0],x[1],f.lote)).join('')+'</select></label>'+
+ '<label class="ctl" for="f-q">Busca<input type="text" id="f-q" placeholder="Nome ou CPF" value="'+esc(f.q)+'"></label><span class="note" style="margin-left:auto">'+L.length+' de '+lista().length+'</span></div>'+
+ '<div class="tw"><table><thead><tr><th>Nº</th><th>Nome</th><th>CPF</th><th>Lote</th><th>Habilitação</th><th>Mérito</th><th class="num">'+(e.modelo==='pontos'?'Pontos':'')+'</th><th>Marcadores</th></tr></thead><tbody>'+(rows||'<tr><td colspan="8" class="note">Nenhuma inscrição neste filtro.</td></tr>')+'</tbody></table></div></div>'}
+
+function folha(c){if(!c.fatos)return janelaReal(c);const e=EDITAIS[c.ed],sel=ui.doc,S=(cls,h)=>'<div class="sheet '+(cls||'')+'"><span class="stamp">SIMULAÇÃO · na versão real, aqui abre o PDF enviado pelo candidato</span>'+h+'</div>';
+ if(sel.startsWith('item:')){const it=c.itens.find(i=>i.id===sel.slice(5));if(!it)return S('','<p>Selecione um documento.</p>');
+  const s=subDe(e,it.sub);
+  if(it.comp===0)return S('','<h4>NENHUM COMPROVANTE ENVIADO</h4><p>O candidato declarou no formulário: '+esc(it.desc)+' ('+it.qtd+' '+s.un+'), mas o campo de comprovante deste item veio vazio.</p>');
+  return S('','<h4>DECLARAÇÃO</h4><p>Declaramos, para fins de comprovação junto à Escola do Parlamento, que <strong>'+esc(c.nome)+'</strong> realizou nesta instituição:</p><p><strong>'+esc(it.desc)+'</strong></p><p>Quantidade atestada: <strong>'+it.comp+' '+s.un+(it.comp>1?'s':'')+'</strong>, entre 2022 e 2026.</p><p>Instituição Exemplo de Participação Comunitária<br>Assinado pela direção</p>')}
+ const k=sel.slice(4),f=c.fatos[k];
+ if(k==='cv')return f==='inacessivel'?S('','<h4>ARQUIVO INACESSÍVEL</h4><p>O link enviado pede permissão de acesso. Não foi possível abrir o currículo.</p>'):S('','<h4>CURRICULUM VITAE</h4><p><strong>'+esc(c.nome)+'</strong><br>'+esc(c.cidade)+' · '+esc(c.email)+'</p>'+(c.itens.length?'<ul>'+c.itens.map(i=>'<li>'+esc(i.desc)+'</li>').join('')+'</ul>':'<p>'+esc(c.memorial||'')+'</p>'));
+ if(k==='id')return S(f==='ilegivel'?'blur':'','<h4>CÉDULA DE IDENTIDADE</h4><p>Nome: '+esc(c.nome)+'</p><p>CPF: '+fmt(c.cpf)+'</p><p>Nascimento: 14/06/'+c.nasc+'</p><p>Documento com fotografia</p>');
+ if(k==='dip')return f==='atestado'?S('','<h4>ATESTADO DE CONCLUSÃO DE CURSO</h4><p>Atestamos que '+esc(c.nome)+' concluiu o curso de graduação e aguarda a expedição do diploma.</p>'):S('','<h4>DIPLOMA DE GRADUAÇÃO</h4><p>Conferido a <strong>'+esc(c.nome)+'</strong> o grau de bacharel.</p><p>'+(f==='semverso'?'Arquivo com 1 página: apenas a frente do diploma.':'Arquivo com 2 páginas: frente e verso, com o registro.')+'</p>');
+ if(k==='end'&&f==='conjuge')return S('','<h4>CONTA DE CONSUMO</h4><p>Titular: M. '+esc(c.nome.split(' ').slice(-1)[0])+' (não é a pessoa inscrita)</p><p>Endereço: Rua Fictícia, '+(100+c.insc*7)+' — '+esc(c.cidade)+'/SP</p><p>Emissão: 02/2027</p><p>Página 2: certidão de casamento entre o titular e '+esc(c.nome)+'.</p>');
+ if(k==='end')return S('','<h4>CONTA DE CONSUMO</h4><p>Titular: '+esc(c.nome)+'</p><p>Endereço: Rua Fictícia, '+(100+c.insc*7)+' — '+esc(c.cidade)+'/SP</p><p>Emissão: '+(f==='antigo'?'09/2025':'02/2027')+'</p>');
+ if(k==='aut')return S('','<h4>DECLARAÇÃO DE AUTENTICIDADE</h4><p>Declaro, sob as penas da lei, que os documentos apresentados são autênticos e as informações prestadas são verdadeiras.</p><p>'+(f==='semassinatura'?'Assinatura: ______________________ (em branco)':'Assinado: '+esc(c.nome))+'</p>');
+ if(k==='mem')return S('','<h4>MEMORIAL DESCRITIVO DE ADEQUAÇÃO</h4><p>'+esc(c.memorial)+'</p>');
+ return S('','<p>Selecione um documento.</p>')}
+function subDe(e,k){for(const cr of e.criterios)for(const s of cr.subs)if(s.k===k)return s;return null}
+function tabHab(c){const e=EDITAIS[c.ed],h=hab(c);
+ const linhas=e.docs.map(d=>{const v=c.docs[d.k],b=(st,t,cls)=>'<button class="'+cls+'" aria-pressed="'+(v.st===st)+'" data-a="doc-st" data-k="'+d.k+'" data-st="'+st+'">'+t+'</button>';
+  const dv=c.duvidas.filter(x=>x.alvo==='doc:'+d.k).slice(-1)[0],decidido=['pendente','irregular','ilegivel'].includes(v.st);
+  let extra='';
+  if(decidido){extra='<label class="ctl" for="mot-'+d.k+'">Motivo (vai para a publicação)<select id="mot-'+d.k+'" data-c="motivo" data-k="'+d.k+'">'+motivos(d.k).map(m=>'<option'+(!v.outro&&m===v.motivo?' selected':'')+'>'+esc(m)+'</option>').join('')+'<option value="__outro"'+(v.outro?' selected':'')+'>Outro motivo (descrever)</option></select></label>';
+   if(v.outro)extra+='<label class="ctl" for="mo-'+d.k+'">Descreva o motivo<input type="text" id="mo-'+d.k+'" data-c="motivo-txt" data-k="'+d.k+'" value="'+esc(v.motivo)+'" placeholder="Ex.: diploma de curso não reconhecido pelo MEC"></label>'+(dv&&dv.aberta?'<div class="box doubt"><strong>Motivo fora da lista: na pauta da CAC</strong><span class="note">A decisão fica provisória até a CAC validar o motivo.</span></div>':'<span class="note">Motivo fora da lista padronizada vai para a CAC validar antes da publicação.</span>')}
+  if(v.st==='duvida')extra=dv&&dv.aberta?'<div class="box doubt"><strong>Na pauta da CAC</strong><span>'+esc(dv.texto)+'</span></div>':'<div class="box doubt"><label class="ctl" for="dd-'+d.k+'">Qual é a dúvida sobre este documento? (a CAC lê este texto)<textarea id="dd-'+d.k+'"></textarea></label><button class="btn pri" data-a="duv-doc" data-k="'+d.k+'" style="align-self:flex-start">Enviar à pauta da CAC</button></div>';
+  if(dv&&!dv.aberta)extra+='<div class="note">CAC: '+esc(dv.decisao)+'. '+esc(dv.fundamento||'')+'</div>';
+  return '<div class="item'+(v.st==='duvida'?' st-duvida':'')+'"><div class="hd"><div><strong>'+d.nome+'</strong><div class="note">'+d.art+(d.sanavel?' · admite saneamento':'')+'</div></div><button class="btn" data-a="ver" data-doc="doc:'+d.k+'">Ver documento</button></div>'+
+  '<div class="seg" role="group" aria-label="Situação do documento">'+b('conforme','Conforme','good')+(d.sanavel?b('pendente','Pendente','warn'):'')+b('irregular','Irregular','bad')+b('ilegivel','Ilegível','bad')+b('duvida','Dúvida','doubt')+'</div>'+extra+'</div>'}).join('');
+ let res='';
+ if(h==='nao')res='<div class="box bad"><strong>Não habilitada.</strong><span>'+esc(fundHab(c))+'.</span></div>';
+ if(h==='duvida')res='<div class="box doubt"><strong>Aguardando a CAC.</strong><span>Há dúvida de habilitação na pauta. O resultado sai depois da deliberação.</span></div>';
+ if(h==='pend')res='<div class="box warn"><strong>Habilitada com pendência documental.</strong><span>'+esc(fundHab(c))+'. Prazo para sanar: '+e.prazoPend+' após a publicação; sem o documento, a inscrição é inabilitada.</span></div>';
+ if(h==='hab')res='<div class="box good"><strong>Habilitada.</strong><span>Todos os documentos conferidos.</span></div>';
+ return '<div class="stack">'+res+linhas+'</div>'}
+function tabMerBase(c){const e=EDITAIS[c.ed],h=hab(c);
+ if(h==='analise')return '<p class="note">Conclua a conferência documental para liberar o mérito.</p>';
+ if(h==='nao')return '<p class="note">Inscrição não habilitada: o mérito não é avaliado.</p>';
+ if(h==='duvida')return '<p class="note">Há dúvida de habilitação na pauta da CAC. O mérito é liberado depois da deliberação.</p>';
+ const ent='<details><summary>Entendimentos da CAC ('+dados.entend.length+')</summary><ul>'+dados.entend.map(x=>'<li>'+esc(x.t)+' <span class="note">('+esc(x.ed)+')</span></li>').join('')+'</ul></details>';
+ if(e.modelo==='dimensoes'){const r=regraDims(c);
+  return '<div class="stack">'+ent+'<div class="box"><strong>Regra de credenciamento</strong><span class="note">'+e.regra+'</span>'+(r===null?'<span class="pill">Faltam dimensões</span>':r?'<span class="pill good">Atende à regra</span>':'<span class="pill bad">Não atende à regra</span>')+'</div>'+
+  '<button class="btn" data-a="ver" data-doc="doc:mem" style="align-self:flex-start">Ver memorial</button>'+
+  e.dims.map(d=>{const v=c.dims[d.k];return '<div class="item"><strong>'+d.nome+(d.chave?' <span class="pill">obrigatória em “plenamente”</span>':'')+'</strong><label class="ctl" for="niv-'+d.k+'">Nível<select id="niv-'+d.k+'" data-c="nivel" data-k="'+d.k+'"><option value="">— escolher —</option>'+Object.entries(NIVEIS).map(([k,t])=>'<option value="'+k+'"'+(v.n===k?' selected':'')+'>'+t+'</option>').join('')+'</select></label><label class="ctl" for="fd-'+d.k+'">Fundamentação<textarea id="fd-'+d.k+'" data-c="fund" data-k="'+d.k+'">'+esc(v.f)+'</textarea></label></div>'}).join('')+'</div>'}
+ const ple=pontos(c,'ple'),rec=pontos(c,'rec'),MI=e.motItem||MOT_ITEM;
+ const blocos=e.criterios.map(cr=>{const its=c.itens.filter(i=>cr.subs.some(s=>s.k===i.sub));
+  const corpo=its.length?its.map(it=>{const s=subDe(e,it.sub),b=(st,t,cls)=>'<button class="'+cls+'" aria-pressed="'+(it.st===st)+'" data-a="item-st" data-id="'+it.id+'" data-st="'+st+'">'+t+'</button>';
+   const dv=c.duvidas.find(d=>d.alvo===it.id);
+   if(s.tipo==='nota')return itemNota(c,it,s,dv,b);
+   return '<div class="item st-'+(it.st||'')+'"><div class="hd"><div><strong>'+s.nome+'</strong><div>'+esc(it.desc)+'</div><div class="note">Declarado: '+it.qtd+' '+s.un+(it.qtd>1?'s':'')+' × '+s.pts+' = '+(it.qtd*s.pts)+' pontos'+(s.teto?' (teto do subcritério: '+s.teto+')':'')+'</div></div><div class="row">'+(it.manual?'<button class="btn" data-a="item-del" data-id="'+it.id+'">Remover</button>':'')+'<button class="btn" data-a="ver" data-doc="item:'+it.id+'">Ver comprovante</button></div></div>'+
+   '<div class="seg" role="group" aria-label="Decisão sobre o item">'+b('aceito','Aceitar','good')+b('recusado','Recusar','bad')+b('duvida','Dúvida','doubt')+'</div>'+
+   (it.st==='aceito'?'<div class="row"><label class="ctl" for="q-'+it.id+'">Quantidade reconhecida<input type="number" id="q-'+it.id+'" data-c="qtd" data-id="'+it.id+'" min="0" max="'+it.qtd+'" value="'+it.qtdRec+'" style="width:110px"></label>'+(it.qtdRec<it.qtd?'<label class="ctl" for="m-'+it.id+'">Motivo da diferença<select id="m-'+it.id+'" data-c="mot-item" data-id="'+it.id+'">'+MI.map(m=>'<option'+(m===it.motivo?' selected':'')+'>'+m+'</option>').join('')+'</select></label>':'')+'</div>':'')+
+   (it.st==='recusado'?'<label class="ctl" for="m-'+it.id+'">Motivo (vai para a fundamentação)<select id="m-'+it.id+'" data-c="mot-item" data-id="'+it.id+'">'+MI.map(m=>'<option'+(m===it.motivo?' selected':'')+'>'+m+'</option>').join('')+'</select></label>':'')+
+   (it.st==='duvida'?(dv?'<div class="box doubt"><strong>'+(dv.aberta?'Na pauta da CAC':'Deliberado pela CAC')+'</strong><span>'+esc(dv.texto)+'</span>'+(dv.aberta?'':'<span class="note">'+esc(dv.fundamento||'')+'</span>')+'</div>':'<div class="box doubt"><label class="ctl" for="dv-'+it.id+'">Qual é a dúvida? (a CAC lê este texto)<textarea id="dv-'+it.id+'"></textarea></label><button class="btn pri" data-a="duv-item" data-id="'+it.id+'" style="align-self:flex-start">Enviar à pauta da CAC</button></div>'):'')+
+   (dv&&!dv.aberta&&it.st!=='duvida'?'<div class="note">CAC: '+esc(dv.fundamento||'')+'</div>':'')+'</div>'}).join(''):'<p class="note">Nada declarado neste critério.</p>';
+  return '<div class="stack" style="gap:8px"><h3>'+cr.nome+' · até '+cr.teto+'</h3>'+corpo+addForm(cr)+'</div>'}).join('');
+ const soma='<div class="box"><div class="sum"><span class="h">Critério</span><span class="h n">Declarado</span><span class="h n">Reconhecido</span>'+e.criterios.map(cr=>'<span>'+cr.nome+(cr.minimo?' (mín. '+cr.minimo+')':'')+'</span><span class="n">'+ple.crit[cr.k].v+'</span><span class="n">'+rec.crit[cr.k].v+'</span>').join('')+'<span class="t">Total (mínimo '+(e.minimo||0)+')</span><span class="n t">'+ple.total+'</span><span class="n t">'+rec.total+'</span></div></div>';
+ return '<div class="stack">'+soma+ent+blocos+'</div>'}
+function tabDuv(c){const e=EDITAIS[c.ed];
+ const l=c.duvidas.map(d=>{const it=c.itens.find(i=>i.id===d.alvo),dk=String(d.alvo).startsWith('doc:')?e.docs.find(x=>x.k===d.alvo.slice(4)):null;return '<div class="box doubt"><div class="row"><span class="pill '+(d.aberta?'doubt':'good')+'">'+(d.aberta?'Aberta':'Deliberada')+'</span><span class="note">'+esc(d.autor)+(it?' · sobre: '+esc(it.desc):dk?' · sobre o documento: '+dk.nome:' · sobre a inscrição')+'</span></div><span>'+esc(d.texto)+'</span>'+(d.aberta?'':'<span><strong>CAC:</strong> '+esc(d.decisao)+'. '+esc(d.fundamento||'')+'</span>')+'</div>'}).join('');
+ return '<div class="stack">'+(l||'<p class="note">Nenhuma dúvida registrada nesta inscrição.</p>')+'<div class="box"><label class="ctl" for="dv-geral">Nova dúvida sobre a inscrição como um todo<textarea id="dv-geral" placeholder="Ex.: inscrição duplicada; qual das duas vale?"></textarea></label><button class="btn pri" data-a="duv-geral" style="align-self:flex-start">Enviar à pauta da CAC</button><span class="note">Para dúvida sobre um documento ou sobre um item de pontuação, use o botão Dúvida no próprio documento ou item.</span></div></div>'}
+function tabHist(c){return '<div class="tw"><table><thead><tr><th>Data</th><th>Quem</th><th>O quê</th></tr></thead><tbody>'+(c.hist.slice().reverse().map(h=>'<tr><td class="mono">'+h.t+'</td><td>'+esc(h.q)+'</td><td>'+esc(h.o)+'</td></tr>').join('')||'<tr><td colspan="3" class="note">Sem registros.</td></tr>')+'</tbody></table></div>'}
+function vPauta(){const L=lista(),ab=[],fe=[];L.forEach(c=>c.duvidas.forEach(d=>(d.aberta?ab:fe).push([c,d])));
+ const card=([c,d])=>{const it=c.itens.find(i=>i.id===d.alvo),e=EDITAIS[c.ed],s=it?subDe(e,it.sub):null,dk=String(d.alvo).startsWith('doc:')?d.alvo.slice(4):null,doc=dk?e.docs.find(x=>x.k===dk):null,dd=doc?c.docs[dk]:null;
+  let alvo='<span class="note">Dúvida sobre a inscrição como um todo</span>',ctl='<label class="ctl" for="dec-'+d.id+'">Deliberação<select id="dec-'+d.id+'"><option value="orient">Registrar orientação</option></select></label>';
+  if(it){alvo='<span class="note">Item: '+s.nome+' — '+esc(it.desc)+' · declarado '+it.qtd+' '+s.un+(it.qtd>1?'s':'')+'</span>';
+   ctl='<label class="ctl" for="dec-'+d.id+'">Deliberação<select id="dec-'+d.id+'"><option value="aceito">Aceitar o item</option><option value="recusado">Recusar o item</option></select></label><label class="ctl" for="qd-'+d.id+'">Quantidade reconhecida<input type="number" id="qd-'+d.id+'" min="0" max="'+it.qtd+'" value="'+it.qtd+'" style="width:110px"></label>'}
+  if(doc){const o=(v,t)=>'<option value="'+v+'"'+(dd.st===v?' selected':'')+'>'+t+'</option>';
+   alvo='<span class="note">Habilitação · documento: '+doc.nome+' ('+doc.art+')'+(d.tipo==='motivo'?' · decisão provisória do avaliador: '+ROT[dd.st]:'')+'</span>';
+   ctl='<label class="ctl" for="dec-'+d.id+'">Deliberação sobre o documento<select id="dec-'+d.id+'">'+o('conforme','Conforme')+(doc.sanavel?o('pendente','Pendente (admite saneamento)'):'')+o('irregular','Irregular')+o('ilegivel','Ilegível')+'</select></label><label class="ctl" for="mp-'+d.id+'" style="flex:1;min-width:220px">Motivo para a publicação (se não for conforme)<input type="text" id="mp-'+d.id+'" value="'+esc(d.tipo==='motivo'?dd.motivo:'')+'"></label>'}
+  return '<div class="box doubt"><div class="row"><strong>'+esc(c.nome)+'</strong><span class="mono">'+mask(c.cpf)+'</span><span class="note">levada por '+esc(d.autor)+'</span><button class="btn" data-a="abrir" data-id="'+c.id+'" style="margin-left:auto">Abrir ficha</button></div>'+alvo+'<span>'+esc(d.texto)+'</span><div class="row">'+ctl+'</div>'+
+  '<label class="ctl" for="fu-'+d.id+'">Fundamento (vai para a ata e para a ficha)<textarea id="fu-'+d.id+'"></textarea></label>'+
+  (doc?'<label class="row" for="ml-'+d.id+'" style="font-size:14px"><input type="checkbox" id="ml-'+d.id+'"> Acrescentar este motivo à lista padronizada do documento</label>':'')+
+  '<label class="row" for="en-'+d.id+'" style="font-size:14px"><input type="checkbox" id="en-'+d.id+'"> Guardar o fundamento como entendimento para casos parecidos</label>'+
+  '<button class="btn pri" data-a="deliberar" data-c="'+c.id+'" data-d="'+d.id+'" style="align-self:flex-start">Registrar deliberação</button></div>'};
+ return '<div class="stack"><div><h2>Pauta da CAC</h2><p class="note">Casos que os avaliadores separaram com dúvida. Cada deliberação volta para a ficha do candidato e compõe a ata da reunião.</p></div>'+
+ (ab.length?ab.map(card).join(''):'<p class="note">Nenhuma dúvida aberta.</p>')+
+ '<h3>Deliberados ('+fe.length+')</h3>'+(fe.length?'<div class="tw"><table><thead><tr><th>Candidatura</th><th>Dúvida</th><th>Deliberação</th><th>Fundamento</th></tr></thead><tbody>'+fe.map(([c,d])=>'<tr><td>'+esc(c.nome)+'</td><td>'+esc(d.texto)+'</td><td>'+esc(d.decisao)+'</td><td>'+esc(d.fundamento||'')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="note">Nada deliberado ainda.</p>')+
+ '<h3>Entendimentos firmados</h3><ul>'+dados.entend.map(x=>'<li>'+esc(x.t)+' <span class="note">('+esc(x.ed)+')</span></li>').join('')+'</ul></div>'}
+function vDist(){const L=lista(),f=ui.distF,coord=souCoord(),vis=L.filter(c=>f==='todas'||(f==='sem'?!c.lote:c.lote===f)),nsel=vis.filter(c=>ui.sel[c.id]).length,dis=coord?'':' disabled';
+ const opt=(v,t)=>'<option value="'+v+'"'+(f===v?' selected':'')+'>'+t+'</option>';
+ const tiles=avaliadores().map(k=>'<div class="tile"><b>'+L.filter(c=>c.lote===k).length+'</b><span>'+nomeUser(k)+'</span></div>').join('')+'<div class="tile'+(L.some(c=>!c.lote)?' attn':'')+'"><b>'+L.filter(c=>!c.lote).length+'</b><span>sem avaliador</span></div>';
+ const rows=vis.map(c=>{const h=hab(c),m=merito(c);return '<tr><td><input type="checkbox" id="s-'+c.id+'" data-c="sel" data-id="'+c.id+'" aria-label="Selecionar '+esc(c.nome)+'"'+(ui.sel[c.id]?' checked':'')+dis+'></td><td class="mono">'+String(c.insc).padStart(3,'0')+'</td><td><label for="s-'+c.id+'"><strong>'+esc(c.nome)+'</strong></label>'+(c.flags.length?' '+c.flags.map(x=>'<span class="pill warn">'+x+'</span>').join(' '):'')+'</td><td>'+nomeLote(c.lote)+'</td><td>'+pill(HAB_P[h])+(m?' '+pill(MER_P[m]):'')+'</td><td>'+(c.rev?'2ª leitura feita':c.concl?'Concluída':h!=='analise'?'Em andamento':'Não iniciada')+'</td></tr>'}).join('');
+ return '<div class="stack"><div><h2>Distribuição das candidaturas</h2><p class="note">A Coordenação designa as candidaturas aos avaliadores em lote e pode redesignar a qualquer momento. O que já foi avaliado continua na ficha, e a troca fica no histórico.</p></div>'+
+ (coord?'':'<div class="box warn"><strong>Somente a Coordenação distribui.</strong><span>Troque o usuário no topo para Coordenação e teste.</span></div>')+
+ '<div class="grid">'+tiles+'</div>'+
+ '<div class="box"><strong>Distribuir em partes iguais</strong><div class="row">'+avaliadores().map(k=>'<label class="row" for="av-'+k+'" style="font-size:14px"><input type="checkbox" id="av-'+k+'"'+(USERS.find(u=>u.k===k).papel==='avaliador'?' checked':'')+dis+'> '+esc(nomeUser(k))+'</label>').join('')+
+ '<label class="ctl" for="d-esc">O que distribuir<select id="d-esc"'+dis+'><option value="sem">Só as que estão sem avaliador</option><option value="abertas">Todas as ainda não concluídas (redistribui)</option></select></label><button class="btn pri" data-a="dist-auto"'+dis+'>Distribuir</button></div><span class="note">O sistema equilibra o total de cada avaliador, contando o que cada um já tem.</span></div>'+
+ '<div class="box"><strong>Designar ou redesignar as selecionadas</strong><div class="row"><label class="ctl" for="d-f">Mostrar<select id="d-f">'+opt('sem','Sem avaliador')+opt('todas','Todas')+avaliadores().map(k=>opt(k,'Com '+nomeUser(k))).join('')+'</select></label>'+
+ '<button class="btn" data-a="sel-all"'+dis+'>Selecionar todas da lista</button><button class="btn" data-a="sel-none"'+dis+'>Limpar seleção</button>'+
+ '<label class="ctl" for="d-dest">Passar para<select id="d-dest"'+dis+'>'+avaliadores().map(k=>'<option value="'+k+'">'+nomeUser(k)+'</option>').join('')+'<option value="">Retirar avaliador</option></select></label><button class="btn pri" data-a="dist-sel"'+(coord&&nsel?'':' disabled')+'>Aplicar a '+nsel+' selecionada'+(nsel===1?'':'s')+'</button></div>'+
+ '<div class="tw"><table><thead><tr><th></th><th>Nº</th><th>Nome</th><th>Avaliador atual</th><th>Situação</th><th>Andamento</th></tr></thead><tbody>'+(rows||'<tr><td colspan="6" class="note">Nenhuma candidatura neste filtro.</td></tr>')+'</tbody></table></div></div></div>'}
+function designar(c,k){if(c.lote===k)return false;const de=nomeLote(c.lote);c.lote=k;c.hist.push({q:nomeUser(ui.user),t:hoje(),o:(de==='Sem avaliador'?'Designada a ':'Redesignada de '+de+' para ')+nomeLote(k)});persist(c);return true}
+/* ---------- Camada de dados: Supabase ou demonstração ---------- */
+const estadoDe=c=>{const o={docs:c.docs,itens:c.itens,dims:c.dims,duvidas:c.duvidas,hist:c.hist,concl:c.concl,rev:c.rev};if(c.fatos)o.fatos=c.fatos;return o};
+function deRow(r){const e=r.estado||{},resp=r.respostas||{};
+ return {id:r.id,ed:r.edital_id,insc:r.insc,nome:r.nome||'',cpf:r.cpf||'',email:r.email||'',lote:r.lote||null,flags:r.flags||[],resp,arq:r.arquivos||{},versao:r.versao||0,nasc:parseInt(resp.__nasc,10)||null,
+  docs:e.docs||{},itens:e.itens||[],dims:e.dims||{},duvidas:e.duvidas||[],hist:e.hist||[],concl:e.concl||null,rev:e.rev||null,fatos:e.fatos||null,cidade:resp['Município']||'',resumo:resp['Apresentação']||'',memorial:resp['Memorial']||''}}
+function normalizar(c){const e=EDITAIS[c.ed];if(!e)return;(e.docs||[]).forEach(d=>{if(!c.docs[d.k])c.docs[d.k]={st:null,motivo:''}});
+ if(e.modelo==='pontos')(e.criterios||[]).forEach(cr=>(cr.subs||[]).forEach(s=>{if(s.tipo==='nota'&&!c.itens.some(i=>i.sub===s.k))c.itens.push({id:'nota-'+s.k,sub:s.k,desc:s.nome,qtd:s.teto||0,st:null,qtdRec:0,motivo:'',nota:true})}));
+ if(e.modelo==='dimensoes')(e.dims||[]).forEach(d=>{if(!c.dims[d.k])c.dims[d.k]={n:null,f:''}})}
+function supaDB(){const sb=window.supabase.createClient(CFG.url,CFG.key);
+ const ok=r=>{if(r.error)throw new Error(r.error.message);return r.data};
+ return {
+  async sessao(){const r=await sb.auth.getSession();return r.data&&r.data.session?r.data.session.user:null},
+  async login(email,senha){const r=await sb.auth.signInWithPassword({email,password:senha});return r.error?{erro:r.error.message}:{user:r.data.user}},
+  async sair(){await sb.auth.signOut()},
+  async trocarSenha(nova){const r=await sb.auth.updateUser({password:nova});return r.error?r.error.message:null},
+  async carregar(){const [p,e,c,n,m]=await Promise.all([sb.from('perfis').select('*').order('nome'),sb.from('editais').select('*').order('criado_em'),sb.from('candidaturas').select('*').order('insc').range(0,4999),sb.from('entendimentos').select('*').order('id'),sb.from('motivos_extra').select('*').order('id')]);
+   return {perfis:ok(p),editais:ok(e),cands:ok(c),entend:ok(n),motivos:ok(m)}},
+  async salvarCand(c){const r=await sb.from('candidaturas').update({estado:estadoDe(c),lote:c.lote,flags:c.flags,versao:c.versao+1}).eq('id',c.id).eq('versao',c.versao).select('versao');
+   if(r.error)return r.error.message;if(!r.data.length)return 'conflito';c.versao=r.data[0].versao;return 'ok'},
+  async umaCand(id){return ok(await sb.from('candidaturas').select('*').eq('id',id).single())},
+  log(c,o){sb.from('historico').insert({candidatura_id:c.id,quem:nomeUser(ui.user),o_que:o}).then(()=>{},()=>{})},
+  addEntend(t,origem){sb.from('entendimentos').insert({texto:t,origem}).then(()=>{},()=>{})},
+  addMotivo(edital,doc,texto){sb.from('motivos_extra').insert({edital_id:edital,doc,texto}).then(()=>{},()=>{})},
+  async salvarEdital(row){const r=await sb.from('editais').upsert(row);return r.error?r.error.message:null},
+  async inserirCands(rows){return ok(await sb.from('candidaturas').insert(rows).select('*'))},
+  async salvarPerfil(id,campos){const r=await sb.from('perfis').update(campos).eq('id',id);return r.error?r.error.message:null},
+  async apagarEdital(id){let r=await sb.from('candidaturas').delete().eq('edital_id',id);if(r.error)return r.error.message;r=await sb.from('editais').delete().eq('id',id);return r.error?r.error.message:null}
+ }}
+function demoDB(){let n=0;return {
+  async sessao(){return {id:'coord'}},async login(){return {user:{id:'coord'}}},async sair(){},async trocarSenha(){return null},
+  async salvarCand(){return 'ok'},async umaCand(){return null},log(){},addEntend(){},addMotivo(){},
+  async salvarEdital(){return null},async salvarPerfil(){return null},async apagarEdital(){return null},
+  async inserirCands(rows){return rows.map(r=>Object.assign({id:'imp'+(++n)},r))}}}
+const DB=DEMO?demoDB():supaDB();
+function setStatus(t){ui.status=t;const el=document.getElementById('status');if(el)el.textContent=t}
+async function persist(c){c._sujo=true;if(c._salvando)return;c._salvando=true;setStatus('Salvando…');let bem=true;
+ while(c._sujo){c._sujo=false;let r;try{r=await DB.salvarCand(c)}catch(e){r=e.message}
+  if(r==='conflito'){bem=false;try{const row=await DB.umaCand(c.id);if(row){const nv=deRow(row);normalizar(nv);Object.assign(c,nv)}}catch(e){}
+   toast('Outra pessoa alterou esta candidatura. Recarreguei os dados: refaça sua última alteração.');render();break}
+  if(r!=='ok'){bem=false;toast('Não foi possível salvar: '+r);break}}
+ c._salvando=false;setStatus(bem?'Salvo às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'Não salvo')}
+
+/* ---------- Entrada ---------- */
+async function iniciar(){
+ if(DEMO){EDITAIS={A:MODELOS.A,B:MODELOS.B};dados=novoEstado();ui.ed='A';ui.user='coord';ui.fase='app';rota();return}
+ ui.fase='carregando';render();
+ try{const u=await DB.sessao();if(!u){ui.fase='login';render();return}await entrar(u)}
+ catch(e){ui.fase='login';ui.erro='Não foi possível conectar ao banco de dados. '+e.message;render()}}
+async function entrar(u){ui.fase='carregando';render();const d=await DB.carregar();
+ USERS=d.perfis.map(p=>({k:p.id,nome:p.nome,papel:p.papel}));ui.user=u.id;const eu=USERS.find(x=>x.k===u.id);
+ if(!eu||eu.papel==='pendente'){ui.fase='pendente';render();return}
+ EDITAIS={};d.editais.forEach(r=>{EDITAIS[r.id]=Object.assign({},r.config,{id:r.id,numero:r.numero,titulo:r.titulo})});
+ dados={cands:{},entend:d.entend.map(x=>({t:x.texto,ed:x.origem||''})),motExtra:{}};
+ d.motivos.forEach(m=>{const mx=dados.motExtra[m.edital_id]=dados.motExtra[m.edital_id]||{};(mx[m.doc]=mx[m.doc]||[]).push(m.texto)});
+ Object.keys(EDITAIS).forEach(k=>{dados.cands[k]=[]});
+ d.cands.forEach(r=>{const c=deRow(r);if(!EDITAIS[c.ed])return;normalizar(c);dados.cands[c.ed].push(c)});
+ if(!ui.ed||!EDITAIS[ui.ed])ui.ed=Object.keys(EDITAIS).slice(-1)[0]||null;
+ ui.fase='app';ui.erro='';rota()}
+function vLogin(){return '<div class="stack" style="max-width:380px;margin:24px auto"><div><h2>Entrar</h2><p class="note">Acesso restrito à equipe de avaliação e à Comissão de Avaliação e Credenciamento.</p></div>'+
+ (ui.erro?'<div class="box bad"><span>'+esc(ui.erro)+'</span></div>':'')+
+ '<form id="f-login" class="stack" style="gap:10px"><label class="ctl" for="lg-email">E-mail<input type="text" id="lg-email" autocomplete="username" inputmode="email"></label><label class="ctl" for="lg-senha">Senha<input type="password" id="lg-senha" autocomplete="current-password"></label><button class="btn pri" type="submit">Entrar</button></form>'+
+ '<p class="note">Sem acesso ou esqueceu a senha? Fale com a Coordenação da Escola do Parlamento.</p></div>'}
+function vPendente(){return '<div class="stack" style="max-width:460px;margin:24px auto"><h2>Acesso aguardando liberação</h2><p>Seu login existe, mas a Coordenação ainda não definiu seu perfil no sistema. Avise a Coordenação e entre de novo depois.</p><button class="btn" data-a="sair" style="align-self:flex-start">Sair</button></div>'}
+function vSenha(){return '<div class="stack" style="max-width:380px"><div><h2>Trocar senha</h2><p class="note">Use ao menos 10 caracteres. A senha nova vale a partir do próximo acesso.</p></div><form id="f-senha" class="stack" style="gap:10px"><label class="ctl" for="ns-1">Nova senha<input type="password" id="ns-1" autocomplete="new-password"></label><label class="ctl" for="ns-2">Repita a nova senha<input type="password" id="ns-2" autocomplete="new-password"></label><div class="row"><button class="btn pri" type="submit">Salvar senha</button><button class="btn" type="button" data-a="senha-fechar">Cancelar</button></div></form></div>'}
+function vSemEdital(){return '<div class="stack"><h2>Nenhum edital cadastrado</h2><p class="note">'+(souCoord()?'Cadastre o primeiro edital na aba Edital. Depois importe a planilha de respostas do formulário na aba Importar.':'A Coordenação ainda não cadastrou um edital.')+'</p></div>'}
+
+/* ---------- Janela de conferência com os arquivos reais ---------- */
+function arquivosDe(c,sel){const a=c.arq||{};if(sel.startsWith('doc:'))return a[sel.slice(4)]||[];
+ if(sel.startsWith('item:')){const it=c.itens.find(i=>i.id===sel.slice(5));if(!it)return [];const cr=(EDITAIS[c.ed].criterios||[]).find(x=>x.subs.some(s=>s.k===it.sub));return a['comp:'+it.sub]||(cr&&a['compcr:'+cr.k])||a.comp||[]}
+ return Object.keys(a).filter(k=>k==='comp'||k.startsWith('comp')).reduce((s,k)=>s.concat(a[k]),[])}
+function previa(u){const m=u.match(/[?&]id=([\w-]+)/)||u.match(/\/d\/([\w-]+)/);return m?'https://drive.google.com/file/d/'+m[1]+'/preview':u}
+function janelaReal(c){const L=arquivosDe(c,ui.doc);if(!L.length)return '<div class="vazio">Nenhum arquivo enviado neste campo.</div>';
+ const i=Math.min(ui.docIdx,L.length-1),u=L[i];
+ return '<div class="arqbar">'+(L.length>1?L.map((x,j)=>'<button class="btn" aria-pressed="'+(j===i)+'" data-a="arq-idx" data-i="'+j+'">Arquivo '+(j+1)+'</button>').join(''):'')+'<a class="btn" href="'+esc(u)+'" target="_blank" rel="noopener">Abrir em nova aba</a></div><iframe class="visor" src="'+esc(previa(u))+'" title="Documento enviado pelo candidato"></iframe>'}
+
+/* ---------- Ficha (a janela não é recarregada a cada clique) ---------- */
+function fichaTopo(c){const h=hab(c),m=merito(c);return '<button class="btn" data-a="voltar">← Candidaturas</button><h2>'+esc(c.nome)+'</h2>'+pill(HAB_P[h])+(m?pill(MER_P[m]):'')+c.flags.map(x=>'<span class="pill warn">'+esc(x)+'</span>').join('')}
+function fichaDados(c){const e=EDITAIS[c.ed],h=hab(c),m=merito(c);
+ const pode=h!=='analise'&&h!=='duvida'&&(h==='nao'||(m!=='analise'&&m!=='duvida'))&&!duvAbertas(c);
+ let fecho;
+ if(!c.concl)fecho='<button class="btn pri" data-a="concluir"'+(pode?'':' disabled')+'>Concluir pré-avaliação</button>'+(pode?'':'<span class="note">Falta conferir documentos, decidir itens ou aguardar a CAC.</span>');
+ else if(!c.rev)fecho='<span class="pill">Concluída por '+esc(nomeUser(c.concl))+'</span>'+(ui.user!==c.concl?'<button class="btn pri" data-a="revisar">Confirmar 2ª leitura</button>':'<span class="note">A 2ª leitura cabe a outra pessoa.</span>');
+ else fecho='<span class="pill good">Concluída por '+esc(nomeUser(c.concl))+' · 2ª leitura de '+esc(nomeUser(c.rev))+'</span>';
+ const T=[['hab','Habilitação'],['mer','Mérito'],['duv','Dúvidas'+(c.duvidas.length?' ('+c.duvidas.length+')':'')],['hist','Histórico']];
+ const corpo=ui.tab==='hab'?tabHab(c):ui.tab==='mer'?tabMer(c):ui.tab==='duv'?tabDuv(c):tabHist(c);
+ const av=souCoord()?'<select id="f-lote-c" data-c="lote" aria-label="Avaliador designado"><option value="">Sem avaliador</option>'+avaliadores().map(k=>'<option value="'+k+'"'+(c.lote===k?' selected':'')+'>'+esc(nomeUser(k))+'</option>').join('')+'</select>':esc(nomeLote(c.lote));
+ return '<details open><summary>Respostas do formulário</summary><dl class="kv" style="margin:8px 0 0"><dt>Inscrição</dt><dd class="mono">'+String(c.insc).padStart(3,'0')+'</dd><dt>CPF</dt><dd class="mono">'+(c.cpf.length===11?fmt(c.cpf):esc(c.cpf||'—'))+(cpfOk(c.cpf)?'':' <span class="pill bad">dígito verificador não confere</span>')+'</dd><dt>E-mail</dt><dd>'+esc(c.email)+'</dd><dt>Avaliador</dt><dd>'+av+'</dd>'+
+ Object.keys(c.resp||{}).filter(k=>!k.startsWith('__')).map(k=>'<dt>'+esc(k)+'</dt><dd>'+esc(c.resp[k])+'</dd>').join('')+'</dl></details>'+
+ '<div class="tabs" role="tablist">'+T.map(t=>'<button role="tab" aria-selected="'+(ui.tab===t[0])+'" data-a="tab" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>'+corpo+
+ '<div class="row" style="border-top:1px solid var(--line);padding-top:12px">'+fecho+'</div>'}
+function janTabs(c){const e=EDITAIS[c.ed];return e.docs.map(d=>'<button aria-pressed="'+(ui.doc==='doc:'+d.k)+'" data-a="ver" data-doc="doc:'+d.k+'">'+esc(d.nome.split(' (')[0].replace(' com foto','').replace(' assinada',''))+'</button>').join('')+
+ (c.fatos?'':'<button aria-pressed="'+(ui.doc==='comp')+'" data-a="ver" data-doc="comp">Comprovantes</button>')+(ui.doc.startsWith('item:')?'<button aria-pressed="true">Comprovante do item</button>':'')}
+function janLarga(){try{return !!localStorage.getItem('ep-cred-jan')}catch(e){return false}}
+function vFicha(c){return '<div class="stack"><div class="row" id="ficha-topo">'+fichaTopo(c)+'</div><div class="ficha'+(janLarga()?' larga':'')+'"><section class="stack" id="ficha-dados">'+fichaDados(c)+'</section>'+
+ '<aside class="janela" id="janela" data-c="'+c.id+'"><header><div class="jan-hd"><strong>Janela de conferência</strong><button class="btn mini" data-a="jan-larga">'+(janLarga()?'Reduzir janela':'Ampliar janela')+'</button></div><div class="doctabs" id="jan-tabs">'+janTabs(c)+'</div></header><div class="sheetwrap'+(c.fatos?'':' real')+'" id="jan-corpo" data-k="'+esc(ui.doc+'|'+ui.docIdx)+'">'+folha(c)+'</div></aside></div></div>'}
+function atualizaFicha(c){const j=document.getElementById('janela');if(!j||j.dataset.c!==String(c.id))return false;
+ document.getElementById('ficha-topo').innerHTML=fichaTopo(c);document.getElementById('ficha-dados').innerHTML=fichaDados(c);document.getElementById('jan-tabs').innerHTML=janTabs(c);
+ const w=document.getElementById('jan-corpo'),k=ui.doc+'|'+ui.docIdx;if(w.dataset.k!==k){w.innerHTML=folha(c);w.dataset.k=k}return true}
+function addForm(cr){const us=cr.subs.filter(s=>s.tipo!=='nota');if(!us.length)return '';return '<details><summary>Adicionar item em '+esc(cr.curto||cr.nome)+'</summary><div class="row" style="margin-top:8px"><label class="ctl" for="ns-'+cr.k+'">Subcritério<select id="ns-'+cr.k+'">'+us.map(s=>'<option value="'+s.k+'">'+esc(s.nome)+'</option>').join('')+'</select></label><label class="ctl" for="nd-'+cr.k+'" style="flex:1;min-width:180px">Descrição<input type="text" id="nd-'+cr.k+'"></label><label class="ctl" for="nq-'+cr.k+'">Quantidade<input type="number" id="nq-'+cr.k+'" min="1" value="1" style="width:90px"></label><button class="btn" data-a="item-add" data-cr="'+cr.k+'">Adicionar</button></div></details>'}
+
+/* ---------- Edital ---------- */
+const configDe=e=>{const x=Object.assign({},e);delete x.id;delete x.numero;delete x.titulo;return x};
+
+/* ---------- Edital de teste ---------- */
+async function criarTeste(){const ano=new Date().getFullYear(),n=Object.values(EDITAIS).filter(x=>x.teste).length+1,id='teste-'+String(n).padStart(2,'0')+'-'+ano;
+ if(EDITAIS[id]){toast('Já existe um edital de teste com esse número');return}
+ const cfg=Object.assign(JSON.parse(JSON.stringify(configDe(MODELOS.A))),{teste:true,crono:[['Inscrições','datas fictícias'],['Resultado de habilitação','datas fictícias'],['Resultado preliminar','datas fictícias']]});
+ const ja=EDITAIS.A,us=USERS;EDITAIS.A=MODELOS.A;USERS=us.concat(['a','b','c'].filter(k=>!us.some(u=>u.k===k)).map(k=>({k,nome:'Exemplo',papel:'avaliador'})));let gerados;try{gerados=gerar('A',24,7+n)}finally{USERS=us;if(ja)EDITAIS.A=ja;else delete EDITAIS.A}
+ const numero='TESTE '+String(n).padStart(2,'0')+'/'+ano,titulo='Edital de teste — Oficinas de Mediação de Debates Públicos';
+ const er=await DB.salvarEdital({id,numero,titulo,config:cfg});if(er){toast('Não foi possível criar o edital: '+er);return}
+ EDITAIS[id]=Object.assign({},cfg,{id,numero,titulo});dados.cands[id]=[];
+ const rows=gerados.map(c=>({edital_id:id,insc:c.insc,nome:c.nome,cpf:c.cpf,email:c.email,flags:c.flags,arquivos:{},versao:0,
+  respostas:{'Ano de nascimento':String(c.nasc),'Município':c.cidade,'Apresentação':c.resumo,__nasc:String(c.nasc),__teste:'1',__chave:'teste-'+c.insc},
+  estado:{docs:{},itens:c.itens.map(it=>({id:it.id,sub:it.sub,desc:it.desc,qtd:it.qtd,comp:it.comp,st:null,qtdRec:0,motivo:''})),dims:{},duvidas:[],hist:[{q:nomeUser(ui.user),t:hoje(),o:'Inscrição de teste criada com dados fictícios'}],concl:null,rev:null,fatos:c.fatos}}));
+ try{const novos=await DB.inserirCands(rows);novos.forEach(x=>{const c=deRow(x);normalizar(c);dados.cands[id].push(c)})}catch(e){toast('O edital foi criado, mas os candidatos não: '+e.message);return}
+ ui.ed=id;ui.view='candidaturas';ui.ficha=null;if(location.hash!=='#candidaturas')location.hash='candidaturas';toast('Edital de teste criado com '+rows.length+' candidatos fictícios');render()}
+async function apagarTeste(){const e=ed();if(!e||!e.teste)return;
+ if(!window.confirm('Apagar definitivamente o '+e.numero+' e as '+lista().length+' candidaturas de teste? Não dá para desfazer.'))return;
+ const er=await DB.apagarEdital(e.id);if(er){toast('Não foi possível apagar: '+er);return}
+ delete EDITAIS[e.id];delete dados.cands[e.id];ui.ed=Object.keys(EDITAIS).slice(-1)[0]||null;ui.ficha=null;toast('Edital de teste apagado');render()}
+
+/* ---------- Importação da planilha do formulário ---------- */
+function parseCSV(t){t=t.replace(/^﻿/,'');const p=t.split(/\r?\n/)[0],n=s=>p.split(s).length,d=n('\t')>n(',')&&n('\t')>n(';')?'\t':n(';')>n(',')?';':',';
+ const rows=[];let row=[],cur='',q=false;
+ for(let i=0;i<t.length;i++){const ch=t[i];
+  if(q){if(ch==='"'){if(t[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}
+  else if(ch==='"')q=true;else if(ch===d){row.push(cur);cur=''}else if(ch==='\n'){row.push(cur);rows.push(row);row=[];cur=''}else if(ch!=='\r')cur+=ch}
+ if(cur!==''||row.length){row.push(cur);rows.push(row)}
+ return rows.filter(r=>r.some(x=>x.trim()!==''))}
+const semAcento=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function destinos(e){const o=[['','Ignorar'],['nome','Nome completo'],['cpf','CPF'],['email','E-mail'],['carimbo','Carimbo de data/hora'],['nasc','Data de nascimento'],['resp','Resposta (aparece na ficha)']];
+ e.docs.forEach(d=>o.push(['doc:'+d.k,'Arquivo: '+d.nome]));
+ if(e.modelo==='pontos')e.criterios.forEach(cr=>{o.push(['esc:'+cr.k,'Opções marcadas no formulário: '+cr.nome]);o.push(['compcr:'+cr.k,'Comprovantes do critério: '+cr.nome]);cr.subs.filter(s=>s.tipo!=='nota').forEach(s=>{o.push(['qtd:'+s.k,'Quantidade declarada: '+s.nome]);o.push(['comp:'+s.k,'Comprovantes: '+s.nome])})});
+ o.push(['comp','Outros comprovantes (arquivos)']);return o}
+function palpite(e,h,ex){const salvo=(e.mapa||{})[h];if(salvo!==undefined)return salvo;const s=semAcento(h),arq=/^https?:\/\//.test(String(ex||'').trim());
+ if(s.includes('carimbo'))return 'carimbo';
+ if(arq){const d=e.docs.find(x=>(!['comprovante','documento','declaracao','copia','arquivo'].includes(semAcento(x.nome).split(' ')[0])&&s.includes(semAcento(x.nome).split(' ')[0]))||(x.k==='id'&&s.includes('identi'))||(x.k==='end'&&(s.includes('endereco')||s.includes('residencia')))||(x.k==='aut'&&s.includes('autenticidade'))||(x.k==='cv'&&s.includes('curricul'))||(x.k==='dip'&&s.includes('diploma')));return d?'doc:'+d.k:'comp'}
+ if(s.includes('cpf'))return 'cpf';if(s.includes('e-mail')||s.includes('email'))return 'email';if(s.includes('nascimento'))return 'nasc';
+ if(s.includes('nome')&&!s.includes('social')&&!s.includes('mae'))return 'nome';return 'resp'}
+function vImportar(){const e=ed(),im=ui.imp;
+ if(!souCoord())return '<p class="note">A importação cabe à Coordenação.</p>';
+ if(!im)return '<div class="stack"><div><h2>Importar inscrições — Edital '+esc(e.numero)+'</h2><p class="note">No Google Planilhas de respostas do formulário, use Arquivo → Fazer download → Valores separados por vírgulas (.csv). Escolha o arquivo aqui ou cole o conteúdo. Importar de novo durante o período de inscrição não duplica quem já entrou.</p></div>'+
+  '<label class="ctl" for="imp-file">Arquivo .csv<input type="file" id="imp-file" accept=".csv,.tsv,.txt"></label><label class="ctl" for="imp-txt">Ou cole o conteúdo da planilha<textarea id="imp-txt" style="min-height:160px" spellcheck="false"></textarea></label><button class="btn pri" data-a="imp-ler" style="align-self:flex-start">Ler planilha</button></div>';
+ const ops=destinos(e),temNome=im.mapa.includes('nome');
+ return '<div class="stack"><div><h2>Conferir as colunas</h2><p class="note">'+im.linhas.length+' linhas lidas. Diga para onde vai cada coluna; o sistema já sugeriu. Colunas com links do Drive viram os arquivos da janela de conferência.</p></div>'+
+ '<div class="tw"><table><thead><tr><th>Coluna da planilha</th><th>Exemplo</th><th>Destino</th></tr></thead><tbody>'+im.cols.map((h,i)=>'<tr><td>'+esc(h)+'</td><td class="note">'+esc(String((im.linhas[0]||[])[i]||'').slice(0,60))+'</td><td><select id="im-'+i+'" data-c="imp-map" data-i="'+i+'" aria-label="Destino da coluna '+esc(h)+'">'+ops.map(o=>'<option value="'+o[0]+'"'+(im.mapa[i]===o[0]?' selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select></td></tr>').join('')+'</tbody></table></div>'+
+ (temNome?'':'<div class="box warn"><span>Indique qual coluna traz o nome completo.</span></div>')+
+ '<div class="row"><button class="btn pri" data-a="imp-importar"'+(temNome?'':' disabled')+'>Importar inscrições</button><button class="btn" data-a="imp-cancelar">Cancelar</button></div></div>'}
+async function importar(){const e=ed(),im=ui.imp,L=lista(),links=v=>String(v||'').split(/[,\s]+/).filter(x=>/^https?:\/\//.test(x));
+ const chaves=new Set(L.map(c=>(c.resp||{}).__chave).filter(Boolean)),cpfs={};L.forEach(c=>{if(c.cpf)cpfs[c.cpf]=c});
+ let insc=L.reduce((m,c)=>Math.max(m,c.insc||0),0),seq=0;const rows=[],dupExist=new Set();
+ for(const lin of im.linhas){const r={nome:'',cpf:'',email:'',resp:{},arq:{},itens:[],carimbo:''};
+  im.mapa.forEach((dst,i)=>{const v=String(lin[i]==null?'':lin[i]).trim(),h=im.cols[i];if(!dst||v==='')return;
+   if(dst==='nome')r.nome=v;else if(dst==='cpf')r.cpf=v.replace(/\D/g,'');else if(dst==='email')r.email=v;else if(dst==='carimbo')r.carimbo=v;
+   else if(dst==='nasc'){r.resp[h]=v;const y=v.match(/(19|20)\d\d/);if(y)r.resp.__nasc=y[0]}
+   else if(dst==='resp')r.resp[h]=v;
+   else if(dst.startsWith('desc:')){const k='__desc:'+dst.slice(5);r.resp[k]=r.resp[k]?r.resp[k]+'\n\n'+v:v}
+   else if(dst.startsWith('esc:')){const cr=(e.criterios||[]).find(x=>x.k===dst.slice(4)),vv=semAcento(v);if(cr)cr.subs.filter(x=>x.tipo!=='nota').forEach(x=>{if(vv.includes(semAcento(x.marca||x.nome)))r.itens.push({id:'i'+Date.now().toString(36)+(++seq),sub:x.k,desc:x.nome+' (marcado no formulário)',qtd:1,st:null,qtdRec:0,motivo:''})})}
+   else if(dst.startsWith('qtd:')){const q=parseInt(v.replace(/\D/g,''),10);if(q>0)r.itens.push({id:'i'+Date.now().toString(36)+(++seq),sub:dst.slice(4),desc:h,qtd:q,st:null,qtdRec:0,motivo:''})}
+   else{const u=links(v);if(u.length)r.arq[dst.startsWith('doc:')?dst.slice(4):dst]=(r.arq[dst.startsWith('doc:')?dst.slice(4):dst]||[]).concat(u)}});
+  if(!r.nome)continue;const chave=(r.carimbo||r.nome)+'|'+r.cpf;if(chaves.has(chave))continue;chaves.add(chave);r.resp.__chave=chave;
+  const flags=[];if(r.cpf&&!cpfOk(r.cpf))flags.push('CPF inválido');if(!r.cpf)flags.push('Sem CPF');
+  if(r.cpf&&cpfs[r.cpf]){flags.push('Inscrição duplicada');const o=cpfs[r.cpf];if(o.id)dupExist.add(o);else if(!o.flags.includes('Inscrição duplicada'))o.flags.push('Inscrição duplicada')}
+  const row={edital_id:e.id,insc:++insc,nome:r.nome,cpf:r.cpf,email:r.email,respostas:r.resp,arquivos:r.arq,estado:{docs:{},itens:r.itens,dims:{},duvidas:[],hist:[{q:nomeUser(ui.user),t:hoje(),o:'Inscrição importada da planilha do formulário'}],concl:null,rev:null},flags,versao:0};
+  if(r.cpf)cpfs[r.cpf]=row;rows.push(row)}
+ if(!rows.length){toast('Nenhuma inscrição nova na planilha');ui.imp=null;render();return}
+ let novos;try{novos=await DB.inserirCands(rows)}catch(er){toast('Não foi possível importar: '+er.message);return}
+ novos.forEach(x=>{const c=deRow(x);normalizar(c);L.push(c)});dados.cands[e.id]=L;
+ dupExist.forEach(o=>{if(!o.flags.includes('Inscrição duplicada')){o.flags.push('Inscrição duplicada');persist(o)}});
+ const mapa={};im.cols.forEach((h,i)=>{mapa[h]=im.mapa[i]});e.mapa=mapa;DB.salvarEdital({id:e.id,numero:e.numero,titulo:e.titulo,config:configDe(e)});
+ ui.imp=null;ui.view='candidaturas';if(location.hash!=='#candidaturas')location.hash='candidaturas';toast(novos.length+' inscrições importadas');render()}
+
+/* ---------- Equipe e exportação ---------- */
+const PAPEIS=[['pendente','Sem acesso'],['avaliador','Avaliador'],['cac','Membro da CAC'],['coord','Coordenação']];
+function vEquipe(){if(!souCoord())return '<p class="note">A gestão da equipe cabe à Coordenação.</p>';
+ return '<div class="stack"><div><h2>Equipe</h2><p class="note">Quem pode entrar no sistema e com qual perfil. Os logins são criados no painel do Supabase (Authentication → Users); aqui você define o nome e o perfil de cada um. Quem está como “Sem acesso” não vê nenhum dado.</p></div>'+
+ '<div class="tw"><table><thead><tr><th>Nome</th><th>Perfil</th></tr></thead><tbody>'+USERS.map(u=>'<tr><td><input type="text" id="pn-'+u.k+'" data-c="pf-nome" data-id="'+u.k+'" value="'+esc(u.nome)+'" aria-label="Nome"></td><td><select id="pp-'+u.k+'" data-c="pf-papel" data-id="'+u.k+'" aria-label="Perfil de '+esc(u.nome)+'"'+(u.k===ui.user?' disabled':'')+'>'+PAPEIS.map(p=>'<option value="'+p[0]+'"'+(u.papel===p[0]?' selected':'')+'>'+p[1]+'</option>').join('')+'</select>'+(u.k===ui.user?' <span class="note">você</span>':'')+'</td></tr>').join('')+'</tbody></table></div>'+
+ '<div class="box"><strong>Perfis</strong><span class="note">Avaliador: confere documentos e pontua as candidaturas. Membro da CAC: faz o mesmo e registra deliberações. Coordenação: além disso, cadastra editais, importa inscrições, distribui candidaturas e gere a equipe.</span></div></div>'}
+function baixar(nome,texto,tipo){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([texto],{type:tipo}));a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function exportarCSV(){const e=ed(),L=lista(),q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',cab=['inscricao','nome','cpf','email','avaliador','habilitacao','fundamento_habilitacao','merito'];
+ if(e.modelo==='pontos'){e.criterios.forEach(cr=>cab.push(cr.k));cab.push('total','fundamentacao')}else e.dims.forEach(d=>cab.push(d.k));cab.push('concluida_por','segunda_leitura');
+ const lin=L.map(c=>{const h=hab(c),m=merito(c),r=[c.insc,c.nome,c.cpf,c.email,nomeLote(c.lote),HAB_P[h][0],fundHab(c),m?MER_P[m][0]:''];
+  if(e.modelo==='pontos'){const p=pontos(c,'rec');e.criterios.forEach(cr=>r.push(m?p.crit[cr.k].v:''));r.push(m?p.total:'',m==='naocred'?fundMer(c):'')}else e.dims.forEach(d=>r.push(NIVEIS[(c.dims[d.k]||{}).n]||''));
+  r.push(c.concl?nomeUser(c.concl):'',c.rev?nomeUser(c.rev):'');return r.map(q).join(';')});
+ baixar('credenciamento-'+e.id+'-resultados.csv','﻿'+cab.join(';')+'\n'+lin.join('\n'),'text/csv;charset=utf-8')}
+function exportarJSON(){const e=ed();baixar('credenciamento-'+e.id+'-copia-completa.json',JSON.stringify({gerado_em:new Date().toISOString(),edital:e,candidaturas:lista().map(c=>({id:c.id,inscricao:c.insc,nome:c.nome,cpf:c.cpf,email:c.email,avaliador:c.lote,sinalizacoes:c.flags,respostas:c.resp,arquivos:c.arq,estado:estadoDe(c)})),entendimentos:dados.entend},null,1),'application/json')}
+const caixaExport=()=>'<div class="box" style="margin-top:16px"><strong>Cópia de segurança</strong><span class="note">O plano gratuito do banco não faz backup. Baixe uma cópia ao fim de cada etapa e guarde no SharePoint.</span><div class="row"><button class="btn" data-a="exp-csv">Baixar resultados (.csv)</button><button class="btn" data-a="exp-json">Baixar cópia completa (.json)</button></div></div>';
+
+function render(){const top=document.getElementById('topctl'),v=document.getElementById('view');
+ const fi=document.getElementById('fict'),teste=ui.fase==='app'&&!DEMO&&ed()&&ed().teste;fi.hidden=!(DEMO||teste);fi.textContent=DEMO?'Modo demonstração: dados fictícios, nada é gravado. Os documentos na janela de conferência são simulações.':'Edital de teste, criado para treinar a equipe. O que você fizer aqui fica gravado no banco, mas não vale para nenhum processo real.';
+ if(ui.fase!=='app'){document.getElementById('nav').innerHTML='';top.innerHTML='';v.innerHTML=ui.fase==='login'?vLogin():ui.fase==='pendente'?vPendente():'<p class="note">Carregando…</p>';return}
+ const eds=Object.values(EDITAIS);
+ top.innerHTML=(eds.length?'<label class="ctl" for="sel-ed">Edital<select id="sel-ed">'+eds.map(e=>'<option value="'+e.id+'"'+(ui.ed===e.id?' selected':'')+'>'+esc(e.numero+' — '+e.titulo)+'</option>').join('')+'</select></label>':'')+
+  (DEMO?'<label class="ctl" for="sel-user">Você está como<select id="sel-user">'+USERS.map(u=>'<option value="'+u.k+'"'+(ui.user===u.k?' selected':'')+'>'+esc(u.nome)+'</option>').join('')+'</select></label><button class="btn" data-a="reset">Restaurar exemplo</button>'
+   :'<span class="ctl">Você<strong class="quem">'+esc(nomeUser(ui.user))+'</strong></span><span class="note" id="status">'+esc(ui.status||'')+'</span><button class="btn" data-a="atualizar">Atualizar</button><button class="btn" data-a="senha">Trocar senha</button><button class="btn" data-a="sair">Sair</button>');
+ renderNav();const c=ui.ficha&&achar(ui.ficha);
+ if(ui.senha){v.innerHTML=vSenha();return}
+ if(!ed()&&!['edital','equipe'].includes(ui.view)){v.innerHTML=vSemEdital();return}
+ if(ui.view==='candidaturas'&&c){if(!atualizaFicha(c))v.innerHTML=vFicha(c);return}
+ v.innerHTML=ui.view==='painel'?vPainel()+(souCoord()?caixaExport():''):ui.view==='candidaturas'?vLista():ui.view==='distribuicao'?vDist():ui.view==='pauta-cac'?vPauta():ui.view==='publicacoes'?vPub():ui.view==='importar'?vImportar():ui.view==='equipe'?vEquipe():vEdital()}
+
+/* ---------- Ajustes de modelo: desempate, objeto, nota da comissão, mínimo por critério ---------- */
+(function(){const A=MODELOS.A;A.objeto='o credenciamento de profissionais para as '+A.titulo;A.desempIdade=true;
+ const ord={exp:1,pro:2,tit:3};A.criterios.forEach(cr=>{cr.desemp=ord[cr.k]||null});
+ MODELOS.B.objeto='o credenciamento de profissional para a '+MODELOS.B.titulo})();
+function critDesempate(e){const cs=(e.criterios||[]).filter(cr=>cr.desemp).sort((a,b)=>a.desemp-b.desemp);return cs.length?cs:(e.criterios||[])}
+function textoDesempate(e){const t=critDesempate(e).map(cr=>'maior pontuação em '+(cr.curto||cr.nome).toLowerCase());if(e.desempIdade)t.push('maior idade');return t.join('; ')}
+function atinge(c){const e=EDITAIS[c.ed],p=pontos(c,'rec');if(p.total<(e.minimo||0))return false;return (e.criterios||[]).every(cr=>!cr.minimo||p.crit[cr.k].v>=cr.minimo)}
+function fundMerito(c){const e=EDITAIS[c.ed],p=pontos(c,'rec'),out=[];
+ (e.criterios||[]).forEach(cr=>{if(cr.minimo&&p.crit[cr.k].v<cr.minimo)out.push('pontuação em '+(cr.curto||cr.nome).toLowerCase()+' inferior ao mínimo de '+cr.minimo+' pontos')});
+ if(p.total<(e.minimo||0))out.push('pontuação total inferior ao mínimo de '+e.minimo+' pontos'+(e.artMin?' ('+e.artMin+')':''));
+ const m=[...new Set(c.itens.filter(i=>i.motivo&&i.st!=='aceito').map(i=>i.motivo.toLowerCase().replace(/\.$/,'')))];
+ const t=out.concat(m.length?['itens não reconhecidos: '+m.join('; ')]:[]).join('; ');return t?t.charAt(0).toUpperCase()+t.slice(1)+'.':''}
+function itemNota(c,it,s,dv,b){const max=s.teto||0;
+ return '<div class="item st-'+(it.st||'')+'"><div class="hd"><div><strong>'+esc(s.nome)+'</strong><div class="note">Nota atribuída pela comissão, de 0 a '+max+' pontos.</div></div>'+(s.doc?'<button class="btn" data-a="ver" data-doc="doc:'+esc(s.doc)+'">Ver documento</button>':'')+'</div>'+
+ '<div class="row"><label class="ctl" for="nt-'+it.id+'">Nota<input type="number" id="nt-'+it.id+'" data-c="nota" data-id="'+it.id+'" min="0" max="'+max+'" step="0.5" value="'+(it.st==='aceito'?it.qtdRec:'')+'" style="width:110px"></label><div class="seg" role="group" aria-label="Dúvida sobre a nota">'+b('duvida','Dúvida','doubt')+'</div></div>'+
+ '<label class="ctl" for="nf-'+it.id+'">Fundamentação da nota<textarea id="nf-'+it.id+'" data-c="nota-f" data-id="'+it.id+'">'+esc(it.fund||'')+'</textarea></label>'+
+ (it.st==='duvida'?(dv?'<div class="box doubt"><strong>'+(dv.aberta?'Na pauta da CAC':'Deliberado pela CAC')+'</strong><span>'+esc(dv.texto)+'</span></div>':'<div class="box doubt"><label class="ctl" for="dv-'+it.id+'">Qual é a dúvida? (a CAC lê este texto)<textarea id="dv-'+it.id+'"></textarea></label><button class="btn pri" data-a="duv-item" data-id="'+it.id+'" style="align-self:flex-start">Enviar à pauta da CAC</button></div>'):'')+
+ (dv&&!dv.aberta?'<div class="note">CAC: '+esc(dv.fundamento||'')+'</div>':'')+'</div>'}
+function notaMudou(c,t){const it=c.itens.find(i=>i.id===t.dataset.id),s=subDe(EDITAIS[c.ed],it.sub);
+ if(t.dataset.c==='nota-f'){it.fund=t.value;registrar(c,'Fundamentação da nota em “'+it.desc+'” atualizada');return}
+ c.duvidas=c.duvidas.filter(d=>!(d.aberta&&d.alvo===it.id));
+ if(t.value===''){it.st=null;it.qtdRec=0;registrar(c,'Nota retirada: '+it.desc);return}
+ const v=Math.max(0,Math.min(s.teto||0,Number(t.value)||0));it.st='aceito';it.qtdRec=v;registrar(c,'Nota atribuída em “'+it.desc+'”: '+v)}
+
+/* ---------- Editor de edital em blocos ---------- */
+const NOVO={docs:()=>({k:'',nome:'',art:'',sanavel:false,motivos:[]}),
+ criterios:()=>({k:'',nome:'',curto:'',teto:10,minimo:null,modo:'soma',desemp:null,subs:[NOVO.subs()]}),
+ subs:()=>({k:'',nome:'',tipo:'unidade',pts:1,un:'unidade',teto:null}),
+ dims:()=>({k:'',nome:'',chave:false}),crono:()=>['','']};
+const pegar=(o,p)=>p.split('.').reduce((x,k)=>x==null?x:x[k],o);
+function porEm(o,p,v){const ks=p.split('.');let x=o;ks.slice(0,-1).forEach(k=>{x=x[k]});x[ks[ks.length-1]]=v}
+function completar(cfg){if(cfg.modelo==='dimensoes'){if(!Array.isArray(cfg.dims)||!cfg.dims.length)cfg.dims=[NOVO.dims()];if(cfg.regra==null)cfg.regra=MODELOS.B.regra}
+ else{if(!Array.isArray(cfg.criterios)||!cfg.criterios.length)cfg.criterios=[NOVO.criterios()];if(cfg.minimo==null)cfg.minimo=0}
+ if(!Array.isArray(cfg.docs))cfg.docs=[];if(!Array.isArray(cfg.crono))cfg.crono=[];return cfg}
+function abrirEditor(e,base){const cfg=completar(JSON.parse(JSON.stringify(base||configDe(e))));
+ ui.editando={id:e?e.id:null,numero:e?e.numero:'',titulo:e?e.titulo:'',cfg,n:e?(dados.cands[e.id]||[]).length:0}}
+function campo(rot,p,tipo,o){o=o||{};const x=ui.editando,v=p.charAt(0)==='#'?x[p.slice(1)]:pegar(x.cfg,p),id='ef-'+p.replace(/[^\w]/g,'-');
+ const at=' id="'+id+'" data-c="edf" data-p="'+p+'" data-t="'+tipo+'"';
+ if(tipo==='bool')return '<label class="row chk" for="'+id+'"><input type="checkbox"'+at+(v?' checked':'')+'> '+rot+'</label>';
+ let ctl;
+ if(tipo==='sel')ctl='<select'+at+'>'+o.op.map(([k,t])=>'<option value="'+esc(k)+'"'+(String(v==null?'':v)===String(k)?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select>';
+ else if(tipo==='linhas')ctl='<textarea'+at+' rows="'+(o.rows||3)+'">'+esc((v||[]).join('\n'))+'</textarea>';
+ else if(tipo==='area')ctl='<textarea'+at+' rows="'+(o.rows||3)+'">'+esc(v||'')+'</textarea>';
+ else ctl='<input type="'+(tipo==='num'?'number':'text')+'"'+at+' value="'+esc(v==null?'':v)+'"'+(o.ph?' placeholder="'+esc(o.ph)+'"':'')+(tipo==='num'?' step="any" style="width:120px"':'')+'>';
+ return '<label class="ctl'+(o.larga?' larga':'')+'" for="'+id+'">'+rot+ctl+(o.dica?'<span class="dica">'+o.dica+'</span>':'')+'</label>'}
+function cabBloco(t,lista,i,n){return '<div class="bloco-hd"><strong>'+t+'</strong><div class="row">'+(i>0?'<button class="btn mini" data-a="ed-mov" data-p="'+lista+'" data-i="'+i+'" data-d="-1" aria-label="Subir">↑</button>':'')+(i<n-1?'<button class="btn mini" data-a="ed-mov" data-p="'+lista+'" data-i="'+i+'" data-d="1" aria-label="Descer">↓</button>':'')+'<button class="btn mini" data-a="ed-del" data-p="'+lista+'" data-i="'+i+'">Remover</button></div></div>'}
+const botaoAdd=(lista,tipo,rot)=>'<button class="btn" data-a="ed-add" data-p="'+lista+'" data-k="'+tipo+'" style="align-self:flex-start">+ '+rot+'</button>';
+function vEditor(){const x=ui.editando,c=x.cfg,pt=c.modelo!=='dimensoes';
+ const docOps=[['','(nenhum)']].concat(c.docs.filter(d=>d.nome).map((d,i)=>[d.k||('#'+i),d.nome]));
+ const docs=c.docs.map((d,i)=>'<div class="bloco">'+cabBloco('Documento '+(i+1)+(d.nome?' — '+esc(d.nome):''),'docs',i,c.docs.length)+
+  '<div class="grid2">'+campo('Nome do documento','docs.'+i+'.nome','txt',{ph:'Ex.: Diploma de graduação (frente e verso)',larga:true})+campo('Dispositivo do edital','docs.'+i+'.art','txt',{ph:'Ex.: art. 8º, II, “d”'})+'</div>'+
+  campo('Admite saneamento (pendência com prazo para corrigir)','docs.'+i+'.sanavel','bool')+
+  campo('Motivos padronizados de irregularidade','docs.'+i+'.motivos','linhas',{dica:'Um por linha. É o texto que vai para a publicação.',rows:3})+'</div>').join('');
+ const crits=pt?c.criterios.map((cr,i)=>'<div class="bloco">'+cabBloco('Critério '+(i+1)+(cr.nome?' — '+esc(cr.nome):''),'criterios',i,c.criterios.length)+
+  '<div class="grid2">'+campo('Nome','criterios.'+i+'.nome','txt',{ph:'Ex.: Experiência profissional',larga:true})+campo('Nome curto (tabelas)','criterios.'+i+'.curto','txt',{ph:'Ex.: Experiência'})+campo('Pontuação máxima','criterios.'+i+'.teto','num')+campo('Mínimo no critério','criterios.'+i+'.minimo','num',{dica:'Deixe vazio se não houver.'})+
+  campo('Como somar','criterios.'+i+'.modo','sel',{op:[['soma','Somar os subcritérios'],['maior','Vale só o maior (ex.: titulação)']]})+campo('Ordem no desempate','criterios.'+i+'.desemp','num',{dica:'1 = primeiro. Vazio = não entra.'})+'</div>'+
+  '<div class="stack" style="gap:8px"><span class="sub-t">Subcritérios</span>'+cr.subs.map((s,j)=>{const b='criterios.'+i+'.subs';const nota=s.tipo==='nota';
+   return '<div class="bloco">'+cabBloco('Subcritério '+(j+1)+(s.nome?' — '+esc(s.nome):''),b,j,cr.subs.length)+'<div class="grid2">'+campo('Nome',b+'.'+j+'.nome','txt',{ph:nota?'Ex.: Proposta de pesquisa':'Ex.: Condução de oficinas',larga:true})+
+   campo('Tipo',b+'.'+j+'.tipo','sel',{op:[['unidade','Por unidade comprovada'],['nota','Nota atribuída pela comissão']]})+
+   (nota?campo('Nota máxima',b+'.'+j+'.teto','num')+campo('Documento avaliado',b+'.'+j+'.doc','sel',{op:docOps}):campo('Pontos por unidade',b+'.'+j+'.pts','num')+campo('Unidade',b+'.'+j+'.un','txt',{ph:'oficina, semestre, título'})+campo('Teto do subcritério',b+'.'+j+'.teto','num',{dica:'Vazio = sem teto próprio.'}))+'</div></div>'}).join('')+botaoAdd('criterios.'+i+'.subs','subs','Adicionar subcritério')+'</div></div>').join(''):'';
+ const dims=!pt?c.dims.map((d,i)=>'<div class="bloco">'+cabBloco('Dimensão '+(i+1),'dims',i,c.dims.length)+'<div class="grid2">'+campo('Nome','dims.'+i+'.nome','txt',{ph:'Ex.: Familiaridade com o objeto',larga:true})+'</div>'+campo('Obrigatória em “atende plenamente”','dims.'+i+'.chave','bool')+'</div>').join(''):'';
+ const crono=c.crono.map((r,i)=>'<div class="bloco">'+cabBloco('Etapa '+(i+1),'crono',i,c.crono.length)+'<div class="grid2">'+campo('Etapa','crono.'+i+'.0','txt',{ph:'Ex.: Resultado preliminar',larga:true})+campo('Data ou período','crono.'+i+'.1','txt',{ph:'Ex.: 09/04/2027'})+'</div></div>').join('');
+ const soma=pt?c.criterios.reduce((s,cr)=>s+(Number(cr.teto)||0),0):0;
+ return '<div class="stack editor"><div><h2>'+(x.id?'Editar o Edital '+esc(x.numero):'Novo edital')+'</h2><p class="note">Preencha cada parte e acrescente blocos conforme o edital. Nada é gravado até você clicar em Salvar edital.</p></div>'+
+ (x.n?'<div class="box warn"><strong>Este edital já tem '+x.n+' inscrições.</strong><span>Renomear e corrigir textos é seguro. Apagar um documento, critério ou subcritério faz sumir da conta as decisões já tomadas sobre ele.</span></div>':'')+
+ '<section class="stack"><h3>Identificação</h3><div class="grid2">'+campo('Número','#numero','txt',{ph:'Ex.: EP 03/2026'})+campo('Título','#titulo','txt',{ph:'Ex.: Oficinas de Preparação para Participação Qualificada',larga:true})+'</div>'+
+ campo('Objeto, como aparece no memorando','objeto','area',{rows:2,dica:'Completa a frase “…que versa sobre ___”.'})+
+ '<div class="grid2">'+campo('Forma de avaliação','modelo','sel',{op:[['pontos','Pontuação por critérios'],['dimensoes','Dimensões e níveis']]})+campo('Prazo para sanar pendência','prazoPend','txt',{ph:'Ex.: 5 dias úteis'})+'</div></section>'+
+ '<section class="stack"><h3>Documentos exigidos</h3><p class="note">Cada documento vira uma linha da conferência de habilitação.</p>'+docs+botaoAdd('docs','docs','Adicionar documento')+'</section>'+
+ (pt?'<section class="stack"><h3>Pontuação</h3><div class="grid2">'+campo('Pontuação mínima total','minimo','num')+campo('Dispositivo do mínimo','artMin','txt',{ph:'Ex.: art. 26, § 1º'})+'</div>'+
+  '<p class="note">Soma das pontuações máximas: <strong>'+soma+'</strong> pontos.</p>'+crits+botaoAdd('criterios','criterios','Adicionar critério')+
+  campo('Por fim, desempatar pela maior idade','desempIdade','bool')+
+  campo('Motivos para não reconhecer um item','motItem','linhas',{rows:4,dica:'Um por linha. Vazio = lista padrão do sistema.'})+'</section>'
+ :'<section class="stack"><h3>Dimensões</h3>'+dims+botaoAdd('dims','dims','Adicionar dimensão')+campo('Regra de credenciamento','regra','area',{rows:3})+'</section>')+
+ '<section class="stack"><h3>Cronograma</h3>'+crono+botaoAdd('crono','crono','Adicionar etapa')+'</section>'+
+ '<details><summary>Modo avançado: configuração em JSON</summary><div class="stack" style="margin-top:8px"><textarea id="ee-json" class="mono" style="min-height:320px" spellcheck="false">'+esc(JSON.stringify(c,null,2))+'</textarea><button class="btn" data-a="ed-json" style="align-self:flex-start">Aplicar este JSON ao formulário</button></div></details>'+
+ '<div class="row barra-salvar"><button class="btn pri" data-a="ed-salvar">Salvar edital</button><button class="btn" data-a="ed-cancelar">Cancelar</button></div></div>'}
+function edCampo(t){const x=ui.editando;if(!x)return false;const p=t.dataset.p,tp=t.dataset.t;let v;
+ if(tp==='bool')v=t.checked;else if(tp==='num')v=t.value===''?null:Number(t.value);else if(tp==='linhas')v=t.value.split('\n').map(s=>s.trim()).filter(Boolean);else v=t.value;
+ if(p.charAt(0)==='#'){x[p.slice(1)]=v.trim?v.trim():v;return false}
+ if(/\.doc$/.test(p)&&String(v).charAt(0)==='#'){const d=x.cfg.docs[+v.slice(1)];if(d){if(!d.k)chaves(x.cfg);v=d.k}}
+ porEm(x.cfg,p,v);if(p==='modelo')completar(x.cfg);
+ return tp==='sel'||tp==='bool'||/\.nome$/.test(p)||/teto$/.test(p)}
+function edAcao(a,b){const x=ui.editando;if(!x)return;const c=x.cfg,p=b.dataset.p,arr=pegar(c,p),i=+b.dataset.i;
+ if(a==='ed-add')arr.push(NOVO[b.dataset.k]());
+ else if(a==='ed-del'){if((p==='docs'||p==='criterios'||p==='dims'||/subs$/.test(p))&&arr.length===1&&p!=='docs'){toast('É preciso manter ao menos um item aqui');return}arr.splice(i,1)}
+ else if(a==='ed-mov'){const j=i+Number(b.dataset.d);if(j<0||j>=arr.length)return;const t=arr[i];arr[i]=arr[j];arr[j]=t}}
+function chaves(cfg){const slug=s=>semAcento(s||'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,24)||'item';
+ const dar=(lista,pref)=>{const us=new Set();(lista||[]).forEach(o=>{if(o.k&&!us.has(o.k)){us.add(o.k);return}let b=pref+slug(o.nome),k=b,n=2;while(us.has(k))k=b+'-'+(n++);o.k=k;us.add(k)})};
+ dar(cfg.docs,'');dar(cfg.criterios,'c-');dar([].concat(...(cfg.criterios||[]).map(cr=>cr.subs||[])),'s-');dar(cfg.dims,'d-')}
+function validarConfig(c){if(!c||typeof c!=='object')return 'A configuração precisa ser um objeto.';
+ if(!['pontos','dimensoes'].includes(c.modelo))return 'Escolha a forma de avaliação.';
+ if(!Array.isArray(c.docs)||c.docs.some(d=>!d.nome))return 'Todo documento exigido precisa de nome.';
+ if(c.modelo==='pontos'){if(typeof c.minimo!=='number')return 'Informe a pontuação mínima total (pode ser 0).';
+  if(!Array.isArray(c.criterios)||!c.criterios.length)return 'Inclua ao menos um critério de pontuação.';
+  for(const cr of c.criterios){if(!cr.nome)return 'Todo critério precisa de nome.';if(typeof cr.teto!=='number')return 'Informe a pontuação máxima do critério “'+cr.nome+'”.';
+   if(!Array.isArray(cr.subs)||!cr.subs.length)return 'O critério “'+cr.nome+'” precisa de ao menos um subcritério.';
+   for(const s of cr.subs){if(!s.nome)return 'Todo subcritério de “'+cr.nome+'” precisa de nome.';
+    if(s.tipo==='nota'?typeof s.teto!=='number':typeof s.pts!=='number')return 'Informe '+(s.tipo==='nota'?'a nota máxima':'os pontos por unidade')+' de “'+s.nome+'”.'}}}
+ else if(!Array.isArray(c.dims)||!c.dims.length||c.dims.some(d=>!d.nome))return 'Toda dimensão precisa de nome.';
+ return null}
+async function salvarEditor(){const x=ui.editando;
+ if(x.jsonSujo&&x.jsonSujo!==JSON.stringify(x.cfg,null,2)){try{x.cfg=completar(JSON.parse(x.jsonSujo))}catch(er){toast('O JSON do modo avançado tem um erro e não foi aplicado: '+er.message);return}x.jsonSujo=null;
+  document.querySelectorAll('[data-c="edf"][data-p^="#"]').forEach(t=>edCampo(t));toast('JSON do modo avançado aplicado')}
+ else document.querySelectorAll('[data-c="edf"]').forEach(t=>{if(t.dataset.t!=='bool'&&t.dataset.t!=='sel')edCampo(t)});
+ if(!x.numero||!x.titulo){toast('Informe número e título do edital');return}
+ const cfg=JSON.parse(JSON.stringify(x.cfg));cfg.crono=(cfg.crono||[]).filter(r=>r[0]||r[1]);
+ if(!cfg.motItem||!cfg.motItem.length)delete cfg.motItem;chaves(cfg);
+ const er=validarConfig(cfg);if(er){toast(er);return}
+ const id=x.id||('ep-'+x.numero.toLowerCase().replace(/[^0-9a-z]+/g,'-').replace(/^ep-|^-|-$/g,''));
+ if(!x.id&&EDITAIS[id]){toast('Já existe um edital com esse número');return}
+ const er2=await DB.salvarEdital({id,numero:x.numero,titulo:x.titulo,config:cfg});if(er2){toast('Não foi possível salvar: '+er2);return}
+ EDITAIS[id]=Object.assign({},cfg,{id,numero:x.numero,titulo:x.titulo});dados.cands[id]=dados.cands[id]||[];dados.cands[id].forEach(normalizar);
+ ui.ed=id;ui.editando=null;toast('Edital salvo');render()}
+function vEdital(){const e=ed(),coord=souCoord();
+ if(ui.editando&&coord)return vEditor();
+ const botoes=coord?'<div class="row">'+(e?'<button class="btn" data-a="ed-editar">Editar este edital</button>':'')+'<button class="btn" data-a="ed-novo" data-m="A">Novo edital por pontos</button><button class="btn" data-a="ed-novo" data-m="B">Novo edital por dimensões</button><button class="btn" data-a="ed-teste">Criar edital de teste</button>'+(e&&e.teste?'<button class="btn" data-a="ed-teste-apagar">Apagar este edital de teste</button>':'')+'</div><p class="note">“Novo edital” abre um formulário já preenchido com um modelo, para você ajustar. O edital de teste traz 24 candidatos e documentos fictícios.</p>':'';
+ if(!e)return '<div class="stack"><h2>Nenhum edital cadastrado</h2>'+botoes+'</div>';
+ const dz=critDesempate(e);
+ return '<div class="stack"><div><h2>Configuração do Edital '+esc(e.numero)+'</h2><p class="note">'+esc(e.titulo)+'. As telas de habilitação, mérito e publicação são montadas a partir desta configuração.</p></div>'+botoes+
+ (e.objeto?'<p><strong>Objeto:</strong> '+esc(e.objeto)+'</p>':'')+
+ '<div><h3>Documentos exigidos</h3><div class="tw"><table><thead><tr><th>Documento</th><th>Dispositivo</th><th>Admite saneamento</th><th>Motivos padronizados</th></tr></thead><tbody>'+e.docs.map(d=>'<tr><td>'+esc(d.nome)+'</td><td>'+esc(d.art||'')+'</td><td>'+(d.sanavel?'Sim, em '+esc(e.prazoPend||'prazo do edital'):'Não')+'</td><td>'+motivos(d.k).map(esc).join('; ')+'</td></tr>').join('')+'</tbody></table></div></div>'+
+ (e.modelo==='pontos'?'<div><h3>Critérios de pontuação</h3><div class="tw"><table><thead><tr><th>Critério</th><th>Subcritério</th><th>Forma</th><th class="num">Pontos</th><th class="num">Teto do subcritério</th><th class="num">Máximo do critério</th><th class="num">Mínimo</th></tr></thead><tbody>'+e.criterios.map(cr=>cr.subs.map((s,i)=>'<tr><td>'+(i?'':esc(cr.nome)+(cr.modo==='maior'?' (vale o maior)':''))+'</td><td>'+esc(s.nome)+'</td><td>'+(s.tipo==='nota'?'Nota da comissão':'Por '+esc(s.un||'unidade'))+'</td><td class="num">'+(s.tipo==='nota'?'0 a '+s.teto:s.pts)+'</td><td class="num">'+(s.tipo==='nota'?'—':(s.teto||'—'))+'</td><td class="num">'+(i?'':cr.teto)+'</td><td class="num">'+(i?'':(cr.minimo||'—'))+'</td></tr>').join('')).join('')+'</tbody></table></div><p class="note">Mínimo total para credenciamento: '+e.minimo+' pontos'+(e.artMin?' ('+esc(e.artMin)+')':'')+'. Desempate: '+esc(textoDesempate(e)||'não definido')+'.</p></div>'
+  :'<div><h3>Dimensões</h3><ul>'+e.dims.map(d=>'<li>'+esc(d.nome)+(d.chave?' (obrigatória em “atende plenamente”)':'')+'</li>').join('')+'</ul><p class="note">'+esc(e.regra||'')+'</p></div>')+
+ ((e.crono||[]).length?'<div><h3>Cronograma</h3><div class="tw"><table><tbody>'+e.crono.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join('')+'</tbody></table></div></div>':'')+'</div>'}
+
+/* ---------- Publicações: um modelo de peça usado na prévia e no .docx ---------- */
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const porExtenso=iso=>{const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?(+m[3]===1?'1º':m[3])+' de '+MESES[+m[2]-1]+' de '+m[1]:''};
+const hojeISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function pubOpts(){const k='ep-cred-pub-'+ui.ed;let o=null;try{o=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}
+ o=Object.assign({memo:'',data:hojeISO(),doe:'',assin:'Ana Exemplo',cargo:'Diretora Executiva',versao:'pub'},o||{});ui.pubOpts=o;return o}
+function guardarPubOpts(){try{localStorage.setItem('ep-cred-pub-'+ui.ed,JSON.stringify(ui.pubOpts))}catch(e){}}
+function bloqueio(tipo){const L=lista();
+ if(tipo==='hab'){const n=L.filter(c=>['analise','duvida'].includes(hab(c))).length;return n?n+' inscrições sem conferência concluída ou com dúvida de habilitação aberta na CAC.':''}
+ const base=L.filter(c=>['hab','pend'].includes(hab(c))),a=base.filter(c=>['analise','duvida'].includes(merito(c))).length+L.filter(c=>['analise','duvida'].includes(hab(c))).length,r=base.filter(c=>!c.rev&&['cred','naocred'].includes(merito(c))).length;
+ return a||r?((a?a+' inscrições com avaliação ou dúvida em aberto. ':'')+(r?r+' sem 2ª leitura.':'')).trim():''}
+function peca(tipo){const e=ed(),L=lista(),alfa=(a,b)=>a.nome.localeCompare(b.nome,'pt'),porCpf=(a,b)=>a.cpf.slice(3,9).localeCompare(b.cpf.slice(3,9)),num=e.numero;
+ const P={secoes:[],fecho:[]};
+ if(tipo==='hab'){const H=L.filter(c=>hab(c)==='hab').sort(alfa),Pd=L.filter(c=>hab(c)==='pend').sort(alfa),N=L.filter(c=>hab(c)==='nao').sort(porCpf);
+  P.nomePeca='resultado_preliminar_habilitacao';P.memo='resultado preliminar de habilitação do processo de credenciamento do Edital '+num;
+  P.titulo='RESULTADO PRELIMINAR DA HABILITAÇÃO NO PROCESSO DE CREDENCIAMENTO DE QUE TRATA O EDITAL '+num.toUpperCase();
+  P.preambulo=['A Comissão de Avaliação e Credenciamento da Escola do Parlamento torna pública a relação das inscrições habilitadas, habilitadas com pendência documental e não habilitadas no processo de credenciamento de que trata o Edital '+num+', que versa sobre '+(e.objeto||e.titulo)+'.',
+   'Em observância à Lei Federal nº 13.709/2018 (Lei Geral de Proteção de Dados Pessoais), as inscrições não habilitadas são identificadas pelo CPF parcialmente ocultado.'];
+  const pares=[];for(let i=0;i<H.length;i+=2)pares.push([H[i].nome,H[i+1]?H[i+1].nome:'']);
+  P.secoes.push({titulo:'1. INSCRIÇÕES HABILITADAS',tab:{cols:[['Nome completo',50,'e'],['Nome completo',50,'e']],rows:pares},vazio:'Nenhuma inscrição nesta situação.'});
+  P.secoes.push({titulo:'2. INSCRIÇÕES HABILITADAS COM PENDÊNCIA DOCUMENTAL',tab:{cols:[['Nome completo',40,'e'],['Pendência',60,'e']],rows:Pd.map(c=>[c.nome,fundHab(c)])},vazio:'Nenhuma inscrição nesta situação.',depois:Pd.length?['A pendência deve ser sanada no prazo de '+(e.prazoPend||'previsto no edital')+', contado do primeiro dia útil seguinte a esta publicação, sob pena de inabilitação.']:[]});
+  P.secoes.push({titulo:'3. INSCRIÇÕES NÃO HABILITADAS',tab:{cols:[['CPF (parcialmente ocultado)',26,'c'],['Motivo',74,'e']],rows:N.map(c=>[mask(c.cpf),fundHab(c)]),nomes:N.map(c=>c.nome)},vazio:'Nenhuma inscrição nesta situação.'});
+  P.fecho.push('Cabe recurso, na forma e no prazo previstos no Edital '+num+'.')}
+ else{const base=L.filter(c=>['hab','pend'].includes(hab(c))),C=base.filter(c=>merito(c)==='cred'),N=base.filter(c=>merito(c)==='naocred').sort(porCpf);
+  P.nomePeca='resultado_preliminar';P.memo='resultado preliminar do processo de credenciamento do Edital '+num;
+  P.titulo='RESULTADO PRELIMINAR DO PROCESSO DE CREDENCIAMENTO DE QUE TRATA O EDITAL '+num.toUpperCase();
+  if(e.modelo==='pontos'){const crs=e.criterios,pc=new Map(base.map(c=>[c,pontos(c,'rec')])),dz=critDesempate(e);
+   C.sort((a,b)=>{const x=pc.get(a),y=pc.get(b);if(y.total!==x.total)return y.total-x.total;for(const cr of dz){const d=y.crit[cr.k].v-x.crit[cr.k].v;if(d)return d}if(e.desempIdade)return (a.nasc||9999)-(b.nasc||9999);return alfa(a,b)});
+   const w=Math.max(11,Math.floor(48/(crs.length+1))),notas=c=>{const p=pc.get(c);return crs.map(cr=>String(p.crit[cr.k].v)).concat([String(p.total)])};
+   P.preambulo=['A Comissão de Avaliação e Credenciamento da Escola do Parlamento torna público o resultado preliminar do processo de credenciamento de que trata o Edital '+num+', que versa sobre '+(e.objeto||e.titulo)+'.',
+    'A pontuação mínima para credenciamento é de '+e.minimo+' pontos'+(e.artMin?', conforme o '+e.artMin+' do Edital':'')+(crs.some(cr=>cr.minimo)?', observados os mínimos por critério previstos no Edital':'')+'. '+(textoDesempate(e)?'Em caso de empate, adota-se, nesta ordem: '+textoDesempate(e)+'.':''),
+    'Em observância à Lei Federal nº 13.709/2018 (Lei Geral de Proteção de Dados Pessoais), os candidatos não credenciados são identificados pelo CPF parcialmente ocultado.'];
+   P.secoes.push({titulo:'I — CANDIDATOS CREDENCIADOS, POR ORDEM DE CLASSIFICAÇÃO',tab:{cols:[['Class.',8,'c'],['Nome completo',100-8-w*(crs.length+1),'e']].concat(crs.map(cr=>[cr.curto||cr.nome,w,'c'])).concat([['Total',w,'c']]),rows:C.map((c,i)=>[(i+1)+'º',c.nome].concat(notas(c)))},vazio:'Nenhum candidato nesta situação.'});
+   const w2=Math.max(11,Math.floor(50/(crs.length+1)));
+   P.secoes.push({titulo:'II — CANDIDATOS NÃO CREDENCIADOS',tab:{cols:[['CPF (parcialmente ocultado)',16,'c']].concat(crs.map(cr=>[cr.curto||cr.nome,w2,'c'])).concat([['Total',w2,'c'],['Fundamentação',Math.max(24,100-16-w2*(crs.length+1)),'e']]),rows:N.map(c=>[mask(c.cpf)].concat(notas(c)).concat([fundMerito(c)])),nomes:N.map(c=>c.nome)},vazio:'Nenhum candidato nesta situação.'})}
+  else{C.sort(alfa);const ds=e.dims,w=Math.floor(74/ds.length);
+   P.preambulo=['A Comissão de Avaliação e Credenciamento da Escola do Parlamento torna público o resultado preliminar da análise por dimensões no processo de credenciamento de que trata o Edital '+num+', que versa sobre '+(e.objeto||e.titulo)+'.',e.regra||'',
+    'Em observância à Lei Federal nº 13.709/2018 (Lei Geral de Proteção de Dados Pessoais), os candidatos não credenciados são identificados pelo CPF parcialmente ocultado.'].filter(Boolean);
+   P.secoes.push({titulo:'I — CANDIDATOS CREDENCIADOS, POR ORDEM ALFABÉTICA',tab:{cols:[['Nome completo',100,'e']],rows:C.map(c=>[c.nome])},vazio:'Nenhum candidato nesta situação.'});
+   P.secoes.push({titulo:'II — CANDIDATOS NÃO CREDENCIADOS',tab:{cols:[['CPF (parcialmente ocultado)',26,'c']].concat(ds.map((d,i)=>['Dimensão '+(i+1),w,'c'])),rows:N.map(c=>[mask(c.cpf)].concat(ds.map(d=>NIVEIS[(c.dims[d.k]||{}).n]||'—'))),nomes:N.map(c=>c.nome)},vazio:'Nenhum candidato nesta situação.'})}
+  P.fecho.push('Cabe recurso, na forma e no prazo previstos no Edital '+num+'.')}
+ return P}
+function pecaHTML(P,o){const intern=o.versao==='int',cab=n=>'<span class="cab-int">'+n+'</span>';
+ const tab=s=>{if(!s.tab.rows.length)return '<p>'+esc(s.vazio)+'</p>';const cols=s.tab.cols.concat(intern&&s.tab.nomes?[['Nome (controle interno)',0,'e']]:[]);
+  return '<table><thead><tr>'+cols.map(c=>'<th>'+esc(c[0])+'</th>').join('')+'</tr></thead><tbody>'+s.tab.rows.map((r,i)=>'<tr>'+r.map((v,j)=>'<td'+(s.tab.cols[j][2]==='c'?' class="c"':'')+'>'+esc(v)+'</td>').join('')+(intern&&s.tab.nomes?'<td class="int">'+esc(s.tab.nomes[i])+'</td>':'')+'</tr>').join('')+'</tbody></table>'};
+ return (intern?'<p class="int"><strong>VERSÃO DE CONTROLE INTERNO: CONTÉM NOMES. NÃO ENVIAR PARA PUBLICAÇÃO.</strong></p>':'')+
+ '<p class="c"><strong>SECRETARIA DA CÂMARA</strong></p><p class="c"><strong>ESCOLA DO PARLAMENTO</strong></p><p><strong>'+esc(P.titulo)+'</strong></p>'+P.preambulo.map(t=>'<p>'+esc(t)+'</p>').join('')+
+ P.secoes.map(s=>'<p><strong>'+esc(s.titulo)+'</strong></p>'+tab(s)+(s.depois||[]).map(t=>'<p>'+esc(t)+'</p>').join('')).join('')+P.fecho.map(t=>'<p>'+esc(t)+'</p>').join('')+
+ '<p>São Paulo, '+esc(porExtenso(o.data))+'.</p><p><strong>Comissão de Avaliação e Credenciamento</strong><br><strong>Escola do Parlamento</strong></p>'}
+function vPub(){const e=ed(),o=pubOpts(),P=peca(ui.pub),bl=bloqueio(ui.pub),intern=o.versao==='int',num=(e.numero.match(/\d+\/\d{4}/)||[''])[0];
+ const pode=!bl||intern,falta=!o.memo?'Informe o número do memorando.':'';
+ return '<div class="stack"><div><h2>Publicações</h2><p class="note">A peça é montada a partir das fichas. O arquivo .docx sai no desenho do memorando da Escola, em A4: o memorando à SGA.1 na primeira página e o texto a publicar a partir da segunda.</p></div>'+
+ '<div class="row"><div class="seg" role="group" aria-label="Peça"><button aria-pressed="'+(ui.pub==='hab')+'" data-a="pub" data-p="hab">Habilitação</button><button aria-pressed="'+(ui.pub==='pre')+'" data-a="pub" data-p="pre">Resultado preliminar</button></div>'+
+ '<div class="seg" role="group" aria-label="Versão"><button aria-pressed="'+(!intern)+'" data-a="pub-v" data-v="pub">Para publicação</button><button aria-pressed="'+intern+'" data-a="pub-v" data-v="int">Controle interno (com nomes)</button></div></div>'+
+ '<div class="box"><strong>Memorando</strong><div class="grid2">'+
+ '<label class="ctl" for="po-memo">Número do MEMO EP<input type="text" id="po-memo" data-c="po" data-k="memo" value="'+esc(o.memo)+'" placeholder="Ex.: 24/2026"></label>'+
+ '<label class="ctl" for="po-data">Data do memorando e da publicação<input type="date" id="po-data" data-c="po" data-k="data" value="'+esc(o.data)+'"></label>'+
+ '<label class="ctl" for="po-doe">Edição do Diário Oficial<input type="date" id="po-doe" data-c="po" data-k="doe" value="'+esc(o.doe)+'"><span class="dica">Vazio = “próxima edição disponível”.</span></label>'+
+ '<label class="ctl" for="po-assin">Quem assina o memorando<input type="text" id="po-assin" data-c="po" data-k="assin" value="'+esc(o.assin)+'"></label>'+
+ '<label class="ctl" for="po-cargo">Cargo<input type="text" id="po-cargo" data-c="po" data-k="cargo" value="'+esc(o.cargo)+'"></label></div>'+
+ '<div class="row"><button class="btn pri" data-a="pub-docx"'+(pode&&!falta?'':' disabled')+'>Baixar .docx</button><button class="btn" data-a="copiar">Copiar texto</button><span class="note">'+esc(falta||(!pode?'Para publicação, resolva as pendências abaixo. A versão de controle interno pode ser baixada.':'Arquivo: '+nomeArquivo(P,o)))+'</span></div></div>'+
+ (bl?'<div class="box warn"><strong>Publicação bloqueada.</strong><span>'+esc(bl)+' A prévia abaixo está incompleta.</span></div>':'')+
+ '<div class="tw"><div class="pub" id="pub">'+pecaHTML(P,o)+'</div></div></div>'}
+function nomeArquivo(P,o){const e=ed(),m=String(o.memo||'NN-AAAA').replace(/\//g,'-').replace(/[^\w-]/g,''),n=e.numero.replace(/[^\w/]+/g,'_').replace(/\//g,'_');
+ return 'MEMO_EP_'+m+'_PUB_'+P.nomePeca+'_Edital_'+n+(o.versao==='int'?'_CONTROLE_INTERNO':'')+'.docx'}
+
+/* ---------- Geração do .docx a partir do molde do memorando ---------- */
+const XE=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const rM=(t,b)=>'<w:r><w:rPr><w:rFonts w:cs="Arial"/>'+(b?'<w:b/><w:bCs/>':'')+'</w:rPr><w:t xml:space="preserve">'+XE(t)+'</w:t></w:r>';
+const pM=(runs,jc,duplo)=>'<w:p><w:pPr><w:tabs><w:tab w:val="clear" w:pos="1701"/></w:tabs>'+(duplo===false?'':'<w:spacing w:line="480" w:lineRule="auto"/>')+'<w:jc w:val="'+jc+'"/></w:pPr>'+runs+'</w:p>';
+const rN=(t,o)=>{o=o||{};const sz=o.sz||20;return '<w:r><w:rPr><w:rFonts w:ascii="Arial Narrow" w:eastAsia="Arial Narrow" w:hAnsi="Arial Narrow" w:cs="Arial Narrow"/>'+(o.b?'<w:b/><w:bCs/>':'')+(o.cor?'<w:color w:val="'+o.cor+'"/>':'')+'<w:sz w:val="'+sz+'"/><w:szCs w:val="'+sz+'"/></w:rPr><w:t xml:space="preserve">'+XE(t)+'</w:t></w:r>'};
+const pN=(runs,o)=>{o=o||{};return '<w:p><w:pPr><w:spacing w:after="'+(o.after==null?160:o.after)+'"/>'+(o.jc?'<w:jc w:val="'+o.jc+'"/>':'')+'</w:pPr>'+runs+'</w:p>'};
+function tabDocx(s,intern){const LARG=9070,cols=s.tab.cols.slice(),extra=intern&&s.tab.nomes;
+ let pes=cols.map(c=>c[1]);if(extra){pes=pes.map(p=>p*0.78);pes.push(22)}const tot=pes.reduce((a,b)=>a+b,0),ws=pes.map(p=>Math.round(p/tot*LARG));
+ const borda='<w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:left w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:right w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="000000"/></w:tblBorders>';
+ const mar='<w:tcMar><w:top w:w="60" w:type="dxa"/><w:left w:w="90" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:right w:w="90" w:type="dxa"/></w:tcMar>';
+ const cel=(t,w,jc,o)=>'<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/>'+(o.cab?'<w:shd w:val="clear" w:color="auto" w:fill="D9D9D9"/>':'')+mar+'<w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="'+jc+'"/></w:pPr>'+rN(t,{sz:o.cab?16:18,b:o.cab,cor:o.cor})+'</w:p></w:tc>';
+ const nomes=cols.map(c=>c[0]).concat(extra?['Nome (controle interno)']:[]);
+ let x='<w:tbl><w:tblPr><w:tblW w:w="'+LARG+'" w:type="dxa"/><w:tblLayout w:type="fixed"/>'+borda+'<w:tblCellMar><w:left w:w="10" w:type="dxa"/><w:right w:w="10" w:type="dxa"/></w:tblCellMar><w:tblLook w:val="0000"/></w:tblPr><w:tblGrid>'+ws.map(w=>'<w:gridCol w:w="'+w+'"/>').join('')+'</w:tblGrid>';
+ x+='<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>'+nomes.map((n,j)=>cel(n,ws[j],'center',{cab:true,cor:extra&&j===nomes.length-1?'C00000':null})).join('')+'</w:tr>';
+ s.tab.rows.forEach((r,i)=>{x+='<w:tr><w:trPr><w:cantSplit/></w:trPr>'+r.map((v,j)=>cel(v,ws[j],cols[j][2]==='c'?'center':'left',{})).join('')+(extra?cel(s.tab.nomes[i],ws[ws.length-1],'left',{cor:'C00000'}):'')+'</w:tr>'});
+ return x+'</w:tbl>'+pN('',{after:80})}
+function corpoDocx(P,o){const e=ed(),intern=o.versao==='int',ext=porExtenso(o.data),doe=o.doe?'na edição do Diário Oficial da Cidade de São Paulo do dia '+porExtenso(o.doe):'na próxima edição disponível do Diário Oficial da Cidade de São Paulo';
+ const tabs='<w:r><w:rPr><w:rFonts w:cs="Arial"/></w:rPr><w:tab/><w:tab/><w:tab/></w:r>',vazio=jc=>pM('',jc);
+ let x='';
+ if(intern)x+=pN(rN('VERSÃO DE CONTROLE INTERNO: CONTÉM NOMES. NÃO ENVIAR PARA PUBLICAÇÃO.',{b:true,cor:'C00000'}),{jc:'center'});
+ x+=vazio('right')+vazio('right')+pM(rM('São Paulo, '+ext),'right')+pM(rM('MEMO EP nº '+o.memo,true),'both')+pM(rM('À SGA.1,'),'both')+vazio('both')+pM(rM('Senhor Secretário,'),'both');
+ x+=pM(rM(' ')+tabs+rM('Solicitamos a publicação do ')+rM(P.memo,true)+rM(', que versa sobre '+(e.objeto||e.titulo)+', '+doe+', na forma do texto anexo.'),'both');
+ x+=vazio('both')+pM(rM(' ')+tabs+rM('Atenciosamente,'),'both')+vazio('center')+vazio('center')+pM(rM(o.assin),'center')+pM(rM(o.cargo,true),'center',false)+pM(rM('Escola do Parlamento',true),'center',false);
+ x+='<w:p><w:pPr><w:spacing w:after="160"/></w:pPr><w:r><w:br w:type="page"/></w:r>'+rN('SECRETARIA DA CÂMARA',{b:true})+'</w:p>';
+ if(intern)x+=pN(rN('VERSÃO DE CONTROLE INTERNO: CONTÉM NOMES. NÃO ENVIAR PARA PUBLICAÇÃO.',{b:true,cor:'C00000'}));
+ x+=pN(rN('ESCOLA DO PARLAMENTO',{b:true}))+pN(rN(P.titulo,{b:true}),{jc:'both'});
+ P.preambulo.forEach(t=>{x+=pN(rN(t),{jc:'both'})});
+ P.secoes.forEach(s=>{x+=pN(rN(s.titulo,{b:true}),{after:80});x+=s.tab.rows.length?tabDocx(s,intern):pN(rN(s.vazio),{jc:'both'});(s.depois||[]).forEach(t=>{x+=pN(rN(t),{jc:'both'})})});
+ P.fecho.forEach(t=>{x+=pN(rN(t),{jc:'both'})});
+ x+=pN(rN('São Paulo, '+ext+'.'),{jc:'both'})+pN(rN('Comissão de Avaliação e Credenciamento',{b:true}),{after:60})+pN(rN('Escola do Parlamento',{b:true}));
+ return x}
+async function baixarDocx(){const P=peca(ui.pub),o=ui.pubOpts,bl=bloqueio(ui.pub);
+ if(bl&&o.versao!=='int'){toast('Publicação bloqueada: '+bl);return}if(!o.memo){toast('Informe o número do memorando');return}
+ if(!window.JSZip){toast('Não foi possível carregar o gerador de .docx. Recarregue a página.');return}
+ let zip;try{const r=await fetch('modelos/memo-publicacao.docx',{cache:'no-cache'});if(!r.ok)throw new Error('modelo não encontrado ('+r.status+')');zip=await JSZip.loadAsync(await r.arrayBuffer())}catch(e){toast('Não foi possível abrir o modelo do memorando: '+e.message);return}
+ const nome=nomeArquivo(P,o),doc=await zip.file('word/document.xml').async('string'),core=await zip.file('docProps/core.xml').async('string'),agora=new Date().toISOString().replace(/\.\d+Z$/,'Z');
+ zip.file('word/document.xml',doc.replace('__CORPO__',corpoDocx(P,o)));
+ zip.file('docProps/core.xml',core.replace('__TITULO__',XE(nome.replace(/\.docx$/,''))).replace(/__DATA__/g,agora));
+ const blob=await zip.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',compression:'DEFLATE'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ toast('Arquivo gerado: '+nome)}
+
+/* ---------- Ajustes de 12/11: importação mais esperta, ficha em abas, mérito com pontuação pleiteada ---------- */
+// Colunas que nunca precisam entrar no sistema (dados pessoais sensíveis ou irrelevantes para a avaliação).
+const SENSIVEIS=['nome da mae','logradouro','bairro','cep','telefone','celular','whatsapp','pis','pasep','nit','inss','previdenc','banco','agencia','conta','ccm','contribuinte','numero do documento','orgao emissor','data de emissao','rg ','estado civil'];
+const PALAVRA_VAZIA=new Set(['para','pela','pelo','como','junto','sobre','entre','outras','outros','areas','area','sua','seus','suas','nos','das','dos','que','nao','com','por','mais','ultimos','anos','min','publicos','publicas','publico','publica']);
+const palavras=t=>semAcento(t).replace(/[^a-z0-9 ]+/g,' ').split(' ').filter(w=>w.length>=4&&!PALAVRA_VAZIA.has(w));
+function afinidade(a,b){const pa=palavras(a),pb=palavras(b),A=new Set(pa);let n=0;new Set(pb).forEach(w=>{if(A.has(w))n++});if(pa[0]&&pb[0]&&pa[0].slice(0,6)===pb[0].slice(0,6))n+=3;return n}
+const raizCrit=cr=>palavras(cr.nome)[0]||'';
+function critPorTexto(e,s){let best=null,n=0;(e.criterios||[]).forEach(cr=>{const k=afinidade(cr.nome,s)+(s.includes(raizCrit(cr).slice(0,7))?2:0);if(k>n){n=k;best=cr}});return n>=2?best:null}
+function marcaDe(x){return semAcento(x.marca||String(x.nome).split(/[(,]/)[0]).trim()}
+function destinoValido(e,d){return d===''||destinos(e).some(o=>o[0]===d)}
+
+function palpite(e,h,ex,amostra){
+ const salvo=(e.mapa||{})[h];if(salvo!==undefined&&destinoValido(e,salvo))return salvo;
+ const s=semAcento(h),vals=(amostra&&amostra.length?amostra:[ex]).map(v=>String(v==null?'':v).trim()).filter(Boolean);
+ const arq=vals.some(v=>/^https?:\/\//.test(v)&&/drive\.google|docs\.google|lattes|\.pdf/i.test(v))||(/pdf|arquivo|adicione|insira|anexe|upload/.test(s)&&vals.some(v=>/^https?:\/\//.test(v)));
+ if(s.includes('carimbo'))return 'carimbo';
+ if(!arq&&(SENSIVEIS.some(w=>s.includes(w))||s.trim()==='uf'))return '';
+ if(arq){
+  const d=(/^cpf\b/.test(s)&&e.docs.find(x=>x.k==='cpf'||/^cpf/i.test(semAcento(x.nome))))||e.docs.find(x=>(x.k==='id'&&s.includes('identi'))||(x.k==='end'&&(s.includes('endereco')||s.includes('residencia')))||(x.k==='aut'&&s.includes('autenticidade'))||(x.k==='cv'&&(s.includes('curricul')||s.includes('lattes')))||(x.k==='dip'&&s.includes('diploma'))||(x.k==='cpf'&&/^cpf/.test(s))||afinidade(x.nome,h)>=3);
+  if(d)return 'doc:'+d.k;
+  if(e.modelo==='pontos'){const cr=critPorTexto(e,s);if(cr)return 'compcr:'+cr.k}
+  return 'comp'}
+ if(/^cpf\b/.test(s)||s==='cpf')return 'cpf';if(s.includes('e-mail')||s.includes('email'))return 'email';if(s.includes('nascimento'))return 'nasc';
+ if(s.includes('nome')&&!s.includes('social')&&!s.includes('mae'))return 'nome';
+ if(e.modelo==='pontos'){
+  const subs=[].concat(...e.criterios.map(cr=>cr.subs.filter(x=>x.tipo!=='nota').map(x=>({x,cr}))));
+  // Coluna numérica: quantidade declarada no subcritério de nome mais parecido.
+  const num=vals.length&&vals.filter(v=>/^\d{1,4}$/.test(v)).length>=vals.length*0.8;
+  if(num){let best=null,n=0;subs.forEach(o=>{const k=afinidade(o.x.nome,h);if(k>n){n=k;best=o}});if(best&&n>=3)return 'qtd:'+best.x.k}
+  if(/descri|descreva|justifi/.test(s)){const cr=critPorTexto(e,s);if(cr)return 'desc:'+cr.k;return 'resp'}
+  // Múltipla escolha: as respostas trazem o início do nome dos subcritérios.
+  for(const cr of e.criterios){const ms=cr.subs.filter(x=>x.tipo!=='nota').map(marcaDe).filter(Boolean);
+   const hits=vals.filter(v=>ms.some(m=>semAcento(v).includes(m))).length;if(ms.length&&hits>=Math.max(2,vals.length*0.4))return 'esc:'+cr.k}
+}
+ return 'resp'}
+
+function destinos(e){const o=[['','Ignorar'],['nome','Nome completo'],['cpf','CPF'],['email','E-mail'],['carimbo','Carimbo de data/hora'],['nasc','Data de nascimento'],['resp','Resposta (aparece na ficha)']];
+ e.docs.forEach(d=>o.push(['doc:'+d.k,'Arquivo: '+d.nome]));
+ if(e.modelo==='pontos')e.criterios.forEach(cr=>{o.push(['esc:'+cr.k,'Opções marcadas: '+cr.nome]);o.push(['compcr:'+cr.k,'Comprovantes do critério: '+cr.nome]);o.push(['desc:'+cr.k,'Descrição do candidato: '+cr.nome]);cr.subs.filter(s=>s.tipo!=='nota').forEach(s=>{o.push(['qtd:'+s.k,'Quantidade declarada: '+s.nome]);o.push(['comp:'+s.k,'Comprovantes: '+s.nome])})});
+ o.push(['comp','Outros comprovantes (arquivos)']);return o}
+
+function resumoMapa(e,mapa){const r={pont:0,arq:0,ign:0,resp:0};mapa.forEach(d=>{if(!d)r.ign++;else if(/^(qtd|esc):/.test(d))r.pont++;else if(/^(doc|comp|compcr)/.test(d))r.arq++;else if(d==='resp')r.resp++});return r}
+function vImportar(){const e=ed(),im=ui.imp;
+ if(!souCoord())return '<p class="note">A importação cabe à Coordenação.</p>';
+ if(!im)return '<div class="stack"><div><h2>Importar inscrições — Edital '+esc(e.numero)+'</h2><p class="note">No Google Planilhas de respostas do formulário, use Arquivo → Fazer download → Valores separados por vírgulas (.csv). Escolha o arquivo aqui ou cole o conteúdo. Importar de novo durante o período de inscrição não duplica quem já entrou.</p></div>'+
+  '<label class="ctl" for="imp-file">Arquivo .csv<input type="file" id="imp-file" accept=".csv,.tsv,.txt"></label><label class="ctl" for="imp-txt">Ou cole o conteúdo da planilha<textarea id="imp-txt" style="min-height:160px" spellcheck="false"></textarea></label><button class="btn pri" data-a="imp-ler" style="align-self:flex-start">Ler planilha</button></div>';
+ const ops=destinos(e),temNome=im.mapa.includes('nome'),R=resumoMapa(e,im.mapa),salvo=e.mapa||{};
+ const avisos=[];
+ if(!temNome)avisos.push(['bad','Indique qual coluna traz o nome completo.']);
+ if(e.modelo==='pontos'&&!R.pont)avisos.push(['warn','Nenhuma coluna foi ligada à pontuação (quantidades ou opções marcadas). Se importar assim, a aba Mérito fica sem itens e o avaliador terá de lançar tudo à mão.']);
+ if(!R.arq)avisos.push(['warn','Nenhuma coluna de arquivo foi reconhecida. A janela de conferência ficará vazia.']);
+ return '<div class="stack"><div><h2>Conferir as colunas</h2><p class="note">'+im.linhas.length+' linhas lidas. Confira para onde vai cada coluna. <strong>'+R.pont+'</strong> alimentam a pontuação, <strong>'+R.arq+'</strong> trazem arquivos, <strong>'+R.resp+'</strong> aparecem como resposta na ficha e <strong>'+R.ign+'</strong> ficam de fora (dados bancários, previdenciários, endereço e telefones já vêm marcados para ignorar).</p></div>'+
+ avisos.map(a=>'<div class="box '+a[0]+'"><span>'+a[1]+'</span></div>').join('')+
+ '<div class="tw"><table class="imp"><thead><tr><th>Coluna da planilha</th><th>Exemplo</th><th>Destino</th></tr></thead><tbody>'+im.cols.map((h,i)=>{const d=im.mapa[i],cls=!d?'ign':/^(qtd|esc):/.test(d)?'pont':/^(doc|comp)/.test(d)?'arq':'';
+  return '<tr class="'+cls+'"><td>'+esc(h)+(salvo[h]!==undefined&&salvo[h]===d?' <span class="pill">configurado no edital</span>':'')+'</td><td class="note">'+esc(String((im.linhas[0]||[])[i]||'').slice(0,70))+'</td><td><select id="im-'+i+'" data-c="imp-map" data-i="'+i+'" aria-label="Destino da coluna '+esc(h)+'">'+ops.map(o=>'<option value="'+o[0]+'"'+(d===o[0]?' selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select></td></tr>'}).join('')+'</tbody></table></div>'+
+ '<div class="row"><button class="btn pri" data-a="imp-importar"'+(temNome?'':' disabled')+'>Importar inscrições</button><button class="btn" data-a="imp-cancelar">Cancelar</button></div></div>'}
+
+/* Janela: um botão de comprovantes por critério, e arquivos do critério reunidos */
+function arquivosDe(c,sel){const a=c.arq||{},e=EDITAIS[c.ed];if(sel.startsWith('doc:'))return a[sel.slice(4)]||[];
+ const doCrit=cr=>[].concat(a['compcr:'+cr.k]||[],...cr.subs.map(s=>a['comp:'+s.k]||[]));
+ if(sel.startsWith('crit:')){const cr=(e.criterios||[]).find(x=>x.k===sel.slice(5));return cr?doCrit(cr):[]}
+ if(sel.startsWith('item:')){const it=c.itens.find(i=>i.id===sel.slice(5));if(!it)return [];const cr=(e.criterios||[]).find(x=>x.subs.some(s=>s.k===it.sub));return a['comp:'+it.sub]||(cr&&a['compcr:'+cr.k])||a.comp||[]}
+ return Object.keys(a).filter(k=>k.startsWith('comp')).reduce((s,k)=>s.concat(a[k]),[])}
+function janTabs(c){const e=EDITAIS[c.ed],a=c.arq||{};
+ const docs=e.docs.map(d=>'<button aria-pressed="'+(ui.doc==='doc:'+d.k)+'" data-a="ver" data-doc="doc:'+d.k+'">'+esc(d.nome.split(' (')[0].replace(' com foto','').replace(' assinada','').replace(/, dentro.*$/,'').replace(/ emitido.*$/,'').replace(/ reconhecido.*$/,''))+'</button>').join('');
+ if(c.fatos)return docs+(ui.doc.startsWith('item:')?'<button aria-pressed="true">Comprovante do item</button>':'');
+ const crs=e.modelo==='pontos'?e.criterios.filter(cr=>arquivosDe(c,'crit:'+cr.k).length):[];
+ const outros=(a.comp||[]).length;
+ return docs+crs.map(cr=>'<button class="comp" aria-pressed="'+(ui.doc==='crit:'+cr.k)+'" data-a="ver" data-doc="crit:'+cr.k+'">Comprovantes: '+esc(cr.curto||cr.nome)+'</button>').join('')+
+  (outros||!crs.length?'<button class="comp" aria-pressed="'+(ui.doc==='comp')+'" data-a="ver" data-doc="comp">'+(crs.length?'Outros comprovantes':'Comprovantes')+'</button>':'')+
+  (ui.doc.startsWith('item:')?'<button aria-pressed="true">Comprovante do item</button>':'')}
+
+/* Ficha: identificação compacta no alto; respostas do formulário numa aba própria */
+function respostasDe(c){const e=EDITAIS[c.ed],r=c.resp||{},o=[];
+ Object.keys(r).filter(k=>!k.startsWith('__')).forEach(k=>o.push([k,r[k]]));
+ (e.criterios||[]).forEach(cr=>{const d=r['__desc:'+cr.k];if(d)o.push(['Descrição dos comprovantes — '+cr.nome,d])});return o}
+function tabForm(c){const L=respostasDe(c);if(!L.length)return '<p class="note">Nenhuma resposta de texto importada.</p>';
+ return '<dl class="kv resp">'+L.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+linkar(v)+'</dd>').join('')+'</dl>'}
+function linkar(v){return esc(v).replace(/https?:\/\/[^\s<]+/g,u=>'<a href="'+u+'" target="_blank" rel="noopener">'+(u.length>60?u.slice(0,57)+'…':u)+'</a>')}
+function fichaDados(c){const e=EDITAIS[c.ed],h=hab(c),m=merito(c);
+ const pode=h!=='analise'&&h!=='duvida'&&(h==='nao'||(m!=='analise'&&m!=='duvida'))&&!duvAbertas(c);
+ let fecho;
+ if(!c.concl)fecho='<button class="btn pri" data-a="concluir"'+(pode?'':' disabled')+'>Concluir pré-avaliação</button>'+(pode?'':'<span class="note">Falta conferir documentos, decidir itens ou aguardar a CAC.</span>');
+ else if(!c.rev)fecho='<span class="pill">Concluída por '+esc(nomeUser(c.concl))+'</span>'+(ui.user!==c.concl?'<button class="btn pri" data-a="revisar">Confirmar 2ª leitura</button>':'<span class="note">A 2ª leitura cabe a outra pessoa.</span>');
+ else fecho='<span class="pill good">Concluída por '+esc(nomeUser(c.concl))+' · 2ª leitura de '+esc(nomeUser(c.rev))+'</span>';
+ const nR=respostasDe(c).length;
+ const T=[['hab','Habilitação'],['mer','Mérito'],['form','Formulário'+(nR?' ('+nR+')':'')],['duv','Dúvidas'+(c.duvidas.length?' ('+c.duvidas.length+')':'')],['hist','Histórico']];
+ const corpo=ui.tab==='hab'?tabHab(c):ui.tab==='mer'?tabMer(c):ui.tab==='form'?tabForm(c):ui.tab==='duv'?tabDuv(c):tabHist(c);
+ const av=souCoord()?'<select id="f-lote-c" data-c="lote" aria-label="Avaliador designado"><option value="">Sem avaliador</option>'+avaliadores().map(k=>'<option value="'+k+'"'+(c.lote===k?' selected':'')+'>'+esc(nomeUser(k))+'</option>').join('')+'</select>':esc(nomeLote(c.lote));
+ const nasc=(c.resp||{}).__nasc;
+ return '<div class="ident"><span><small>Inscrição</small><b class="mono">'+String(c.insc).padStart(3,'0')+'</b></span><span><small>CPF</small><b class="mono">'+(c.cpf.length===11?fmt(c.cpf):esc(c.cpf||'—'))+'</b>'+(cpfOk(c.cpf)?'':' <span class="pill bad">dígito não confere</span>')+'</span>'+(nasc?'<span><small>Nascimento</small><b>'+esc(nasc)+'</b></span>':'')+'<span class="larga"><small>E-mail</small><b>'+esc(c.email||'—')+'</b></span><span class="larga"><small>Avaliador</small>'+av+'</span></div>'+
+ '<div class="tabs" role="tablist">'+T.map(t=>'<button role="tab" aria-selected="'+(ui.tab===t[0])+'" data-a="tab" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>'+corpo+
+ '<div class="row" style="border-top:1px solid var(--line);padding-top:12px">'+fecho+'</div>'}
+
+/* Mérito: a pontuação pleiteada aparece desde a importação; o avaliador aceita, recusa ou ajusta */
+function descCrit(c,cr){const d=(c.resp||{})['__desc:'+cr.k];return d?'<div class="desc-cand"><small>O candidato descreveu</small><div>'+linkar(d)+'</div></div>':''}
+function tabMer(c){const e=EDITAIS[c.ed],h=hab(c);
+ if(e.modelo==='dimensoes'||h==='nao'||h==='duvida')return tabMerBase(c);
+ const travado=h==='analise';
+ const ple=pontos(c,'ple'),rec=pontos(c,'rec'),MI=e.motItem||MOT_ITEM;
+ const ent='<details><summary>Entendimentos da CAC ('+dados.entend.length+')</summary><ul>'+dados.entend.map(x=>'<li>'+esc(x.t)+' <span class="note">('+esc(x.ed)+')</span></li>').join('')+'</ul></details>';
+ const soma='<div class="box"><div class="sum"><span class="h">Critério</span><span class="h n">Pleiteado</span><span class="h n">Reconhecido</span>'+e.criterios.map(cr=>'<span>'+esc(cr.nome)+(cr.minimo?' (mín. '+cr.minimo+')':'')+' <span class="note">até '+cr.teto+'</span></span><span class="n">'+ple.crit[cr.k].v+'</span><span class="n">'+(travado?'—':rec.crit[cr.k].v)+'</span>').join('')+'<span class="t">Total (mínimo '+(e.minimo||0)+')</span><span class="n t">'+ple.total+'</span><span class="n t">'+(travado?'—':rec.total)+'</span></div>'+(ple.total<(e.minimo||0)?'<span class="note">A pontuação pleiteada já fica abaixo do mínimo.</span>':'')+'</div>';
+ const blocos=e.criterios.map(cr=>{const its=c.itens.filter(i=>cr.subs.some(s=>s.k===i.sub));
+  const corpo=its.length?its.map(it=>{const s=subDe(e,it.sub),b=(st,t,cls)=>'<button class="'+cls+'" aria-pressed="'+((it.st==='aceito'&&(it.ajuste||it.qtdRec<it.qtd)&&s&&s.tipo!=='nota'?'ajuste':it.st)===st)+'" data-a="item-st" data-id="'+it.id+'" data-st="'+st+'">'+t+'</button>';
+   const dv=c.duvidas.find(d=>d.alvo===it.id),stv=it.st==='aceito'&&(it.ajuste||it.qtdRec<it.qtd)?'ajuste':it.st;
+   if(s.tipo==='nota')return travado?'<div class="item"><strong>'+esc(s.nome)+'</strong><span class="note">Nota de 0 a '+(s.teto||0)+', atribuída pela comissão.</span></div>':itemNota(c,it,s,dv,b);
+   const bruto=it.qtd*s.pts,lim=s.teto&&bruto>s.teto;
+   return '<div class="item st-'+(stv||'')+'"><div class="hd"><div><strong>'+esc(s.nome)+'</strong>'+'<div class="pleito">Pleiteia <b>'+it.qtd+' '+esc(s.un||'unidade')+(it.qtd>1?'s':'')+'</b> × '+s.pts+' = <b>'+bruto+' pontos</b>'+(lim?' <span class="note">(teto do subcritério: '+s.teto+')</span>':'')+'</div>'+(it.manual?'<div class="note">Item acrescentado pelo avaliador: '+esc(it.desc)+'</div>':'')+'</div><div class="row">'+(it.manual?'<button class="btn mini" data-a="item-del" data-id="'+it.id+'">Remover</button>':'')+'<button class="btn mini" data-a="ver" data-doc="item:'+it.id+'">Ver comprovante</button></div></div>'+
+   (travado?'':'<div class="seg" role="group" aria-label="Decisão sobre o item">'+b('aceito','Aceitar tudo','good')+b('ajuste','Ajustar','')+b('recusado','Recusar','bad')+b('duvida','Dúvida','doubt')+'</div>'+
+   (stv==='ajuste'?'<div class="row"><label class="ctl" for="q-'+it.id+'">Quantidade reconhecida<input type="number" id="q-'+it.id+'" data-c="qtd" data-id="'+it.id+'" min="0" max="'+it.qtd+'" value="'+it.qtdRec+'" style="width:110px"></label><span class="note">= '+Math.min(it.qtdRec*s.pts,s.teto||Infinity)+' pontos</span>'+(it.qtdRec<it.qtd?'<label class="ctl" for="m-'+it.id+'">Motivo da diferença<select id="m-'+it.id+'" data-c="mot-item" data-id="'+it.id+'">'+MI.map(m=>'<option'+(m===it.motivo?' selected':'')+'>'+esc(m)+'</option>').join('')+'</select></label>':'')+'</div>':'')+
+   (it.st==='recusado'?'<label class="ctl" for="m-'+it.id+'">Motivo (vai para a fundamentação)<select id="m-'+it.id+'" data-c="mot-item" data-id="'+it.id+'">'+MI.map(m=>'<option'+(m===it.motivo?' selected':'')+'>'+esc(m)+'</option>').join('')+'</select></label>':'')+
+   (it.st==='duvida'?(dv?'<div class="box doubt"><strong>'+(dv.aberta?'Na pauta da CAC':'Deliberado pela CAC')+'</strong><span>'+esc(dv.texto)+'</span>'+(dv.aberta?'':'<span class="note">'+esc(dv.fundamento||'')+'</span>')+'</div>':'<div class="box doubt"><label class="ctl" for="dv-'+it.id+'">Qual é a dúvida? (a CAC lê este texto)<textarea id="dv-'+it.id+'"></textarea></label><button class="btn pri" data-a="duv-item" data-id="'+it.id+'" style="align-self:flex-start">Enviar à pauta da CAC</button></div>'):'')+
+   (dv&&!dv.aberta&&it.st!=='duvida'?'<div class="note">CAC: '+esc(dv.fundamento||'')+'</div>':''))+'</div>'}).join(''):'<p class="note">Nada pleiteado neste critério.</p>';
+  const temArq=arquivosDe(c,'crit:'+cr.k).length;
+  return '<div class="stack crit" style="gap:8px"><div class="crit-hd"><h3>'+esc(cr.nome)+' · até '+cr.teto+(cr.modo==='maior'?' <span class="note">(vale o maior título)</span>':'')+'</h3>'+(temArq?'<button class="btn mini" data-a="ver" data-doc="crit:'+cr.k+'">Ver comprovantes do critério</button>':'')+'</div>'+descCrit(c,cr)+corpo+(travado?'':addForm(cr))+'</div>'}).join('');
+ const aviso=travado?'<div class="box warn"><span>Esta é a pontuação que o candidato pleiteou no formulário. As decisões de mérito (aceitar, ajustar, recusar) ficam disponíveis quando a conferência documental estiver concluída.</span></div>':'';
+ return '<div class="stack">'+aviso+soma+(travado?'':ent)+blocos+'</div>'}
+
+/* Botões de decisão extra (“Ajustar”) e ampliação da janela */
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.a==='jan-larga'){const f=document.querySelector('.ficha');if(!f)return;const on=!f.classList.contains('larga');f.classList.toggle('larga',on);b.textContent=on?'Reduzir janela':'Ampliar janela';try{localStorage.setItem('ep-cred-jan',on?'1':'')}catch(e){}ev.stopImmediatePropagation();return}
+ if(b.dataset.a==='tab'&&b.dataset.t==='mer'&&ui.doc&&ui.doc.startsWith('doc:')){const c=lista().find(x=>x.id===ui.ficha),e=ed();if(c&&e&&e.modelo==='pontos'){const cr=e.criterios.find(x=>arquivosDe(c,'crit:'+x.k).length);if(cr){ui.doc='crit:'+cr.k;ui.docIdx=0}}}
+ if(b.dataset.a==='item-st'&&b.dataset.st!=='ajuste'){const c=lista().find(x=>x.id===ui.ficha),it=c&&c.itens.find(i=>i.id===b.dataset.id);if(it)delete it.ajuste}
+ if(b.dataset.a==='item-st'&&b.dataset.st==='ajuste'){const c=lista().find(x=>x.id===ui.ficha);if(!c)return;const it=c.itens.find(i=>i.id===b.dataset.id);if(!it)return;
+  if(it.st!=='aceito')it.qtdRec=it.qtd;it.st='aceito';it.ajuste=true;ui.doc='item:'+it.id;registrar(c,'Item “'+it.desc+'”: ajuste da quantidade');persist(c);render();ev.stopImmediatePropagation()}
+},true);
+document.addEventListener('input',ev=>{if(ev.target.id==='ee-json'&&ui.editando)ui.editando.jsonSujo=ev.target.value});
+
+function toast(t){const el=document.getElementById('toast');el.innerHTML='<div class="toast" role="status">'+esc(t)+'</div>';setTimeout(()=>{el.innerHTML=''},2600)}
+
+/* ---------- Ações ---------- */
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,c=ui.ficha&&achar(ui.ficha);
+ if(a==='reset'&&DEMO){dados=novoEstado();ui.ficha=null;toast('Exemplo restaurado')}
+ else if(a==='abrir'){ui.view='candidaturas';ui.ficha=b.dataset.id;ui.tab='hab';ui.doc='doc:'+((ed().docs[0]||{}).k||'');ui.docIdx=0;if(location.hash!=='#candidaturas')location.hash='candidaturas';window.scrollTo(0,0)}
+ else if(a==='voltar'){ui.ficha=null}
+ else if(a==='tab'){ui.tab=b.dataset.t}
+ else if(a==='pub'){ui.pub=b.dataset.p}
+ else if(a==='ver'){ui.doc=b.dataset.doc;ui.docIdx=0;render();const j=document.getElementById('janela');if(j&&window.matchMedia('(max-width:900px)').matches)j.scrollIntoView({behavior:'smooth',block:'start'});return}
+ else if(a==='doc-st'&&c){const k=b.dataset.k,d=c.docs[k];d.st=b.dataset.st;d.outro=false;d.motivo=(d.st==='conforme'||d.st==='duvida')?'':motivos(k)[0];ui.doc='doc:'+k;
+  c.duvidas=c.duvidas.filter(x=>!(x.aberta&&x.alvo==='doc:'+k));
+  registrar(c,'Documento “'+EDITAIS[c.ed].docs.find(x=>x.k===k).nome+'”: '+(d.st==='duvida'?'em dúvida':ROT[d.st])+(d.motivo?' — '+d.motivo:''))}
+ else if(a==='duv-doc'&&c){const k=b.dataset.k,t=document.getElementById('dd-'+k).value.trim();if(!t){toast('Escreva a dúvida antes de enviar');return}
+  c.duvidas.push({id:'d'+Date.now(),alvo:'doc:'+k,tipo:'duvida',texto:t,autor:nomeUser(ui.user),aberta:true});registrar(c,'Dúvida de habilitação enviada à CAC');toast('Dúvida na pauta da CAC')}
+ else if(a==='sel-all'){lista().filter(x=>ui.distF==='todas'||(ui.distF==='sem'?!x.lote:x.lote===ui.distF)).forEach(x=>{ui.sel[x.id]=true})}
+ else if(a==='sel-none'){ui.sel={}}
+ else if(a==='dist-sel'){const dest=document.getElementById('d-dest').value||null;let n=0;lista().forEach(x=>{if(ui.sel[x.id]&&(ui.distF==='todas'||(ui.distF==='sem'?!x.lote:x.lote===ui.distF))&&designar(x,dest))n++});ui.sel={};salvar();toast(n+' candidatura'+(n===1?'':'s')+(dest?' para '+nomeUser(dest):' sem avaliador'))}
+ else if(a==='dist-auto'){const avs=avaliadores().filter(k=>document.getElementById('av-'+k).checked);if(!avs.length){toast('Marque ao menos um avaliador');return}
+  const esc2=document.getElementById('d-esc').value,L=lista(),alvo=L.filter(x=>esc2==='sem'?!x.lote:!x.concl),ids=new Set(alvo.map(x=>x.id)),cont={};
+  avs.forEach(k=>{cont[k]=L.filter(x=>x.lote===k&&!ids.has(x.id)).length});let n=0;
+  alvo.forEach(x=>{const k=avs.slice().sort((p,q)=>cont[p]-cont[q])[0];cont[k]++;if(designar(x,k))n++});salvar();toast(n?n+' candidatura'+(n===1?'':'s')+' distribuída'+(n===1?'':'s'):'Nada a distribuir neste escopo')}
+ else if(a==='item-st'&&c){const it=c.itens.find(i=>i.id===b.dataset.id),st=b.dataset.st;it.st=st;ui.doc='item:'+it.id;
+  if(st==='aceito'){it.qtdRec=it.qtd;it.motivo=''} if(st==='recusado'){it.qtdRec=0;it.motivo=(EDITAIS[c.ed].motItem||MOT_ITEM)[0]} if(st==='duvida'){it.qtdRec=0;it.motivo=''}
+  if(st!=='duvida'){const dv=c.duvidas.find(d=>d.alvo===it.id&&d.aberta);if(dv)c.duvidas=c.duvidas.filter(d=>d!==dv)}
+  registrar(c,'Item “'+it.desc+'”: '+st)}
+ else if(a==='duv-item'&&c){const it=c.itens.find(i=>i.id===b.dataset.id),t=document.getElementById('dv-'+it.id).value.trim();if(!t){toast('Escreva a dúvida antes de enviar');return}
+  c.duvidas.push({id:'d'+Date.now(),alvo:it.id,texto:t,autor:nomeUser(ui.user),aberta:true});registrar(c,'Dúvida enviada à CAC sobre o item “'+it.desc+'”');toast('Dúvida na pauta da CAC')}
+ else if(a==='duv-geral'&&c){const t=document.getElementById('dv-geral').value.trim();if(!t){toast('Escreva a dúvida antes de enviar');return}
+  c.duvidas.push({id:'d'+Date.now(),alvo:'geral',texto:t,autor:nomeUser(ui.user),aberta:true});registrar(c,'Dúvida geral enviada à CAC');toast('Dúvida na pauta da CAC')}
+ else if(a==='concluir'&&c){c.concl=ui.user;registrar(c,'Pré-avaliação concluída',true)}
+ else if(a==='revisar'&&c){c.rev=ui.user;registrar(c,'2ª leitura confirmada',true)}
+ else if(a==='deliberar'){const cc=achar(b.dataset.c),d=cc.duvidas.find(x=>x.id===b.dataset.d),dec=document.getElementById('dec-'+d.id).value,fu=document.getElementById('fu-'+d.id).value.trim();
+  if(!fu){toast('Registre o fundamento da deliberação');return}
+  const it=cc.itens.find(i=>i.id===d.alvo),dk=String(d.alvo).startsWith('doc:')?d.alvo.slice(4):null;
+  if(dk){const mot=document.getElementById('mp-'+d.id).value.trim(),dd=cc.docs[dk];if(dec!=='conforme'&&!mot){toast('Informe o motivo que irá para a publicação');return}
+   dd.st=dec;dd.motivo=dec==='conforme'?'':mot;
+   if(dec!=='conforme'&&document.getElementById('ml-'+d.id).checked&&!motivos(dk).includes(mot)){const mx=dados.motExtra[cc.ed]=dados.motExtra[cc.ed]||{};(mx[dk]=mx[dk]||[]).push(mot);DB.addMotivo(cc.ed,dk,mot)}
+   dd.outro=dec!=='conforme'&&!motivos(dk).includes(mot);d.decisao='Documento '+ROT[dec]+(dec!=='conforme'?' — '+mot:'')}
+  else if(it){if(dec==='aceito'){const q=Math.max(0,Math.min(it.qtd,parseInt(document.getElementById('qd-'+d.id).value,10)||0));it.st='aceito';it.qtdRec=q;it.motivo=q<it.qtd?MOT_ITEM[1]:'';d.decisao='Item aceito, '+q+' de '+it.qtd+' reconhecidos'}else{it.st='recusado';it.qtdRec=0;it.motivo=MOT_ITEM[2];d.decisao='Item recusado'}}
+  else d.decisao='Orientação registrada';
+  d.fundamento=fu;d.aberta=false;d.data=hoje();
+  if(document.getElementById('en-'+d.id).checked){const og='Edital '+EDITAIS[cc.ed].numero+', '+hoje();dados.entend.push({t:fu,ed:og});DB.addEntend(fu,og)}
+  cc.hist.push({q:'CAC ('+nomeUser(ui.user)+')',t:hoje(),o:'Deliberação: '+d.decisao+'. '+fu});persist(cc);DB.log(cc,'Deliberação da CAC: '+d.decisao);toast('Deliberação registrada na ficha')}
+ else if(a==='sair'){DB.sair().then(()=>{ui.fase='login';ui.erro='';ui.ficha=null;render()});return}
+ else if(a==='atualizar'){entrar({id:ui.user}).then(()=>toast('Dados atualizados'),e=>toast('Não foi possível atualizar: '+e.message));return}
+ else if(a==='senha'){ui.senha=true}
+ else if(a==='senha-fechar'){ui.senha=false}
+ else if(a==='arq-idx'){ui.docIdx=+b.dataset.i}
+ else if(a==='item-add'&&c){const cr=b.dataset.cr,ds=document.getElementById('nd-'+cr).value.trim(),q=parseInt(document.getElementById('nq-'+cr).value,10)||0;if(!ds||q<1){toast('Informe a descrição e a quantidade');return}
+  c.itens.push({id:'i'+Date.now().toString(36),sub:document.getElementById('ns-'+cr).value,desc:ds,qtd:q,st:null,qtdRec:0,motivo:'',manual:true});registrar(c,'Item acrescentado pelo avaliador: '+ds+' ('+q+')')}
+ else if(a==='item-del'&&c){const it=c.itens.find(i=>i.id===b.dataset.id);c.itens=c.itens.filter(i=>i!==it);c.duvidas=c.duvidas.filter(d=>!(d.aberta&&d.alvo===it.id));if(ui.doc==='item:'+it.id)ui.doc='comp';registrar(c,'Item removido: '+it.desc)}
+ else if(a==='ed-novo'){abrirEditor(null,configDe(MODELOS[b.dataset.m]));window.scrollTo(0,0)}
+ else if(a==='ed-editar'){abrirEditor(ed());window.scrollTo(0,0)}
+ else if(a==='ed-add'||a==='ed-del'||a==='ed-mov'){edAcao(a,b)}
+ else if(a==='ed-json'){try{ui.editando.cfg=completar(JSON.parse(document.getElementById('ee-json').value));ui.editando.jsonSujo=null;toast('JSON aplicado ao formulário')}catch(er){toast('JSON inválido: '+er.message);return}}
+ else if(a==='pub-v'){ui.pubOpts.versao=b.dataset.v;guardarPubOpts()}
+ else if(a==='pub-docx'){baixarDocx();return}
+ else if(a==='ed-cancelar'){ui.editando=null}
+ else if(a==='ed-teste'){b.disabled=true;criarTeste();return}
+ else if(a==='ed-teste-apagar'){apagarTeste();return}
+ else if(a==='ed-salvar'){salvarEditor();return}
+ else if(a==='imp-ler'){const t=document.getElementById('imp-txt').value;const rows=parseCSV(t);if(rows.length<2){toast('Não encontrei linhas de respostas. Confira o arquivo.');return}
+  const e=ed();ui.imp={cols:rows[0].map(x=>x.trim()),linhas:rows.slice(1)};ui.imp.mapa=ui.imp.cols.map((hd,i)=>palpite(e,hd,rows[1][i],rows.slice(1,60).map(r=>r[i])));
+  ['nome','cpf','email','carimbo','nasc'].forEach(k=>{const i=ui.imp.mapa.indexOf(k);ui.imp.mapa=ui.imp.mapa.map((v,j)=>v===k&&j!==i?'resp':v)})}
+ else if(a==='imp-cancelar'){ui.imp=null}
+ else if(a==='imp-importar'){b.disabled=true;importar();return}
+ else if(a==='exp-csv'){exportarCSV();return}
+ else if(a==='exp-json'){exportarJSON();return}
+ else if(a==='copiar'){const t=document.getElementById('pub').innerText;try{navigator.clipboard.writeText(t).then(()=>toast('Texto copiado'),()=>toast('Não foi possível copiar. Selecione o texto manualmente.'))}catch(e){toast('Não foi possível copiar. Selecione o texto manualmente.')}return}
+ render()});
+document.addEventListener('change',ev=>{const t=ev.target,c=ui.ficha&&achar(ui.ficha);
+ if(t.id==='sel-ed'){ui.ed=t.value;ui.ficha=null}
+ else if(t.id==='sel-user'){ui.user=t.value}
+ else if(t.id==='f-sit'){ui.filtro.sit=t.value}
+ else if(t.id==='f-lote'){ui.filtro.lote=t.value}
+ else if(t.id==='f-q'){ui.filtro.q=t.value}
+ else if(t.id==='d-f'){ui.distF=t.value;ui.sel={}}
+ else if(t.dataset.c==='sel'){ui.sel[t.dataset.id]=t.checked}
+ else if(t.dataset.c==='lote'&&c){if(designar(c,t.value||null))salvar()}
+ else if(t.dataset.c==='motivo'&&c){const k=t.dataset.k,d=c.docs[k];c.duvidas=c.duvidas.filter(x=>!(x.aberta&&x.alvo==='doc:'+k&&x.tipo==='motivo'));
+  if(t.value==='__outro'){d.outro=true;d.motivo='';persist(c)}else{d.outro=false;d.motivo=t.value;registrar(c,'Motivo ajustado: '+t.value)}}
+ else if(t.dataset.c==='motivo-txt'&&c){const k=t.dataset.k,d=c.docs[k],v=t.value.trim();d.motivo=v;d.outro=true;
+  let dv=c.duvidas.find(x=>x.aberta&&x.alvo==='doc:'+k&&x.tipo==='motivo');
+  if(!v){c.duvidas=c.duvidas.filter(x=>x!==dv)}else if(dv){dv.texto='Motivo fora da lista padronizada: '+v}else{c.duvidas.push({id:'d'+Date.now(),alvo:'doc:'+k,tipo:'motivo',texto:'Motivo fora da lista padronizada: '+v,autor:nomeUser(ui.user),aberta:true})}
+  registrar(c,'Motivo fora da lista registrado e enviado à CAC: '+v)}
+ else if(t.dataset.c==='qtd'&&c){const it=c.itens.find(i=>i.id===t.dataset.id);it.qtdRec=Math.max(0,Math.min(it.qtd,parseInt(t.value,10)||0));it.motivo=it.qtdRec<it.qtd?(it.motivo||MOT_ITEM[1]):'';registrar(c,'Quantidade reconhecida em “'+it.desc+'”: '+it.qtdRec+' de '+it.qtd)}
+ else if(t.dataset.c==='mot-item'&&c){c.itens.find(i=>i.id===t.dataset.id).motivo=t.value;registrar(c,'Motivo ajustado: '+t.value)}
+ else if(t.dataset.c==='nivel'&&c){c.dims[t.dataset.k].n=t.value||null;registrar(c,'Nível atribuído: '+(NIVEIS[t.value]||'em branco'))}
+ else if(t.dataset.c==='fund'&&c){c.dims[t.dataset.k].f=t.value;registrar(c,'Fundamentação de dimensão atualizada');return}
+ else if(t.id==='imp-file'){const f=t.files&&t.files[0];if(f){const rd=new FileReader();rd.onload=()=>{document.getElementById('imp-txt').value=rd.result;toast('Arquivo lido. Clique em Ler planilha.')};rd.readAsText(f)}return}
+ else if(t.dataset.c==='imp-map'){ui.imp.mapa[+t.dataset.i]=t.value}
+ else if(t.dataset.c==='edf'){if(!edCampo(t))return}
+ else if(t.dataset.c==='po'){ui.pubOpts[t.dataset.k]=t.value;guardarPubOpts()}
+ else if((t.dataset.c==='nota'||t.dataset.c==='nota-f')&&c){notaMudou(c,t);if(t.dataset.c==='nota-f')return}
+ else if(t.dataset.c==='pf-nome'||t.dataset.c==='pf-papel'){const u=USERS.find(x=>x.k===t.dataset.id),campo=t.dataset.c==='pf-nome'?'nome':'papel',v=t.value.trim();if(!v)return;
+  DB.salvarPerfil(u.k,{[campo]:v}).then(er=>{if(er){toast('Não foi possível salvar: '+er)}else{u[campo]=v;toast('Perfil atualizado')}render()});return}
+ else return;
+ render()});
+document.addEventListener('submit',ev=>{if(ev.target.id==='f-senha'){ev.preventDefault();const a=document.getElementById('ns-1').value,b2=document.getElementById('ns-2').value;
+  if(a.length<10){toast('A senha precisa de ao menos 10 caracteres');return}if(a!==b2){toast('As duas senhas não são iguais');return}
+  DB.trocarSenha(a).then(er=>{if(er){toast('Não foi possível trocar a senha: '+er)}else{ui.senha=false;toast('Senha alterada');render()}});return}
+ if(ev.target.id!=='f-login')return;ev.preventDefault();const em=document.getElementById('lg-email').value.trim(),se=document.getElementById('lg-senha').value;
+ if(!em||!se){ui.erro='Informe e-mail e senha.';render();return}
+ DB.login(em,se).then(r=>{if(r.erro){ui.erro='E-mail ou senha não conferem.';render()}else return entrar(r.user)}).catch(e=>{ui.fase='login';ui.erro='Não foi possível carregar os dados. '+e.message;render()})});
+function rota(){const h=location.hash.slice(1);if(VIEWS.some(v=>v[0]===h)){if(h!==ui.view)ui.ficha=null;ui.view=h}render()}
+window.addEventListener('hashchange',rota);
+iniciar();
+</script>
+<script src="mutirao-ponte.js"></script>
+</body>
+</html>

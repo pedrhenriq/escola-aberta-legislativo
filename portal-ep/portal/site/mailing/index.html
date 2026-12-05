@@ -1,0 +1,558 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* tintas da Escola (20/11/2026) */
+body::before{content:"";display:block;height:6px;background:linear-gradient(90deg,#2E4884 0 60%,#EE6052 60% 88%,#F7BE28 88% 100%)}
+
+.tipoMail{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}.tipoMail button{border-radius:99px}.tipoMail button.on{background:#2E4884;color:#fff;border-color:#2E4884}.tipoMail #tipoNota{flex-basis:100%;font-weight:400}
+.arqOv{position:fixed;inset:0;z-index:9000;background:rgba(20,27,63,.5);display:flex;align-items:flex-start;justify-content:center;padding:4vh 14px;overflow:auto}
+.arq-bx{background:#F6F0E4;border-radius:14px;max-width:1100px;width:100%;padding:16px 18px}.arq-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.arq-top b{font-size:18px;color:#2E4884;margin-right:auto}
+.arq-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.arq-c{display:flex;flex-direction:column;gap:6px;background:#FFFDF8;border:1px solid #E2D9C6;border-radius:10px;padding:8px;text-align:left;font:inherit;cursor:pointer}
+.arq-c img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#EAE3D4;border-radius:6px}.arq-c small{color:#5A6275}
+.arq-m{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.arq-m .arq-c{cursor:default}.arq-fr{height:260px;overflow:hidden;border-radius:6px;background:#fff;position:relative}.arq-fr iframe{width:640px;height:1000px;border:0;transform:scale(.38);transform-origin:0 0;pointer-events:none}
+.arq-b{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.arq-b a{font-size:14px}
+</style><title>Gerador de Mailing EP</title><!-- login único do portal -->
+<script src="/mutirao/vendor/supabase.js"></script>
+<script src="/mutirao/config.js"></script>
+<script src="/ep-auth.js"></script>
+<script src="/ep-pecas.js"></script>
+</head><body><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500;600;700&family=Schibsted+Grotesk:wght@400..900&family=Atkinson+Hyperlegible+Next:wght@200..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: mesma concha do Designer EP — formulário à esquerda, saída à direita (prévia, HTML, imagens, texto); empilha no celular */
+:root{
+  --bg:#F6F0E4; --surface:#FFFDF8; --fg:#1C2340; --muted:#5A6275; --line:#E2D9C6;
+  --accent:#2E4884; --accent-fg:#FFFFFF; --warn:#9A5B00; --warn-bg:#FFF3DC; --ok:#1E6B48; --focus:#EE6052;
+  --f-title:'Bricolage Grotesque','Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;
+  --f-body:'Atkinson Hyperlegible Next',Verdana,sans-serif;
+  --f-mono:'IBM Plex Mono',Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1524; --surface:#162036; --fg:#E7ECF5; --muted:#9AA6BF; --line:#2A3752;
+  --accent:#7FA3E6; --accent-fg:#0E1524; --warn:#F2C26B; --warn-bg:#3A2E14; --ok:#7FD1A6; --focus:#7FA3E6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1524; --surface:#162036; --fg:#E7ECF5; --muted:#9AA6BF; --line:#2A3752;
+  --accent:#7FA3E6; --accent-fg:#0E1524; --warn:#F2C26B; --warn-bg:#3A2E14; --ok:#7FD1A6; --focus:#7FA3E6; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+h1,h2,h3{font-family:var(--f-title);text-wrap:balance;margin:0}
+.wrap{max-width:1360px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:2px solid var(--fg);padding-bottom:12px}
+header.top h1{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1}
+header.top p{margin:4px 0 0;color:var(--muted);font-size:14px;max-width:70ch}
+.badge{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--warn);background:var(--warn-bg);padding:4px 10px;border-radius:20px}
+.grid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel h2{font-size:17px;font-weight:800}
+.step{display:flex;align-items:center;gap:8px;font-size:17px}
+.step b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-fg);font-size:14px}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+details.sec{border-top:1px solid var(--line);padding-top:10px}
+details.sec>summary{cursor:pointer;list-style:none;font-family:var(--f-title);font-weight:800;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;min-height:32px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::before{content:'▸';font-size:12px;transition:transform .15s}
+details.sec[open]>summary::before{transform:rotate(90deg)}
+details.sec>fieldset{margin-top:8px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700}
+label .hint{font-weight:400;color:var(--muted)}
+input[type=text],input[type=url],select,textarea{font:inherit;font-weight:400;font-size:15px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;min-height:42px}
+textarea{resize:vertical;min-height:64px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.sw{width:40px;height:40px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);min-height:0}
+.sw[aria-pressed="true"]{border-color:var(--fg);box-shadow:0 0 0 3px var(--surface) inset}
+.palname{font-size:13px;color:var(--muted)}
+.cards{display:flex;flex-direction:column;gap:12px}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.cardhead b{font-family:var(--f-title);font-size:14px}
+.cardhead .btnrow button{min-height:34px;font-size:12px;padding:0 8px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{flex:1;border:0;border-radius:0;min-height:38px;font-size:13px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--surface)}
+.imgslot{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.imgslot code{font-family:var(--f-mono);font-size:12px;word-break:break-all}
+.imgslot .ok{color:var(--ok);font-weight:700}
+.imgslot .pend{color:var(--warn);font-weight:700}
+input[type=file]{font:inherit;font-size:13px;max-width:100%}
+button{font:inherit;font-weight:700;font-size:14px;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+button.linkish{border:0;background:none;color:var(--muted);text-decoration:underline;min-height:36px;padding:0 6px;font-weight:400}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{font-size:13px;color:var(--muted);margin:0}
+.status{font-size:13px;min-height:1.4em;color:var(--ok)}
+.status.err{color:var(--warn)}
+.warnbox{margin:0;font-size:13px;font-weight:700;color:var(--warn);background:var(--warn-bg);border-radius:8px;padding:8px 10px}
+.tabs{display:flex;border-bottom:1px solid var(--line);gap:2px;flex-wrap:wrap}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;min-height:40px;padding:0 12px;font-size:13px;color:var(--muted)}
+.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+.tabpanel{display:flex;flex-direction:column;gap:10px;padding-top:6px;min-width:0}
+.prevwrap{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;justify-content:center;overflow:auto}
+.prevwrap iframe{border:0;background:#fff;width:100%;max-width:700px;height:78vh;min-height:520px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.15);transition:max-width .2s}
+.prevwrap.mob iframe{max-width:390px}
+pre.code{font-family:var(--f-mono);font-size:12px;line-height:1.45;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;max-height:60vh;overflow:auto;margin:0;white-space:pre-wrap;word-break:break-all;user-select:all}
+table.img{width:100%;border-collapse:collapse;font-size:13px}
+table.img th,table.img td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+table.img th{font-family:var(--f-title);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+table.img code{font-family:var(--f-mono);font-size:12px;word-break:break-all}
+.tblwrap{overflow-x:auto}
+.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:12px;background:var(--warn-bg);color:var(--warn)}
+.pill.ok{background:#DDF3E6;color:#1E6B48}
+:root[data-theme="dark"] .pill.ok{background:#1E3A2C;color:#7FD1A6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pill.ok{background:#1E3A2C;color:#7FD1A6}}
+.howto{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.howto b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--fg);color:var(--surface);font-size:11px;margin-right:4px}
+.form{position:sticky;top:max(12px,env(safe-area-inset-top,0px));max-height:calc(100vh - 24px);overflow:auto}
+@media (max-width:960px){.form{position:static;max-height:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <a href="/" style="font-size:14px;font-weight:600;color:inherit">← Serviços da EP</a>
+      <h1>Gerador de Mailing</h1>
+      <p>Escola do Parlamento · monta o e-mail de divulgação a partir das artes do <a href="/designer-ep/" style="color:inherit">Designer EP</a>, com UTM por bloco e a lista de imagens a subir.</p>
+      <ul class="howto"><li><b>1</b>Edição</li><li><b>2</b>Blocos</li><li><b>3</b>Rodapé</li><li><b>4</b>Prévia, HTML e imagens</li></ul>
+    </div>
+    <span class="badge">Protótipo · uso interno</span>
+  </header>
+
+  <div class="grid">
+    <!-- ============ FORMULÁRIO ============ -->
+    <section class="panel form" aria-label="Formulário">
+      <div class="btnrow">
+        <button type="button" class="primary" id="btnExemplo">Carregar exemplo</button>
+        <button type="button" id="btnSalvar">Salvar .json</button>
+        <label class="btnrow" style="font-weight:400"><input type="file" id="arqAbrir" accept=".json,application/json" hidden><button type="button" id="btnAbrir">Abrir .json</button></label>
+        <button type="button" id="btnArq">Arquivo de mailings</button>
+        <button type="button" class="linkish" id="btnLimpar">Limpar</button>
+      </div>
+      <div class="status" id="st"></div>
+
+      <div class="step"><b>1</b><h2>Edição</h2></div>
+      <div class="tipoMail" role="group" aria-label="Tipo de mailing"><span class="hint" style="font-weight:700">Este mailing divulga</span>
+        <button type="button" data-tipo="evento">Uma atividade só</button><button type="button" data-tipo="coletivo">Várias coisas (mailing coletivo, “do mês”)</button>
+        <span class="hint" id="tipoNota"></span></div>
+      <fieldset>
+        <div class="row2">
+          <label>Código da campanha <span class="hint">vira utm_campaign e nome dos arquivos</span><input type="text" id="campanha" placeholder="ep-2026-11" maxlength="40"></label>
+          <label>Mês / chapéu <span class="hint">linha acima do título</span><input type="text" id="chapeu" placeholder="Novembro de 2026" maxlength="60"></label>
+        </div>
+        <label>Título da edição<input type="text" id="titulo" placeholder="A Escola do Parlamento em novembro" maxlength="90"></label>
+        <label>Pré-cabeçalho <span class="hint">texto que aparece na caixa de entrada, depois do assunto</span><input type="text" id="preheader" placeholder="Curso sobre orçamento público, nova chamada da revista e inscrições abertas." maxlength="140"></label>
+        <label>Introdução <span class="hint">1 a 3 parágrafos curtos; linha em branco separa parágrafos</span><textarea id="intro" rows="4"></textarea></label>
+        <div>
+          <span class="hint" style="font-size:13px;font-weight:700">Cor da edição <span class="palname" id="palname"></span></span>
+          <div class="swatches" id="swatches" role="group" aria-label="Cor da edição"></div>
+        </div>
+        <div class="row2">
+          <label>Fundo <select id="fundo"><option value="papel">Papel (#F5F1E6)</option><option value="branco">Branco</option></select></label>
+          <label>Cabeçalho <select id="cabTipo"><option value="img">Arte do gerador (1200 × 400)</option><option value="bloco">Bloco de cor com o título</option></select></label>
+        </div>
+        <div class="imgslot" id="cabSlot">
+          <span>Arquivo: <code id="cabNome"></code> <span id="cabStatus" class="pend">sem prévia</span></span>
+          <input type="file" id="cabFile" accept="image/*" aria-label="Prévia local do cabeçalho">
+        </div>
+      </fieldset>
+
+      <details class="sec" open><summary>Onde as imagens vão ficar</summary>
+      <fieldset>
+        <label>Endereço-base das imagens <span class="hint">pasta pública; o HTML aponta para base + nome do arquivo</span><input type="url" id="base" placeholder="https://res.cloudinary.com/SEU-CLOUD/image/upload/ep/mailing/ep-2026-11/"></label>
+        <p class="note">Suba as imagens com exatamente os nomes da aba <b>Imagens</b>. No Cloudinary, use uma pasta por campanha e mantenha o nome do arquivo (sem sufixo aleatório).</p>
+      </fieldset></details>
+
+      <div class="step" style="margin-top:6px"><b>2</b><h2>Blocos</h2></div>
+      <div class="cards" id="cards"></div>
+      <div class="btnrow"><button type="button" class="primary" id="addIni">+ Bloco de uma iniciativa (ficha do Mutirão)</button><button type="button" id="addBloco">+ Bloco</button><button type="button" id="addSep">+ Separador de seção</button></div>
+
+      <details class="sec"><summary>Rodapé e assinatura <span class="hint" style="text-transform:none;letter-spacing:0">(3)</span></summary>
+      <fieldset>
+        <label>Linha de assinatura<input type="text" id="assinatura" value="Escola do Parlamento · Câmara Municipal de São Paulo" maxlength="90"></label>
+        <label>Endereço<input type="text" id="endereco" value="Viaduto Jacareí, 100 — Bela Vista, São Paulo/SP" maxlength="120"></label>
+        <div class="row2">
+          <label>Site<input type="url" id="lnkSite" value="https://www.saopaulo.sp.leg.br/escoladoparlamento/"></label>
+          <label>Instagram<input type="url" id="lnkInsta" value="https://www.instagram.com/escoladoparlamento/"></label>
+        </div>
+        <div class="row2">
+          <label>YouTube<input type="url" id="lnkYt" placeholder="https://www.youtube.com/@..."></label>
+          <label>Outro (ex.: linktree)<input type="url" id="lnkOutro" placeholder="https://linktr.ee/..."></label>
+        </div>
+        <label>Aviso de descadastro<textarea id="descad" rows="2">Você recebe este e-mail porque participou de atividades da Escola do Parlamento ou pediu para receber nossa programação. Para não receber mais, acesse [[DESCADASTRO]] ou responda a esta mensagem com “remover”.</textarea></label>
+      </fieldset></details>
+    </section>
+
+    <!-- ============ SAÍDA ============ -->
+    <section class="panel" aria-label="Saída">
+      <div class="step"><b>4</b><h2>Saída</h2></div>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="prev">Prévia</button>
+        <button role="tab" aria-selected="false" data-tab="html">HTML de envio</button>
+        <button role="tab" aria-selected="false" data-tab="imgs">Imagens</button>
+        <button role="tab" aria-selected="false" data-tab="txt">Versão em texto</button>
+      </div>
+
+      <div class="tabpanel" id="tab-prev">
+        <div class="btnrow">
+          <div class="seg" style="max-width:260px"><button type="button" id="vwDesk" aria-pressed="true">Computador</button><button type="button" id="vwMob" aria-pressed="false">Celular</button></div>
+          <p class="note" id="prevNote">A prévia usa as imagens que você carregou aqui; sem elas, mostra o espaço reservado com o nome do arquivo.</p>
+        </div>
+        <div class="prevwrap" id="prevwrap"><iframe id="prev" title="Prévia do e-mail"></iframe></div>
+      </div>
+
+      <div class="tabpanel" id="tab-html" hidden>
+        <div class="btnrow">
+          <button type="button" class="primary" id="copyHtml">Copiar HTML</button>
+          <button type="button" id="dlHtml">Baixar .html</button>
+          <button type="button" id="dlPrevia">Baixar prévia com imagens embutidas</button>
+        </div>
+        <p class="note">O HTML de envio é feito em tabelas, com estilos em linha e largura de 600 px, para Outlook, Gmail e celulares. As imagens apontam para o endereço-base; confira a aba <b>Imagens</b> antes de enviar. A prévia com imagens embutidas serve só para aprovação interna.</p>
+        <div class="status" id="htmlStatus"></div>
+        <div id="epMail" style="border:1px solid #d9d4c7;border-radius:10px;padding:12px 14px;margin:10px 0">
+          <b style="display:block;margin-bottom:6px">Aprovar e enviar</b>
+          <div class="btnrow"><button type="button" id="epSalvar">Salvar na pasta da equipe</button><button type="button" id="epEnviar">Enviar para aprovação no Mutirão</button><button type="button" id="epArq">Guardar no arquivo de mailings</button><button type="button" class="primary" id="epPortal">Enviar pelo portal de participantes</button><button type="button" class="linkish" id="epTroca">Trocar a pasta</button></div>
+          <p class="note">A pasta da equipe guarda o HTML, a prévia e o texto no SharePoint; o Mutirão recebe o pedido de aprovação. “Enviar pelo portal de participantes” leva esta edição para a aba Mailing, onde você escolhe o público e gera os e-mails para o Outlook, em lotes.</p>
+          <div class="status" id="epSt" role="status"></div>
+        </div>
+        <pre class="code" id="htmlOut"></pre>
+      </div>
+
+      <div class="tabpanel" id="tab-imgs" hidden>
+        <div class="btnrow"><button type="button" id="copyImgs">Copiar lista</button><button type="button" id="dlManifest">Baixar manifesto .json</button></div>
+        <p class="note">Exporte cada arte do Designer EP no formato indicado, renomeie com o nome exato e suba na pasta da campanha. “Prévia” marca só se você carregou a imagem aqui para ver o resultado.</p>
+        <div class="tblwrap"><table class="img" id="imgTable"><thead><tr><th>Arquivo</th><th>Formato</th><th>Onde entra</th><th>Prévia</th></tr></thead><tbody></tbody></table></div>
+        <div class="status" id="imgStatus"></div>
+      </div>
+
+      <div class="tabpanel" id="tab-txt" hidden>
+        <div class="btnrow"><button type="button" id="copyTxt">Copiar texto</button></div>
+        <p class="note">Mesmo conteúdo em texto simples, com os links já marcados: serve de versão alternativa do e-mail e de base para a mensagem de WhatsApp.</p>
+        <pre class="code" id="txtOut"></pre>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+/* ---------- tokens compartilhados com o Designer EP (paleta do Designer EP 1.0) ---------- */
+const PAL=[
+  {k:'AE',name:'Azul Anchieta',hex:'#25336F'},{k:'AM',name:'Azul médio',hex:'#7DB6F7'},{k:'AC',name:'Azul claro',hex:'#C9E1FB'},
+  {k:'PE',name:'Petróleo',hex:'#1D4A4E'},{k:'VA',name:'Verde-água',hex:'#62C6B4'},{k:'VC',name:'Verde claro',hex:'#CFEAD5'},
+  {k:'VI',name:'Violeta',hex:'#45346E'},{k:'LA',name:'Lavanda',hex:'#B6A3EA'},{k:'LC',name:'Lilás claro',hex:'#E3DBF7'},
+  {k:'AB',name:'Âmbar',hex:'#F5C76A'},{k:'CO',name:'Coral',hex:'#F2A483'},{k:'PD',name:'Pedra',hex:'#D6CCBC'},
+  /* cores mais saturadas do Designer EP 1.0 */
+  {k:'AR',name:'Azul royal',hex:'#2346C8'},{k:'TQ',name:'Turquesa',hex:'#0F7F8A'},{k:'MU',name:'Musgo',hex:'#4B5E24'},
+  {k:'VN',name:'Vinho',hex:'#7A1F3D'},{k:'TE',name:'Terracota',hex:'#C2532F'},{k:'MO',name:'Mostarda',hex:'#D9A21B'},
+  {k:'RS',name:'Rosa forte',hex:'#D33A78'},{k:'LM',name:'Lima',hex:'#B8D43A'},{k:'GR',name:'Grafite',hex:'#2B2D36'}
+];
+const PAPEL='#F5F1E6',WHITE='#FFFFFF',INK='#1C1E2B',MUTED='#5A5E70';
+/* Formatos de imagem do e-mail: largura de exibição 600 px; o arquivo tem o dobro (telas de alta densidade) */
+const IMGF={
+  cab:  {w:1200,h:400,label:'Cabeçalho de e-mail 1200 × 400',src:'formato “Cabeçalho de e-mail” do Designer EP'},
+  bloco:{w:1200,h:675,label:'Imagem de bloco 1200 × 675',src:'formato “Header mailing” do Designer EP'},
+  quad: {w:600,h:600,label:'Miniatura 600 × 600',src:'recorte quadrado da arte de feed'}
+};
+const TIPOS={atividade:'Atividade',lembrete:'Lembrete',edital:'Seleção / edital',revista:'Revista',drop:'Conteúdo',institucional:'Comunicado'};
+const TAGS={atividade:'Inscrições abertas',lembrete:'É amanhã',edital:'Seleção',revista:'Chamada',drop:'Para ler',institucional:'Comunicado'};
+const LAYOUTS={destaque:'Destaque (imagem grande)',compacto:'Compacto (miniatura à esquerda)',texto:'Só texto'};
+
+let D=null; // estado
+const $=s=>document.querySelector(s);
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function slug(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'bloco';}
+function lum(hex){const n=parseInt(hex.slice(1),16);const f=c=>{c/=255;return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4)};return .2126*f(n>>16)+.7152*f(n>>8&255)+.0722*f(n&255);}
+const onColor=hex=>lum(hex)>0.3?INK:WHITE;
+function mix(hex,t){const n=parseInt(hex.slice(1),16);const c=[n>>16,n>>8&255,n&255].map(v=>Math.round(v+(245-v)*t));return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('');}
+function utm(link,content){if(!link)return'';try{const u=new URL(link);u.searchParams.set('utm_source','mailing');u.searchParams.set('utm_medium','email');u.searchParams.set('utm_campaign',D.campanha||'ep');if(content)u.searchParams.set('utm_content',content);return u.toString();}catch(e){return link;}}
+
+function fresh(){return{campanha:'',chapeu:'',titulo:'',preheader:'',intro:'',cor:'AE',fundo:'papel',cabTipo:'img',base:'',
+  assinatura:'Escola do Parlamento · Câmara Municipal de São Paulo',endereco:'Viaduto Jacareí, 100 — Bela Vista, São Paulo/SP',
+  lnkSite:'https://www.saopaulo.sp.leg.br/escoladoparlamento/',lnkInsta:'https://www.instagram.com/escoladoparlamento/',lnkYt:'',lnkOutro:'',
+  descad:$('#descad').value,blocos:[]};}
+function novoBloco(){return{id:Math.random().toString(36).slice(2,8),tipo:'atividade',layout:'destaque',titulo:'',sub:'',data:'',hora:'',local:'',publico:'',texto:'',link:'',botao:'Inscreva-se',img:''};}
+function novoSep(){return{id:Math.random().toString(36).slice(2,8),sep:true,titulo:''};}
+const PREV={}; // id -> dataURL (prévias locais; não vão para o json)
+
+function exemplo(){
+  const d=fresh();
+  Object.assign(d,{campanha:'ep-2026-11',chapeu:'Novembro de 2026',titulo:'A Escola do Parlamento em novembro',
+    preheader:'Curso sobre orçamento público, chamada da revista e a Semana da Cidadania.',
+    intro:'Em novembro a Escola abre um curso curto sobre o orçamento da cidade e recebe artigos para o próximo número da revista Parlamento e Sociedade.\n\nAs atividades presenciais acontecem na sede da Câmara. Inscrições pelo Sympla; vagas limitadas.',
+    cor:'PE',base:'https://res.cloudinary.com/SEU-CLOUD/image/upload/ep/mailing/ep-2026-11/'});
+  d.blocos=[
+    Object.assign(novoBloco(),{titulo:'Orçamento público: como a cidade decide onde gastar',sub:'Curso de curta duração, 4 encontros',data:'10, 12, 17 e 19 de novembro',hora:'19h às 21h',local:'Sala 1 da Escola do Parlamento',publico:'Assessores parlamentares, servidores e interessados',texto:'Leitura da LOA, do PPA e da LDO municipais, com exercícios sobre emendas e acompanhamento da execução.',link:'https://www.sympla.com.br/evento/exemplo-orcamento',botao:'Inscreva-se'}),
+    Object.assign(novoSep(),{titulo:'Também em novembro'}),
+    Object.assign(novoBloco(),{tipo:'revista',layout:'compacto',titulo:'Chamada de artigos: dossiê “Participação e orçamento”',sub:'Revista Parlamento e Sociedade, n. 24',data:'Até 30 de novembro',texto:'Artigos inéditos de até 8 mil palavras. Normas e envio pelo portal da revista.',link:'https://www.saopaulo.sp.leg.br/escoladoparlamento/revista',botao:'Ver a chamada'}),
+    Object.assign(novoBloco(),{tipo:'lembrete',layout:'texto',titulo:'Semana da Cidadania: programação completa',data:'24 a 28 de novembro',local:'Auditório da Câmara',texto:'Mesas, oficinas e a sessão de encerramento do Parlamento Jovem 2026.',link:'https://www.saopaulo.sp.leg.br/escoladoparlamento/semana',botao:'Ver programação'})
+  ];
+  return d;
+}
+
+/* ---------- nomes de arquivo ---------- */
+function cabNome(){return (D.campanha||'ep')+'-cabecalho.jpg';}
+function blocoNome(b,i){return (D.campanha||'ep')+'-'+String(i).padStart(2,'0')+'-'+slug(b.titulo)+'.jpg';}
+function imagens(){
+  const out=[];
+  if(D.cabTipo==='img')out.push({id:'cab',nome:cabNome(),fmt:IMGF.cab,onde:'Cabeçalho da edição',prev:!!PREV.cab});
+  let i=0;D.blocos.forEach(b=>{if(b.sep)return;i++;if(b.layout==='texto')return;
+    out.push({id:b.id,nome:blocoNome(b,i),fmt:b.layout==='destaque'?IMGF.bloco:IMGF.quad,onde:'Bloco '+i+': '+(b.titulo||'[sem título]'),prev:!!PREV[b.id]});});
+  return out;
+}
+function placeholder(nome,w,h,hex){
+  const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="${mix(hex,.6)}"/><rect x="${w*.04}" y="${h*.08}" width="${w*.92}" height="${h*.84}" fill="none" stroke="${hex}" stroke-width="${Math.max(4,w/200)}" stroke-dasharray="${w/40} ${w/60}"/><text x="50%" y="46%" text-anchor="middle" font-family="Arial" font-size="${Math.min(w/26,w*1.7/Math.max(nome.length,12))}" font-weight="bold" fill="${INK}">${esc(nome)}</text><text x="50%" y="60%" text-anchor="middle" font-family="Arial" font-size="${w/36}" fill="${INK}">${w} × ${h}</text></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
+}
+function srcFor(id,nome,fmt,mode){ // mode: 'send' | 'prev' | 'embed'
+  if(mode==='send')return (D.base||'[[BASE]]/').replace(/\/?$/,'/')+nome;
+  if(PREV[id])return PREV[id];
+  return placeholder(nome,fmt.w,fmt.h,cor().hex);
+}
+const cor=()=>PAL.find(p=>p.k===D.cor)||PAL[0];
+
+/* ---------- HTML do e-mail ---------- */
+function paras(t){return String(t||'').split(/\n\s*\n/).filter(x=>x.trim()).map(p=>`<p style="margin:0 0 14px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:${INK};">${esc(p.trim()).replace(/\n/g,'<br>')}</p>`).join('');}
+function botao(href,label,hex){const fg=onColor(hex);return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 0;"><tr><td align="center" bgcolor="${hex}" style="background:${hex};border-radius:6px;"><a href="${esc(href)}" target="_blank" style="display:inline-block;padding:12px 22px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;line-height:18px;color:${fg};text-decoration:none;border-radius:6px;">${esc(label||'Saiba mais')}</a></td></tr></table>`;}
+function metaLine(b,hex){const parts=[b.data,b.hora,b.local].filter(Boolean);if(!parts.length)return'';return `<p style="margin:0 0 10px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:20px;color:${INK};font-weight:bold;">${parts.map(esc).join(' &nbsp;·&nbsp; ')}</p>`;}
+function tag(b,hex){return `<p style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:${hex};font-weight:bold;">${esc(TAGS[b.tipo]||'')}</p>`;}
+
+function blocoHtml(b,i,mode){
+  const c=cor().hex,fgTag=lum(c)>0.157?INK:c /* a cor só vira texto quando tem contraste 4,5:1 sobre o papel */;
+  const href=utm(b.link,'bloco-'+i+'-'+slug(b.titulo));
+  const corpo=`${tag(b,fgTag)}<h2 style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:22px;line-height:28px;color:${INK};">${b.link?`<a href="${esc(href)}" target="_blank" style="color:${INK};text-decoration:none;">${esc(b.titulo)}</a>`:esc(b.titulo)}</h2>${b.sub?`<p style="margin:0 0 10px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:22px;color:${MUTED};">${esc(b.sub)}</p>`:''}${metaLine(b,c)}${b.publico?`<p style="margin:0 0 10px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:20px;color:${MUTED};">Para: ${esc(b.publico)}</p>`:''}${paras(b.texto)}${b.link?botao(href,b.botao,c):''}`;
+  if(b.layout==='destaque'){const nome=blocoNome(b,i),src=srcFor(b.id,nome,IMGF.bloco,mode);
+    return `<tr><td style="padding:0 24px 32px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:0 0 16px;">${b.link?`<a href="${esc(href)}" target="_blank">`:''}<img src="${src}" width="552" alt="${esc(b.titulo)}" style="display:block;width:100%;max-width:552px;height:auto;border:0;border-radius:6px;">${b.link?'</a>':''}</td></tr>
+<tr><td>${corpo}</td></tr></table></td></tr>`;}
+  if(b.layout==='compacto'){const nome=blocoNome(b,i),src=srcFor(b.id,nome,IMGF.quad,mode);
+    return `<tr><td style="padding:0 24px 28px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td class="stack" width="150" valign="top" style="padding:0 16px 12px 0;">${b.link?`<a href="${esc(href)}" target="_blank">`:''}<img src="${src}" width="150" alt="" style="display:block;width:150px;max-width:100%;height:auto;border:0;border-radius:6px;">${b.link?'</a>':''}</td>
+<td class="stack" valign="top">${corpo}</td></tr></table></td></tr>`;}
+  return `<tr><td style="padding:0 24px 28px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-left:4px solid ${c};padding:2px 0 2px 16px;">${corpo}</td></tr></table></td></tr>`;
+}
+function sepHtml(s){const c=cor().hex;return `<tr><td style="padding:4px 24px 20px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:2px solid ${c};padding:14px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;letter-spacing:1.5px;text-transform:uppercase;font-weight:bold;color:${INK};">${esc(s.titulo||'')}</td></tr></table></td></tr>`;}
+
+function emailHtml(mode){
+  const c=cor(),hex=c.hex,bg=D.fundo==='branco'?WHITE:PAPEL,onC=onColor(hex);
+  let cab;
+  if(D.cabTipo==='img'){const src=srcFor('cab',cabNome(),IMGF.cab,mode);cab=`<tr><td style="padding:0;">${D.lnkSite?`<a href="${esc(utm(D.lnkSite,'cabecalho'))}" target="_blank">`:''}<img src="${src}" width="600" alt="${esc(D.titulo||'Escola do Parlamento')}" style="display:block;width:100%;max-width:600px;height:auto;border:0;">${D.lnkSite?'</a>':''}</td></tr>`;}
+  else cab=`<tr><td bgcolor="${hex}" style="background:${hex};padding:36px 24px 30px;"><p style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;letter-spacing:1.5px;text-transform:uppercase;color:${onC};">Escola do Parlamento</p><h1 style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:30px;line-height:36px;color:${onC};">${esc(D.titulo)}</h1></td></tr>`;
+  const abertura=`<tr><td style="padding:28px 24px 12px;">${D.chapeu?`<p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;letter-spacing:1.5px;text-transform:uppercase;color:${lum(hex)>0.55?INK:hex};font-weight:bold;">${esc(D.chapeu)}</p>`:''}${D.cabTipo==='img'&&D.titulo?`<h1 style="margin:0 0 14px;font-family:Arial,Helvetica,sans-serif;font-size:28px;line-height:34px;color:${INK};">${esc(D.titulo)}</h1>`:''}${paras(D.intro)}</td></tr>`;
+  let i=0;const blocos=D.blocos.map(b=>b.sep?sepHtml(b):blocoHtml(b,++i,mode)).join('\n');
+  const links=[['Site',D.lnkSite],['Instagram',D.lnkInsta],['YouTube',D.lnkYt],['Mais links',D.lnkOutro]].filter(l=>l[1]).map(l=>`<a href="${esc(utm(l[1],'rodape'))}" target="_blank" style="color:${onC};text-decoration:underline;">${l[0]}</a>`).join(' &nbsp;·&nbsp; ');
+  const rodape=`<tr><td bgcolor="${hex}" style="background:${hex};padding:26px 24px 28px;">
+<p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:21px;font-weight:bold;color:${onC};">${esc(D.assinatura)}</p>
+<p style="margin:0 0 12px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:19px;color:${onC};">${esc(D.endereco)}</p>
+<p style="margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:19px;color:${onC};">${links}</p>
+<p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:17px;color:${onC};opacity:.85;">${esc(D.descad)}</p></td></tr>`;
+  return `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<title>${esc(D.titulo||'Escola do Parlamento')}</title>
+<!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->
+<style>
+  body{margin:0;padding:0;-webkit-text-size-adjust:100%;}
+  table{border-collapse:collapse;mso-table-lspace:0;mso-table-rspace:0;}
+  img{border:0;line-height:100%;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;}
+  a{color:${lum(hex)>0.55?INK:hex};}
+  @media only screen and (max-width:620px){
+    .container{width:100%!important;}
+    .stack{display:block!important;width:100%!important;padding-right:0!important;}
+    h1{font-size:24px!important;line-height:30px!important;}
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:${bg};">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:${bg};">${esc(D.preheader)}${'&zwnj;&nbsp;'.repeat(40)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${bg}" style="background:${bg};">
+<tr><td align="center" style="padding:24px 12px;">
+<!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+<table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="${WHITE}" style="width:600px;max-width:600px;background:${WHITE};border-radius:8px;overflow:hidden;">
+${cab}
+${abertura}
+${blocos}
+${rodape}
+</table>
+<!--[if mso]></td></tr></table><![endif]-->
+<p style="margin:14px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:16px;color:${MUTED};">Campanha ${esc(D.campanha||'—')} · ${esc(D.chapeu||'')}</p>
+</td></tr></table>
+</body></html>`;
+}
+
+function textoPlano(){
+  const L=[];L.push((D.chapeu?D.chapeu.toUpperCase()+'\n':'')+(D.titulo||''));L.push('');
+  if(D.intro)L.push(D.intro.trim(),'');
+  let i=0;D.blocos.forEach(b=>{if(b.sep){L.push('— '+(b.titulo||'').toUpperCase()+' —','');return;}i++;
+    L.push('▪ '+b.titulo+(b.sub?' — '+b.sub:''));const m=[b.data,b.hora,b.local].filter(Boolean).join(' · ');if(m)L.push('  '+m);
+    if(b.publico)L.push('  Para: '+b.publico);if(b.texto)L.push('  '+b.texto.trim().replace(/\n+/g,'\n  '));if(b.link)L.push('  '+(b.botao||'Link')+': '+utm(b.link,'bloco-'+i+'-'+slug(b.titulo)));L.push('');});
+  L.push(D.assinatura,D.endereco);[['Site',D.lnkSite],['Instagram',D.lnkInsta],['YouTube',D.lnkYt],['Mais',D.lnkOutro]].forEach(l=>{if(l[1])L.push(l[0]+': '+utm(l[1],'rodape'));});
+  return L.join('\n');
+}
+
+/* ---------- interface ---------- */
+function buildSwatches(){const w=$('#swatches');w.innerHTML='';PAL.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='sw';b.style.background=p.hex;b.title=p.name;b.setAttribute('aria-label',p.name);b.dataset.k=p.k;b.onclick=()=>{D.cor=p.k;render();};w.appendChild(b);});}
+function bindTop(){['campanha','chapeu','titulo','preheader','intro','fundo','cabTipo','base','assinatura','endereco','lnkSite','lnkInsta','lnkYt','lnkOutro','descad'].forEach(id=>{$('#'+id).addEventListener('input',()=>{D[id]=$('#'+id).value;if(id==='campanha')D.campanha=slug(D.campanha);renderOut();syncNames();});});
+  $('#cabFile').addEventListener('change',e=>fileToPrev(e.target.files[0],'cab'));}
+function fileToPrev(f,id){if(!f)return;const r=new FileReader();r.onload=()=>{PREV[id]=r.result;render();};r.readAsDataURL(f);}
+function fillTop(){['campanha','chapeu','titulo','preheader','intro','fundo','cabTipo','base','assinatura','endereco','lnkSite','lnkInsta','lnkYt','lnkOutro','descad'].forEach(id=>{$('#'+id).value=D[id]||'';});
+  document.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===D.cor?'true':'false'));$('#palname').textContent=cor().name+' '+cor().hex;}
+function syncNames(){$('#cabSlot').hidden=D.cabTipo!=='img';$('#cabNome').textContent=cabNome();const s=$('#cabStatus');s.textContent=PREV.cab?'prévia carregada':'sem prévia';s.className=PREV.cab?'ok':'pend';
+  let i=0;D.blocos.forEach(b=>{if(b.sep)return;i++;const el=document.querySelector(`[data-nome="${b.id}"]`);if(el)el.textContent=blocoNome(b,i);});}
+
+function cardBloco(b,idx){
+  const c=document.createElement('div');c.className='card';c.dataset.id=b.id;
+  if(b.sep){c.innerHTML=`<div class="cardhead"><b>Separador</b><div class="btnrow"><button type="button" data-act="up" aria-label="Subir">↑</button><button type="button" data-act="down" aria-label="Descer">↓</button><button type="button" data-act="del">Remover</button></div></div>
+<label>Título da seção<input type="text" data-f="titulo" value="${esc(b.titulo)}" maxlength="60" placeholder="Também em novembro"></label>`;}
+  else{const n=D.blocos.slice(0,idx+1).filter(x=>!x.sep).length;
+  c.innerHTML=`${b.iniId?`<div class="hint" style="margin-bottom:4px">Da iniciativa <b>${esc(b.iniNome||'')}</b> · <button type="button" class="linkish" data-act="arteini">usar uma arte da pasta da iniciativa</button></div>`:''}<div class="cardhead"><b>Bloco ${n}</b><div class="btnrow"><button type="button" data-act="up" aria-label="Subir">↑</button><button type="button" data-act="down" aria-label="Descer">↓</button><button type="button" data-act="dup">Duplicar</button><button type="button" data-act="del">Remover</button></div></div>
+<div class="row2"><label>Tipo<select data-f="tipo">${Object.entries(TIPOS).map(([k,v])=>`<option value="${k}"${b.tipo===k?' selected':''}>${v}</option>`).join('')}</select></label>
+<label>Formato<select data-f="layout">${Object.entries(LAYOUTS).map(([k,v])=>`<option value="${k}"${b.layout===k?' selected':''}>${v}</option>`).join('')}</select></label></div>
+<label>Título<input type="text" data-f="titulo" value="${esc(b.titulo)}" maxlength="110"></label>
+<label>Subtítulo <span class="hint">tipo de atividade, carga, número</span><input type="text" data-f="sub" value="${esc(b.sub)}" maxlength="110"></label>
+<div class="row2"><label>Data(s)<input type="text" data-f="data" value="${esc(b.data)}" maxlength="60"></label><label>Horário<input type="text" data-f="hora" value="${esc(b.hora)}" maxlength="40"></label></div>
+<div class="row2"><label>Local<input type="text" data-f="local" value="${esc(b.local)}" maxlength="80"></label><label>Público<input type="text" data-f="publico" value="${esc(b.publico)}" maxlength="80"></label></div>
+<label>Texto <span class="hint">2 a 4 linhas</span><textarea data-f="texto" rows="3">${esc(b.texto)}</textarea></label>
+<div class="row2"><label>Link <span class="hint">recebe UTM automático</span><input type="url" data-f="link" value="${esc(b.link)}"></label><label>Texto do botão<input type="text" data-f="botao" value="${esc(b.botao)}" maxlength="30"></label></div>
+<div class="imgslot" data-imgslot ${b.layout==='texto'?'hidden':''}><span>Imagem: <code data-nome="${b.id}"></code> · ${b.layout==='destaque'?IMGF.bloco.label:IMGF.quad.label} <span class="${PREV[b.id]?'ok':'pend'}">${PREV[b.id]?'prévia carregada':'sem prévia'}</span></span><input type="file" accept="image/*" data-prev aria-label="Prévia local da imagem do bloco"></div>`;}
+  c.querySelectorAll('[data-f]').forEach(el=>el.addEventListener('input',()=>{b[el.dataset.f]=el.value;if(el.dataset.f==='layout'){renderCards();}renderOut();syncNames();}));
+  const pv=c.querySelector('[data-prev]');if(pv)pv.addEventListener('change',e=>fileToPrev(e.target.files[0],b.id));
+  c.querySelectorAll('[data-act]').forEach(bt=>bt.addEventListener('click',()=>{const i=D.blocos.indexOf(b);const a=bt.dataset.act;
+    if(a==='del')D.blocos.splice(i,1);else if(a==='up'&&i>0)D.blocos.splice(i-1,0,D.blocos.splice(i,1)[0]);else if(a==='down'&&i<D.blocos.length-1)D.blocos.splice(i+1,0,D.blocos.splice(i,1)[0]);
+    else if(a==='dup'){const n=JSON.parse(JSON.stringify(b));n.id=Math.random().toString(36).slice(2,8);D.blocos.splice(i+1,0,n);}
+    else if(a==='arteini'){arteDaIniciativa(b);return;}render();}));
+  return c;
+}
+function renderCards(){const w=$('#cards');w.innerHTML='';D.blocos.forEach((b,i)=>w.appendChild(cardBloco(b,i)));if(!D.blocos.length)w.innerHTML='<p class="note">Nenhum bloco. Use “+ Bloco” para cada atividade, chamada ou aviso.</p>';syncNames();}
+let embedCache='';
+function renderOut(){
+  const prev=emailHtml('prev');$('#prev').srcdoc=prev;
+  $('#htmlOut').textContent=emailHtml('send');
+  $('#txtOut').textContent=textoPlano();
+  const tb=$('#imgTable tbody');tb.innerHTML='';const ims=imagens();
+  ims.forEach(im=>{const tr=document.createElement('tr');tr.innerHTML=`<td><code>${esc(im.nome)}</code></td><td>${im.fmt.w} × ${im.fmt.h}<br><span class="hint">${esc(im.fmt.src)}</span></td><td>${esc(im.onde)}</td><td><span class="pill${im.prev?' ok':''}">${im.prev?'ok':'pendente'}</span></td>`;tb.appendChild(tr);});
+  if(!ims.length)tb.innerHTML='<tr><td colspan="4" class="note">Nenhuma imagem nesta edição.</td></tr>';
+  const faltam=ims.filter(i=>!i.prev).length;$('#imgStatus').textContent=ims.length?`${ims.length} imagem(ns) a subir em ${D.base||'[endereço-base não informado]'}${faltam?' · '+faltam+' sem prévia local':''}`:'';
+  $('#htmlStatus').textContent=D.base?'':'Informe o endereço-base das imagens: o HTML de envio ainda aponta para [[BASE]].';$('#htmlStatus').className='status'+(D.base?'':' err');
+}
+function render(){fillTop();renderCards();renderOut();}
+
+/* ---------- ações ---------- */
+function download(nome,conteudo,tipo){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([conteudo],{type:tipo}));a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+async function copiar(txt,el){try{await navigator.clipboard.writeText(txt);el.textContent='Copiado.';el.className='status';}catch(e){el.textContent='Não deu para copiar automaticamente; selecione o texto abaixo e copie.';el.className='status err';}}
+$('#btnExemplo').onclick=()=>{D=exemplo();render();$('#st').textContent='Exemplo carregado. Troque os textos pelos da edição real.';};
+$('#btnLimpar').onclick=()=>{D=fresh();for(const k in PREV)delete PREV[k];render();$('#st').textContent='';};
+$('#btnSalvar').onclick=()=>{download((D.campanha||'mailing')+'.json',JSON.stringify(D,null,2),'application/json');$('#st').textContent='Arquivo .json salvo: guarda textos e configuração, não as imagens.';};
+$('#btnAbrir').onclick=()=>$('#arqAbrir').click();
+$('#arqAbrir').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.blocos))throw 0;D=Object.assign(fresh(),d);render();$('#st').textContent='Edição aberta: '+(D.titulo||D.campanha);}catch(x){$('#st').textContent='Esse arquivo não é uma edição do gerador.';}};r.readAsText(f);e.target.value='';};
+$('#addBloco').onclick=()=>{D.blocos.push(novoBloco());render();};
+$('#addSep').onclick=()=>{D.blocos.push(novoSep());render();};
+$('#copyHtml').onclick=()=>copiar(emailHtml('send'),$('#htmlStatus'));
+$('#dlHtml').onclick=()=>download((D.campanha||'mailing')+'-envio.html',emailHtml('send'),'text/html');
+$('#dlPrevia').onclick=()=>download((D.campanha||'mailing')+'-PREVIA.html',emailHtml('prev'),'text/html');
+$('#copyImgs').onclick=()=>copiar(imagens().map(i=>`${i.nome}\t${i.fmt.w}×${i.fmt.h}\t${i.onde}`).join('\n'),$('#imgStatus'));
+$('#dlManifest').onclick=()=>download((D.campanha||'mailing')+'-imagens.json',JSON.stringify({campanha:D.campanha,base:D.base,imagens:imagens().map(i=>({arquivo:i.nome,largura:i.fmt.w,altura:i.fmt.h,origem:i.fmt.src,onde:i.onde,url:(D.base||'')+i.nome}))},null,2),'application/json');
+$('#copyTxt').onclick=()=>copiar(textoPlano(),$('#st'));
+document.querySelectorAll('.tabs [role=tab]').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tabs [role=tab]').forEach(x=>x.setAttribute('aria-selected',x===t?'true':'false'));document.querySelectorAll('.tabpanel').forEach(p=>p.hidden=p.id!=='tab-'+t.dataset.tab);});
+$('#vwDesk').onclick=()=>{$('#prevwrap').classList.remove('mob');$('#vwDesk').setAttribute('aria-pressed','true');$('#vwMob').setAttribute('aria-pressed','false');};
+$('#vwMob').onclick=()=>{$('#prevwrap').classList.add('mob');$('#vwDesk').setAttribute('aria-pressed','false');$('#vwMob').setAttribute('aria-pressed','true');};
+
+/* ---------- aprovação no Mutirão e envio pelo portal de participantes (20/11/2026) ---------- */
+const DESC_URL=location.origin+'/descadastro/';
+const htmlFinal=m=>emailHtml(m).split('[[DESCADASTRO]]').join(DESC_URL);
+const textoFinal=()=>textoPlano().split('[[DESCADASTRO]]').join(DESC_URL);
+let epUlt=null,epTarefa=null;
+function epSt(t,err){const el=$('#epSt');el.textContent=t;el.className='status'+(err?' err':'');}
+function epTitulo(){return (D.titulo||'Mailing').trim();}
+function epModo(){const L=imagens();if(L.length&&L.every(i=>i.prev))return 'prev';return D.base?'send':null;}
+async function epArquivos(){const c=D.campanha||'mailing';return [{nome:c+'.html',blob:new Blob([htmlFinal('send')],{type:'text/html'})},{nome:c+'-PREVIA.html',blob:new Blob([htmlFinal('prev')],{type:'text/html'})},
+  {nome:c+'-texto.txt',blob:new Blob([textoFinal()],{type:'text/plain;charset=utf-8'})},{nome:c+'.json',blob:new Blob([JSON.stringify(D,null,2)],{type:'application/json'})}];}
+function idb(){return new Promise((ok,er)=>{const r=indexedDB.open('ep-mailing',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>er(r.error);});}
+async function idbPut(k,v){const db=await idb();await new Promise((ok,er)=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=ok;t.onerror=()=>er(t.error);});db.close();}
+(function epBind(){
+  if(!window.EPPecas){$('#epSalvar').hidden=$('#epEnviar').hidden=$('#epTroca').hidden=true;}
+  else if(!EPPecas.temPasta)$('#epTroca').hidden=true;
+  $('#epSalvar').onclick=async()=>{if(!EPPecas.temPasta)return epSt('Este navegador não grava direto na pasta. Use o Chrome ou o Edge do computador, ou baixe o .html e guarde na pasta da equipe.',true);
+    epSt('Gravando na pasta…');const r=await EPPecas.salvar(epTitulo(),epArquivos,'Mailing');
+    if(r.ok){epUlt={...r,titulo:epTitulo()};D.pasta=r.caminho||null;epSt('Gravado em '+r.pasta+' ('+r.n+' arquivos).'+(r.link?' Agora envie para aprovação.':''),!r.link);guardaArquivo(true).catch(()=>{});}
+    else if(r.motivo!=='cancelado')epSt('Não foi possível gravar na pasta'+(r.erro?' ('+r.erro+')':'')+'.',true);};
+  $('#epEnviar').onclick=()=>{const u=epUlt&&epUlt.titulo===epTitulo()?epUlt:null;
+    EPPecas.enviar({titulo:epTitulo(),origem:'mailing',formatos:['E-mail (mailing)'],codigo:D.campanha||'',link:u?u.link:'',pasta:u?u.pasta:'',n:u?u.n:null,detalhes:D.preheader||'',aoEnviar:x=>{epTarefa=x.id;D.tarefa=x.id;guardaArquivo(true).catch(()=>{});epSt('Enviada para aprovação. Quando for aprovada, use “Enviar pelo portal de participantes”.');}});};
+  $('#epTroca').onclick=()=>EPPecas.configurar().then(ok=>{if(ok)epSt('Pasta da equipe: '+EPPecas.pastaNome()+'.');});
+  $('#epPortal').onclick=async()=>{const modo=epModo();
+    if(!D.titulo)return epSt('Dê um título à edição antes.',true);
+    if(!modo)return epSt('Faltam imagens: carregue todas as imagens aqui (para irem embutidas no e-mail) ou informe o endereço-base onde elas estão publicadas.',true);
+    try{await idbPut('peca',{titulo:D.titulo,assunto:D.titulo,preheader:D.preheader||'',campanha:D.campanha||'',html:htmlFinal(modo),texto:textoFinal(),imagens:modo==='prev'?'embutidas':'no endereço-base',tarefa:epTarefa,em:new Date().toISOString()});}
+    catch(e){return epSt('Não consegui passar a edição para o portal de participantes ('+(e.message||e)+').',true);}
+    try{await guardaArquivo(true);}catch(e){}
+    window.open('/participantes/#/mailing'+(D.edicaoId?'?ed='+D.edicaoId:''),'_blank');epSt('Edição levada para o portal de participantes (aba Mailing).');};
+})();
+
+
+/* ---------- integração (20/11/2026): tipo do mailing, fichas das iniciativas, artes da pasta e arquivo de mailings ---------- */
+const TIPO_NOTA={evento:'Cabeçalho com a própria atividade: o chapéu diz “A Escola do Parlamento convida”, o título é o da atividade e a introdução usa o texto completo da ficha.',coletivo:'Cabeçalho do mês (chapéu com o mês, título da edição) e um bloco curto para cada divulgação, com o texto curto de cada ficha.'};
+function pintaTipo(){const tp=D.tipo||'coletivo';document.querySelectorAll('[data-tipo]').forEach(b=>b.classList.toggle('on',b.dataset.tipo===tp));$('#tipoNota').textContent=TIPO_NOTA[tp];}
+document.querySelectorAll('[data-tipo]').forEach(b=>b.addEventListener('click',()=>{D.tipo=b.dataset.tipo;pintaTipo();renderOut();}));
+const renderBase2=render;render=function(){renderBase2();pintaTipo();};
+const fichasCache={};
+function blocoDaFicha(x){const f=x.ficha||{};const b=novoBloco();
+  Object.assign(b,{iniId:x.id,iniNome:x.nome,tipo:'atividade',titulo:f.titulo||x.nome,sub:[f.tipo,f.carga_horaria?f.carga_horaria+' h':''].filter(Boolean).join(' · '),data:f.datas||'',hora:f.horario||'',local:[f.local,f.modalidade&&!/presencial/i.test(f.modalidade)?f.modalidade:''].filter(Boolean).join(' · '),publico:f.publico||'',
+    texto:(D.tipo==='evento'?(f.texto_mailing||f.texto_longo||f.texto_curto):(f.texto_curto||f.texto_mailing||f.texto_longo))||'',link:f.link||''});return b;}
+$('#addIni').onclick=async()=>{if(!window.EPPecas){$('#st').textContent='Entre pelo portal para usar as fichas do Mutirão.';return;}
+  const x=await EPPecas.escolherIniciativa({texto:'O bloco é preenchido com a ficha de divulgação da iniciativa no Mutirão. Iniciativas com ficha aparecem primeiro.'});if(!x)return;
+  if(!x.ficha){$('#st').textContent='“'+x.nome+'” ainda não tem ficha no Mutirão. Preencha a ficha dentro da iniciativa para puxar os dados.';}
+  fichasCache[x.id]=x.ficha||{};const b=blocoDaFicha(x);const primeira=(D.tipo||'coletivo')==='evento'&&!D.blocos.some(y=>y.iniId);
+  if(primeira){if(D.blocos.length&&!confirm('Mailing de uma atividade: trocar o conteúdo de exemplo pelo da ficha?')){D.blocos.push(b);render();return;}D.blocos=[b];}else D.blocos.push(b);
+  if(primeira){const f=x.ficha||{};D.chapeu='A Escola do Parlamento convida';D.titulo=f.titulo||x.nome;D.intro=f.texto_longo||f.texto_curto||'';D.preheader=[f.datas,f.horario,f.local].filter(Boolean).join(' · ');b.texto=f.texto_curto||'';}
+  render();$('#st').textContent='Bloco criado com a ficha de “'+x.nome+'”.';};
+async function arteDaIniciativa(b){
+  if(!window.EPPecas||!EPPecas.temPasta){$('#st').textContent='Para usar as artes da pasta da iniciativa, abra no Chrome ou no Edge do computador, com a pasta da Escola ligada.';return;}
+  $('#st').textContent='Procurando as artes na pasta da iniciativa…';
+  const r=await EPPecas.artesDaIniciativa({id:b.iniId,nome:b.iniNome});
+  if(!r.ok){$('#st').textContent=r.motivo==='cancelado'?'':'Não consegui ler a pasta'+(r.erro?' ('+r.erro+')':'')+'.';return;}
+  if(!r.lista.length){$('#st').textContent='Ainda não há artes na pasta dessa iniciativa. Salve a arte pelo Designer EP primeiro.';return;}
+  $('#st').textContent='';const pref=b.layout==='destaque'?/mailing|email/i:/feed/i;
+  const L=r.lista.slice().sort((a,c)=>(pref.test(c.nome)-pref.test(a.nome))||(c.modificado-a.modificado));
+  const ov=document.createElement('div');ov.className='arqOv';ov.innerHTML=`<div class="arq-bx"><div class="arq-top"><b>Artes de “${esc(b.iniNome)}”</b><span class="hint">Escolha a imagem do bloco (para bloco em destaque, prefira “mailing” ou “email”).</span><button type="button" data-x>Fechar</button></div><div class="arq-g">${L.map((a,i)=>`<button type="button" class="arq-c" data-i="${i}"><img alt="" data-src="${i}"><span>${esc(a.arte)}<br><small>${esc(a.nome.replace(/ \{.*\}/,''))}</small></span></button>`).join('')}</div></div>`;
+  document.body.appendChild(ov);const urls=[];L.forEach((a,i)=>{const u=URL.createObjectURL(a.arquivo);urls.push(u);ov.querySelector(`[data-src="${i}"]`).src=u;});
+  const fecha=()=>{urls.forEach(u=>URL.revokeObjectURL(u));ov.remove();};
+  ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('[data-x]'))return fecha();const c=e.target.closest('[data-i]');if(!c)return;fileToPrev(L[+c.dataset.i].arquivo,b.id);fecha();$('#st').textContent='Imagem do bloco carregada da pasta da iniciativa.';});
+}
+async function guardaArquivo(quieto){
+  const A=window.EPAuth;if(!A||!A.sb||!A.user)throw new Error('entre com o login da equipe');
+  const ini=[...new Set(D.blocos.map(b=>b.iniId).filter(Boolean))];
+  const row={titulo:(D.titulo||'Mailing').trim(),tipo:D.tipo==='evento'?'evento':'coletivo',iniciativas:ini,dados:JSON.parse(JSON.stringify(D)),html:htmlFinal('send'),texto:textoFinal(),assunto:(D.titulo||'').trim(),tarefa_id:D.tarefa||epTarefa||null,atualizado_por:A.user.email,atualizado_em:new Date().toISOString()};
+  const r=D.edicaoId?await A.sb.from('mail_edicoes').update(row).eq('id',D.edicaoId).select('id').single():await A.sb.from('mail_edicoes').insert({...row,criado_por:A.user.email}).select('id').single();
+  if(r.error)throw new Error(r.error.message+(/mail_edicoes/.test(r.error.message)?' (falta rodar o integracao.sql no Supabase)':''));
+  D.edicaoId=r.data.id;
+  /* o texto usado no mailing fica na ficha da iniciativa, para ser reaproveitado */
+  for(const b of D.blocos.filter(b=>b.iniId&&b.texto)){try{const f=await A.sb.from('mutirao_docs').select('data->ficha').eq('path','tasks/'+b.iniId).maybeSingle();const fi=(f.data&&f.data.ficha)||{};if(fi.texto_mailing!==b.texto)await A.sb.rpc('mutirao_merge_doc',{p_path:'tasks/'+b.iniId,p_patch:{ficha:{...fi,texto_mailing:b.texto}}});}catch(e){}}
+  if(!quieto)epSt('Guardada no arquivo de mailings. Ela aparece no portal de participantes (aba Mailing) para o envio.');
+  return D.edicaoId;
+}
+$('#epArq').onclick=()=>guardaArquivo(false).catch(e=>epSt('Não foi possível guardar no arquivo: '+(e.message||e),true));
+$('#btnArq').onclick=async()=>{const A=window.EPAuth;if(!A||!A.sb||!A.user){$('#st').textContent='Entre pelo portal para ver o arquivo de mailings.';return;}
+  const r=await A.sb.from('mail_edicoes').select('id,titulo,tipo,dados,html,criado_por,criado_em,atualizado_em,tarefa_id').eq('arquivada',false).order('atualizado_em',{ascending:false}).limit(80);
+  if(r.error){$('#st').textContent='Não foi possível abrir o arquivo: '+r.error.message;return;}
+  const L=r.data||[],dt=s=>new Date(s).toLocaleDateString('pt-BR')+' '+new Date(s).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  const ov=document.createElement('div');ov.className='arqOv';ov.innerHTML=`<div class="arq-bx"><div class="arq-top"><b>Arquivo de mailings</b><input type="search" id="arqQ" placeholder="Procurar"><button type="button" data-x>Fechar</button></div>
+    <div class="arq-g arq-m">${L.map((x,i)=>`<div class="arq-c" data-i="${i}"><div class="arq-fr"><iframe tabindex="-1" title="" sandbox="" data-f="${i}"></iframe></div><span><b>${esc(x.titulo)}</b><br><small>${x.tipo==='evento'?'uma atividade':'coletivo'} · ${esc((x.criado_por||'').split('@')[0])} · ${dt(x.atualizado_em)}</small><br><small>${esc([...new Set(((x.dados||{}).blocos||[]).map(b=>b.iniNome).filter(Boolean))].join(', '))}</small></span>
+      <div class="arq-b"><button type="button" data-abre="${i}">Abrir</button><a href="/participantes/#/mailing?ed=${x.id}" target="_blank" rel="noopener">Enviar pelo portal</a></div></div>`).join('')||'<p>O arquivo ainda está vazio.</p>'}</div></div>`;
+  document.body.appendChild(ov);L.forEach((x,i)=>{const f=ov.querySelector(`[data-f="${i}"]`);if(f)f.srcdoc=x.html||'';});
+  const fecha=()=>ov.remove();
+  ov.querySelector('#arqQ').oninput=e=>{const q=e.target.value.toLowerCase();ov.querySelectorAll('.arq-c').forEach((c,i)=>c.hidden=!!q&&!L[i].titulo.toLowerCase().includes(q));};
+  ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('[data-x]'))return fecha();const a=e.target.closest('[data-abre]');if(!a)return;const x=L[+a.dataset.abre];
+    D=Object.assign(fresh(),x.dados||{});D.edicaoId=x.id;epTarefa=x.tarefa_id||D.tarefa||null;for(const k in PREV)delete PREV[k];render();fecha();$('#st').textContent='Edição “'+x.titulo+'” aberta do arquivo. As imagens não ficam no arquivo: carregue de novo (ou use as artes da pasta da iniciativa).';});
+};
+setTimeout(pintaTipo,0);
+
+$('#descad').value=$('#descad').value.split('[[DESCADASTRO]]').join(DESC_URL);   // o aviso padrão já leva o endereço da página de descadastro
+buildSwatches();bindTop();D=exemplo();render();
+</script>
+
+</body></html>

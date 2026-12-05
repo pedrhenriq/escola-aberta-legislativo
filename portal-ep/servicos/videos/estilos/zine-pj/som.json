@@ -1,0 +1,12 @@
+{
+  "_nota": "Receita do Zine do PJ: marimba mais rápida, em tom maior, com shaker desde o primeiro carimbo. Lida por ferramentas/trilha.py.",
+  "instrumento": "marimba",
+  "bpm": 112,
+  "acordes": [[48, [60, 64, 67, 72]], [53, [60, 65, 69, 72]], [45, [60, 64, 69, 72]], [55, [59, 62, 67, 71]]],
+  "baixo": true,
+  "shaker_depois_do_carimbo": true,
+  "musica_sob_a_voz": 0.45,
+  "musica_db_abaixo_da_voz": 12,
+  "efeitos": {"folha": 0.7, "marca": 0.8, "caneta": 0.9, "carimbo": 1.0, "digitar": 0.8, "tique": 1.2},
+  "ar_de_sala": 0.008
+}

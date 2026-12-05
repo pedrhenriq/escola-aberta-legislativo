@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Apoio ao Parlamento Jovem</title><!-- login único do portal -->
+<script src="/mutirao/vendor/supabase.js"></script>
+<script src="/mutirao/config.js"></script>
+<script src="/ep-auth.js"></script>
+</head><body><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout: página de serviço em faixas — capa azul Anchieta com o hemiciclo dos 55 parlamentares jovens, navegação fixa, e seções em coluna de leitura com grades de cartões para as perguntas */
+:root{
+  --bg:#F6F7FB; --surface:#FFFFFF; --fg:#1C1E2B; --muted:#55597A; --line:#DCE0EC;
+  --brand:#25336F; --brand-fg:#F4F6FC; --brand-soft:#C9E1FB; --brand-mid:#7DB6F7;
+  --accent:#F5C76A; --accent-ink:#5A3D00; --chip:#EEF1F8;
+  --band:#25336F; --band-fg:#EEF2FB; --band-muted:#B9C6EA;
+  --f-display:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;
+  --f-body:'Source Sans 3','Segoe UI',Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1326; --surface:#171D36; --fg:#E8ECF7; --muted:#A3ABCB; --line:#2A3358;
+  --brand:#9CC6FA; --brand-fg:#0F1326; --brand-soft:#22305E; --brand-mid:#7DB6F7;
+  --accent:#F5C76A; --accent-ink:#F5C76A; --chip:#1F2747;
+  --band:#1A2556; --band-fg:#EEF2FB; --band-muted:#B9C6EA; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1326; --surface:#171D36; --fg:#E8ECF7; --muted:#A3ABCB; --line:#2A3358;
+  --brand:#9CC6FA; --brand-fg:#0F1326; --brand-soft:#22305E; --brand-mid:#7DB6F7;
+  --accent:#F5C76A; --accent-ink:#F5C76A; --chip:#1F2747;
+  --band:#1A2556; --band-fg:#EEF2FB; --band-muted:#B9C6EA; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--band)}
+h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+p{margin:0}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.in{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+
+/* capa */
+.hero{background:var(--band);color:var(--band-fg)}
+.hero .in{padding-block:56px 48px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+.hero .eyebrow{color:var(--accent)}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:800;letter-spacing:-.025em;margin-top:14px}
+.hero .lead{font-size:clamp(18px,2vw,21px);color:var(--band-muted);margin-top:18px;max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
+.facts li{border:1px solid rgba(238,242,251,.28);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600}
+.hemi{width:100%;max-width:440px;justify-self:center}
+.hemi svg{width:100%;height:auto;display:block}
+.hemi figcaption{font-size:14px;color:var(--band-muted);text-align:center;margin-top:8px}
+@media (max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr);padding-block:40px 36px}.hemi{max-width:340px}}
+
+/* navegação */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+nav.toc .in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.toc .in::-webkit-scrollbar{display:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;padding:16px 12px;border-bottom:3px solid transparent}
+nav.toc a:hover{color:var(--fg);border-bottom-color:var(--brand-mid)}
+
+/* seções */
+section{padding-block:64px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.shead{display:flex;flex-direction:column;gap:10px;margin-bottom:32px;max-width:44em}
+.shead .eyebrow{color:var(--brand)}
+.shead h2{font-size:clamp(30px,4vw,44px);font-weight:700;letter-spacing:-.015em}
+.shead p{color:var(--muted);font-size:18px}
+.prose{display:flex;flex-direction:column;gap:14px;max-width:40em}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:start}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.ficha{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+.ficha h3{grid-column:1/-1;font-size:14px;font-family:var(--f-body);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ficha div{display:flex;flex-direction:column}
+.ficha b{font-family:var(--f-display);font-size:44px;font-weight:700;line-height:1;color:var(--brand);font-variant-numeric:tabular-nums}
+.ficha span{font-size:15px;color:var(--muted)}
+
+/* como funciona */
+.panes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.panes{grid-template-columns:minmax(0,1fr)}}
+.pane{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pane .where{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.pane h3{font-size:22px}
+.pane p{color:var(--muted)}
+.proc{margin-top:40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:p;list-style:none;padding:0}
+@media (max-width:900px){.proc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.proc{grid-template-columns:minmax(0,1fr)}}
+.proc>li{padding:20px 20px 20px 0;border-top:3px solid var(--brand);display:flex;flex-direction:column;gap:8px;min-width:0}
+.proc>li+li{padding-left:20px;border-left:1px solid var(--line)}
+@media (max-width:900px){.proc>li:nth-child(3){padding-left:0;border-left:0}}
+@media (max-width:520px){.proc>li{padding-left:0!important;border-left:0!important}}
+.proc h4{font-size:19px;display:flex;align-items:baseline;gap:10px}
+.proc h4::before{counter-increment:p;content:counter(p);font-size:15px;font-family:var(--f-body);font-weight:700;color:#3A2800;background:var(--accent);border-radius:999px;width:26px;height:26px;display:inline-grid;place-items:center;flex:none}
+.proc ul{margin:0;padding-left:18px;color:var(--muted);font-size:16px;display:flex;flex-direction:column;gap:6px}
+.roles{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.roles span{font-size:14px;font-weight:700;color:var(--muted);margin-right:4px}
+.roles em{font-style:normal;background:var(--chip);border-radius:999px;padding:6px 14px;font-size:15px}
+
+/* aulas */
+.aula-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.aula-meta li{list-style:none;background:var(--brand-soft);color:var(--fg);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.aula-meta{padding:0;margin-block:6px 0}
+.run{list-style:none;margin:0 0 48px;padding:0;display:flex;flex-direction:column}
+.step{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;padding-block:20px;border-top:1px solid var(--line)}
+.step:last-child{border-bottom:1px solid var(--line)}
+@media (max-width:600px){.step{grid-template-columns:minmax(0,1fr);gap:6px}}
+.when{font-family:var(--f-display);font-weight:700;font-size:18px;color:var(--brand);font-variant-numeric:tabular-nums;padding-top:2px}
+.what{display:flex;flex-direction:column;gap:10px;max-width:46em}
+.what h4{font-size:22px}
+.what p{color:var(--muted)}
+.anchor{background:var(--surface);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:12px 16px;color:var(--fg)!important;font-size:18px;font-weight:600;display:flex;flex-direction:column;gap:2px}
+.anchor span{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.themes{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--muted)}
+.themes b{color:var(--fg)}
+h3.qtitle{font-size:24px;margin-bottom:6px}
+p.qintro{color:var(--muted);margin-bottom:24px;max-width:44em}
+.qgroup{margin-bottom:28px}
+.qgroup h4{font-size:17px;font-family:var(--f-body);font-weight:700;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:12px}
+.qgroup h4 span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.qs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qn{font-family:var(--f-display);font-weight:800;font-size:28px;line-height:1;color:var(--brand);font-variant-numeric:tabular-nums}
+.qn small{font-size:15px;font-weight:600;color:var(--muted)}
+.qtype{font-size:13px;font-weight:600;color:var(--muted);background:var(--chip);border-radius:999px;padding:3px 10px}
+.qt{font-size:18px;font-weight:600;line-height:1.35}
+.opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.opts li{border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:15px;line-height:1.3}
+.opts.rank{counter-reset:r}
+.opts.rank li{display:flex;gap:8px}
+.opts.rank li::before{counter-increment:r;content:counter(r);font-weight:700;color:var(--brand);min-width:1ch}
+.opts.scale li{border-style:dashed}
+.field{height:38px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.field.area{height:72px}
+.qhint{font-size:14px;color:var(--muted)}
+.qviz{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:14px;display:flex;gap:8px;flex-wrap:wrap}
+.qviz span{font-weight:700;color:var(--muted)}
+
+/* cuidados */
+.care{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+@media (max-width:700px){.care{grid-template-columns:minmax(0,1fr)}}
+.care li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.care h3{font-size:19px}
+.care p{color:var(--muted);font-size:16px}
+
+/* replicar */
+.rep{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:start}
+@media (max-width:820px){.rep{grid-template-columns:minmax(0,1fr)}}
+.rep ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px}
+.contact{background:var(--band);color:var(--band-fg);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.contact h3{font-size:24px}
+.contact p{color:var(--band-muted)}
+.contact .line{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.contact code{font-family:var(--f-body);font-size:17px;font-weight:600;background:rgba(255,255,255,.1);border-radius:8px;padding:6px 10px;user-select:all;word-break:break-all}
+.contact button{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:8px;padding:7px 12px;background:var(--accent);color:#3A2800;cursor:pointer;min-height:36px}
+footer{padding-block:28px 40px;color:var(--muted);font-size:15px}
+footer .in{display:flex;flex-direction:column;gap:6px}
+
+/* barra do site */
+.sitebar{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--surface);border-bottom:1px solid var(--line)}
+.sitebar .in{display:flex;align-items:center;gap:8px;min-height:56px;flex-wrap:wrap}
+.sitebar .brand{font-family:var(--f-display);font-weight:800;font-size:16px;color:var(--fg);text-decoration:none;margin-right:auto;padding-block:8px;letter-spacing:-.01em}
+.sitebar .brand small{display:block;font-family:var(--f-body);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sitebar nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.sitebar nav::-webkit-scrollbar{display:none}
+.sitebar nav a{flex:none;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;padding:16px 10px;border-bottom:3px solid transparent}
+.sitebar nav a:hover{color:var(--fg)}
+.sitebar nav a[aria-current="page"]{color:var(--fg);border-bottom-color:var(--accent)}
+@media (max-width:640px){.sitebar .brand{width:100%;margin-right:0;padding-bottom:0}.sitebar nav a{padding:10px 10px 12px}}
+nav.toc{display:none}
+/* ciclo na capa */
+.cycle{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;position:relative}
+.cycle li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding-bottom:18px;position:relative}
+.cycle li::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--band);border:3px solid var(--brand-mid);margin:5px 0 0 7px;z-index:1}
+.cycle li:not(:last-child)::after{content:"";position:absolute;left:13px;top:22px;bottom:0;width:2px;background:rgba(185,198,234,.35)}
+.cycle li.hi::before{background:var(--accent);border-color:var(--accent)}
+.cycle b{display:block;font-family:var(--f-display);font-size:19px;color:var(--band-fg)}
+.cycle span{font-size:15px;color:var(--band-muted)}
+.cycle em{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block}
+/* blocos do ciclo */
+.stages{display:flex;flex-direction:column;gap:0}
+.stage{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}
+.stage:last-child{border-bottom:1px solid var(--line)}
+@media (max-width:720px){.stage{grid-template-columns:minmax(0,1fr);gap:10px}}
+.stage .when2{display:flex;flex-direction:column;gap:6px}
+.stage .when2 em{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+.stage .when2 h3{font-size:24px}
+.stage .meta{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.stage .meta li{background:var(--chip);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600}
+.stage .body{display:flex;flex-direction:column;gap:12px;max-width:44em}
+.stage .body p{color:var(--muted)}
+.stage .body p b{color:var(--fg)}
+.stage .body ul{margin:0;padding-left:20px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.stage .body ul b{color:var(--fg)}
+.more{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:var(--brand);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;align-self:flex-start}
+.more:hover{border-color:var(--brand)}
+.more::after{content:"→"}
+/* achados */
+.finds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.finds{grid-template-columns:minmax(0,1fr)}}
+.finds li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.finds h3{font-size:20px}
+.finds p{color:var(--muted);font-size:16px}
+.finds blockquote{margin:4px 0 0;padding:10px 14px;border-left:4px solid var(--brand-mid);background:var(--bg);border-radius:0 10px 10px 0;font-size:16px;color:var(--fg)}
+.props{counter-reset:pr;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px;max-width:46em}
+.props li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
+.props li::before{counter-increment:pr;content:counter(pr);font-family:var(--f-display);font-weight:800;font-size:22px;color:#3A2800;background:var(--accent);border-radius:12px;width:40px;height:40px;display:grid;place-items:center}
+.props h3{font-size:20px;margin-bottom:4px}
+.props p{color:var(--muted)}
+.note{font-size:15px;color:var(--muted);max-width:46em}
+/* atalhos para as páginas */
+.go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:700px){.go{grid-template-columns:minmax(0,1fr)}}
+.go a{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
+.go a:hover{border-color:var(--brand)}
+.go a .eyebrow{color:var(--brand)}
+.go a h3{font-size:24px}
+.go a p{color:var(--muted)}
+.go a span.cta{font-weight:700;color:var(--brand);margin-top:auto}
+/* tabuleiro na capa */
+.board{display:flex;flex-direction:column;gap:8px;width:100%;max-width:460px;justify-self:center}
+.zone{border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.zone .zl{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#1C1E2B}
+.zone.g{background:#A9D8B4}.zone.y{background:#F5DC92}.zone.r{background:#EDA9A6}
+.zone .ts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.zone .t{background:#FFFFFF;color:#1C1E2B;border-radius:8px;padding:8px 6px;font-size:12px;font-weight:700;line-height:1.15;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 1px 0 rgba(28,30,43,.15)}
+.zone .t.cam{outline:2px solid #25336F}
+.board figcaption{font-size:14px;color:var(--band-muted);text-align:center}
+/* materiais */
+.dls{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.dls li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.dls .fmt{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.dls h3{font-size:20px}
+.dls p{color:var(--muted);font-size:15px}
+.dls a{margin-top:auto;align-self:flex-start;display:inline-flex;gap:8px;align-items:center;font-weight:700;text-decoration:none;background:var(--brand);color:var(--brand-fg);border-radius:10px;padding:10px 16px}
+.dls li.kit{background:var(--band);border-color:var(--band);color:var(--band-fg)}
+.dls li.kit p,.dls li.kit .fmt{color:var(--band-muted)}
+.dls li.kit a{background:var(--accent);color:#3A2800}
+.steps{counter-reset:st;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;max-width:46em}
+.steps li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding-block:14px;border-top:1px solid var(--line);font-size:18px}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li::before{counter-increment:st;content:counter(st);font-family:var(--f-display);font-weight:800;font-size:28px;color:var(--brand);line-height:1.1}
+.key{margin-top:28px;background:var(--band);color:var(--band-fg);border-radius:18px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media (max-width:760px){.key{grid-template-columns:minmax(0,1fr)}}
+.key h3{font-size:26px}
+.key p{color:var(--band-muted)}
+.key p b{color:var(--band-fg)}
+.key ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:10px;color:var(--band-muted)}
+.key ul b{color:var(--band-fg)}
+table.tt{border-collapse:collapse;width:100%;min-width:520px;font-size:16px}
+.tw{overflow-x:auto;max-width:100%}
+table.tt th,table.tt td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+table.tt th{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.tt td:first-child{font-family:var(--f-display);font-weight:700;color:var(--brand);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:32px}
+@media (max-width:760px){.cols2{grid-template-columns:minmax(0,1fr)}}
+.cols2 h3{font-size:20px;margin-bottom:10px}
+.cols2 ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--muted)}
+.cols2 ul b{color:var(--fg)}
+.qlist{counter-reset:ql;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;max-width:46em}
+.qlist li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 56px;position:relative;font-size:18px;font-weight:600}
+.qlist li::before{counter-increment:ql;content:counter(ql);position:absolute;left:18px;top:14px;font-family:var(--f-display);font-weight:800;color:var(--brand)}
+.qlist li small{display:block;font-size:14px;font-weight:400;color:var(--muted);margin-top:4px}
+.tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tiles li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.tiles li b{font-family:var(--f-display);font-size:19px}
+.tiles li .num{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--brand);font-variant-numeric:tabular-nums}
+.tiles li span{font-size:15px;color:var(--muted)}
+.tiles li.cam{border-color:var(--brand);border-width:2px}
+.goals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.goals>li{border:1px dashed var(--brand-mid);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
+.goals>li>b{font-family:var(--f-display);font-size:28px;color:var(--brand);line-height:1}
+.goals li ul{margin:0;padding-left:18px;font-size:15px;display:flex;flex-direction:column;gap:2px}
+.goals{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.goals .gl{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+.goals .gl.up{color:#1E6B3A}.goals .gl.down{color:#A23A33}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .goals .gl.up{color:#8FD3A2}:root:not([data-theme="light"]) .goals .gl.down{color:#F0A6A1}}
+:root[data-theme="dark"] .goals .gl.up{color:#8FD3A2}:root[data-theme="dark"] .goals .gl.down{color:#F0A6A1}
+</style>
+<div class="sitebar"><div class="in"><a class="brand" href="./"><small>Escola do Parlamento</small>Parlamento Jovem 2026</a><nav aria-label="Páginas"><a href="./" aria-current="page">Apoio ao Parlamento Jovem</a><a href="debriefing.html">Debriefing</a><a href="jogo-do-orcamento.html">Jogo do orçamento</a></nav></div></div>
+<header class="hero"><div class="in">
+  <div>
+    <p class="eyebrow">Escola do Parlamento · Parlamento Jovem 2026</p>
+    <h1>Simular para refletir</h1>
+    <p class="lead">Em 2026, a Escola do Parlamento ofereceu pela primeira vez um ciclo de formação complementar ao Parlamento Jovem: para os professores, antes da simulação; para os parlamentares jovens, antes, durante e depois dela.</p>
+    <ul class="facts" aria-label="Em resumo"><li>15 professores</li><li>55 parlamentares jovens</li><li>4 etapas</li><li>Em parceria com o CCI</li></ul>
+  </div>
+  <ol class="cycle" aria-label="O ciclo de 2026">
+    <li><div><em>Antes</em><b>Curso para professores</b><span>20 horas sobre como discutir política em sala de aula</span></div></li>
+    <li class="hi"><div><em>Antes · 1º de outubro</em><b>Aula introdutória</b><span>Representação, participação e o jogo do orçamento</span></div></li>
+    <li><div><em>Durante</em><b>Jornada do Parlamento Jovem</b><span>Observação dirigida do colégio de líderes</span></div></li>
+    <li class="hi"><div><em>Depois</em><b>Duas rodas de conversa</b><span>Um debriefing on-line após cada dia da Jornada</span></div></li>
+  </ol>
+</div></header>
+<main>
+<section id="por-que"><div class="in">
+  <div class="shead"><p class="eyebrow">Por que apoiar uma simulação</p><h2>O desenho da simulação também ensina</h2></div>
+  <div class="two">
+    <div class="prose">
+      <p>O Parlamento Jovem é uma simulação do processo legislativo com estudantes do ensino médio. Durante dois dias, 55 parlamentares jovens apresentam projetos, trabalham em comissões, formam partidos, elegem a Mesa e votam no Plenário da Câmara Municipal de São Paulo. É uma oportunidade rara de aprender sobre política pela experiência.</p>
+      <p>Uma simulação, porém, ensina também pelo próprio desenho. Quando evita o conflito e apresenta um cenário em que todos convergem para o bem comum, difunde uma visão ingênua do Legislativo. Quando faz de cada estudante o autor de um projeto, pode reforçar a imagem do parlamentar como alguém que traz soluções prontas, e não como agente de uma construção coletiva.</p>
+      <p>Por isso, o apoio da Escola não se limitou a explicar regras. As atividades foram pensadas para trazer o conflito de forma planejada, valorizar a dimensão coletiva da política e abrir tempo para os estudantes pensarem sobre o que viveram.</p>
+    </div>
+    <div class="ficha">
+      <h3>Dois princípios</h3>
+      <div style="grid-column:1/-1"><b style="font-size:26px">Formação contínua</b><span>Atividades encadeadas para professores e estudantes, antes, durante e depois da Jornada.</span></div>
+      <div style="grid-column:1/-1"><b style="font-size:26px">Pluralidade e diálogo</b><span>A divergência tratada como legítima, e o conflito como algo a ser conduzido, não evitado.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="ciclo"><div class="in">
+  <div class="shead"><p class="eyebrow">O ciclo de 2026</p><h2>Quatro etapas, do curso para professores às rodas de conversa</h2><p>O Parlamento Jovem é realizado pelo Centro de Comunicação Institucional da Câmara e é anterior à Escola. Em 2026, a Escola ofereceu as atividades abaixo como parceira do programa, com o apoio de um professor formador credenciado por edital.</p></div>
+  <div class="stages">
+    <div class="stage">
+      <div class="when2"><em>Antes da Jornada</em><h3>Curso para professores</h3><ul class="meta"><li>20 horas</li><li>15 cursistas</li><li>5 propostas de atividade</li></ul></div>
+      <div class="body">
+        <p>Um curso para os professores que acompanham os estudantes, centrado na <b>didática da discussão política</b>: como conduzir controvérsias, distribuir a palavra e tratar o dissenso em sala de aula, mais do que o conteúdo das disputas.</p>
+        <p>Os cursistas experimentaram jogos e dinâmicas como jogadores antes de discutir a aplicação em sala, entre eles <b>Quatro tipos de discordância</b> e o <b>jogo do orçamento</b>. Ao fim, produziram cinco propostas de atividade para usar com os estudantes.</p>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="when2"><em>Antes da Jornada · 1º de outubro</em><h3>Aula introdutória</h3><ul class="meta"><li>4 horas</li><li>Na Câmara</li><li>3 espaços, 3 eixos</li></ul></div>
+      <div class="body">
+        <p>Um percurso pelo Palácio Anchieta em que os conceitos surgem da vivência, sem exposição teórica.</p>
+        <ul>
+          <li><b>Salão Nobre · representação.</b> Em grupos, os estudantes conversam, escolhem um representante e o apresentam a todos. Depois, a roda parte da pergunta "quem vocês estão aqui representando?".</li>
+          <li><b>Vista da cidade · participação social.</b> Diante da vista da cidade, a conversa vai para quem não é representante: o cidadão só vota, ou também participa?</li>
+          <li><b>Plenário · negociação e divergência.</b> Depois de explorar o espaço, os grupos jogam o jogo do orçamento, adaptado de <i>Creating Compromise</i>, do Democracy Lab do Capitol Visitor Center, no chão do Plenário e conversam sobre quem ganhou, quem cedeu e quem ficou de fora do acordo.</li>
+        </ul>
+        <a class="more" href="jogo-do-orcamento.html">Regras e materiais do jogo do orçamento</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="when2"><em>Durante a Jornada</em><h3>Observação dirigida</h3><ul class="meta"><li>2º dia</li><li>Colégio de líderes</li></ul></div>
+      <div class="body">
+        <p>No segundo dia, um colégio de líderes escolhe quatro projetos para debate no Plenário, enquanto a maior parte dos estudantes acompanha a reunião a distância. Para que esse tempo não fosse só de espera, a Escola preparou um roteiro de observação com perguntas para antes, durante e depois da reunião.</p>
+        <p>Cada grupo de estudantes olhava para um aspecto: <b>os critérios de escolha</b>, <b>quem fala</b>, <b>os acordos e trocas</b>, <b>a atuação do próprio líder</b> e <b>as regras do procedimento</b>.</p>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="when2"><em>Depois da Jornada</em><h3>Duas rodas de conversa</h3><ul class="meta"><li>1h30 cada</li><li>On-line</li><li>Manhã e tarde</li></ul></div>
+      <div class="body">
+        <p>Uma aula complementar após cada dia da Jornada. Um questionário anônimo pelo celular abre cada bloco, o resultado da turma aparece na tela e a conversa parte dele, comparando o jogo, as comissões e o Plenário com o que acontece de fato na Câmara.</p>
+        <a class="more" href="debriefing.html">Roteiro, perguntas e procedimentos do debriefing</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="observamos"><div class="in">
+  <div class="shead"><p class="eyebrow">O que observamos</p><h2>Harmonia nas comissões, conflito sem preparo no Plenário</h2><p>As rodas de conversa mostraram como o desenho da simulação influenciou a visão dos estudantes sobre o processo legislativo. São observações de grupos pequenos, que servem para orientar as próximas edições.</p></div>
+  <ul class="finds">
+    <li><h3>Comissões sem disputa</h3><p>Quase todos os projetos foram aprovados nas comissões, num clima descrito como harmonioso, sem que posições políticas viessem à tona.</p><blockquote>Uma estudante contou que deixaram passar coisas que não deixariam na vida real, por ser apenas uma simulação.</blockquote></li>
+    <li><h3>Conflito lido como desrespeito</h3><p>No Plenário, o conflito surgiu sem preparo. Foi interpretado como desrespeito e como voto na pessoa, e não no projeto.</p><blockquote>Para outra estudante, isso confirmou que a política "não tem jeito".</blockquote></li>
+    <li><h3>O partido quase não aparece</h3><p>No questionário da primeira roda, só um em cada nove estudantes apontou o partido como origem dos objetivos que defendeu. Na segunda roda, nenhum dos oito estudantes da turma da tarde que responderam disse ter seguido a orientação do partido na hora de votar no Plenário.</p></li>
+    <li><h3>O desenho contribui para isso</h3><p>Os estudantes são selecionados pelo projeto de lei que escrevem, e os partidos do programa são temáticos. Foi nas rodas que jogo, comissões e Plenário passaram a ser pensados como representação, negociação e decisão coletiva. A participação nelas, voluntária, foi baixa.</p></li>
+  </ul>
+</div></section>
+
+<section id="propomos"><div class="in">
+  <div class="shead"><p class="eyebrow">Aprendizados</p><h2>Tratar a simulação como método pedagógico</h2><p>Uma simulação legislativa precisa ser ajustada à etapa de ensino e aos objetivos pedagógicos, e não só reproduzir o rito. Para as próximas edições, a Escola propõe:</p></div>
+  <ol class="props">
+    <li><div><h3>Conflito planejado</h3><p>Delimitar os interesses de cada grupo e prever tempo para reflexão, para que a divergência apareça como parte legítima da política, e não como falha de conduta.</p></div></li>
+    <li><div><h3>Dimensão coletiva</h3><p>Por exemplo, eleição dos parlamentares jovens nas próprias escolas e partidos com papel na definição da agenda, entre a comissão e o Plenário: defender projetos em bloco, juntar propostas ou decidir não levar um projeto a voto.</p></div></li>
+    <li><div><h3>Reflexão como parte da simulação</h3><p>Uma conversa logo depois das comissões e outra depois do Plenário, dentro do programa, e não como atividade complementar opcional. Foi nela que os estudantes puderam pensar sobre representação, participação e política em geral.</p></div></li>
+  </ol>
+  <p class="note" style="margin-top:24px">Outras ideias levantadas pela equipe ao preparar as rodas, ainda em discussão: dar a cada partido uma agenda legislativa, com pontuação pelo que conseguir aprovar, e variar as formas de votação no Plenário, entre simbólica e nominal.</p>
+</div></section>
+
+<section id="materiais"><div class="in">
+  <div class="shead"><p class="eyebrow">Materiais</p><h2>Para quem quiser fazer o mesmo</h2><p>As duas atividades mais fáceis de levar para outra simulação, outra escola ou outra Casa legislativa.</p></div>
+  <div class="go">
+    <a href="debriefing.html"><p class="eyebrow">Rodas de conversa</p><h3>Debriefing do Parlamento Jovem</h3><p>Como funcionam as duas aulas, o roteiro de cada uma, as 25 perguntas do questionário e os cuidados com os estudantes.</p><span class="cta">Ver o debriefing →</span></a>
+    <a href="jogo-do-orcamento.html"><p class="eyebrow">Jogo de negociação</p><h3>Jogo do orçamento</h3><p>Regras, roteiro de condução, perguntas para a conversa e os arquivos para imprimir e recortar.</p><span class="cta">Ver o jogo →</span></a>
+  </div>
+  <div class="rep" style="margin-top:32px">
+    <div class="prose"><p>Escolas do Legislativo, professores e outras instituições interessadas podem procurar a Escola do Parlamento para conhecer as atividades, os roteiros e a ferramenta do questionário.</p></div>
+    <div class="contact">
+      <h3>Fale com a Escola do Parlamento</h3>
+      <p>Câmara Municipal de São Paulo · Palácio Anchieta, Viaduto Jacareí, 100</p>
+      <div class="line"><code id="mail">escoladoparlamento@saopaulo.sp.leg.br</code><button type="button" id="copy">Copiar e-mail</button></div>
+      <div class="line"><code>(11) 3396-4020</code></div>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer><div class="in">
+  <p>Escola do Parlamento da Câmara Municipal de São Paulo. O Parlamento Jovem é realizado pelo Centro de Comunicação Institucional da Câmara; a Escola atua como parceira, com formação para professores e atividades complementares para os estudantes.</p>
+  <p>Contato: escoladoparlamento@saopaulo.sp.leg.br · (11) 3396-4020</p>
+<p><a href="/" style="color:inherit">← Serviços da Escola do Parlamento</a></p>
+</div></footer>
+<script>(function(){var b=document.getElementById('copy');if(!b)return;b.addEventListener('click',function(){var m=document.getElementById('mail'),t=m.textContent;function sel(){var r=document.createRange();r.selectNodeContents(m);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selecionado';}try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copiado';},sel);}catch(e){sel();}});})();</script>
+
+</body>
+</html>

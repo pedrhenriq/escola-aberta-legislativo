@@ -1,0 +1,29 @@
+{
+  "titulo": "Teste do motor Riso-Vozes",
+  "cenas": [
+    { "fundo": "papel", "fala": "Dez vereadores de São Paulo foram eleitos para outros cargos. E as cadeiras deles na Câmara?",
+      "elementos": [
+        { "tipo": "faixa", "cor": "azul", "y": 1010, "altura": 900 },
+        { "tipo": "foto", "arquivo": "anchieta_plate.png", "x": 540, "y": 650, "largura": 560, "em": 0.2 },
+        { "tipo": "plenario", "y": 1330, "escala": 0.72, "tracejadas": [3, 9, 14, 20, 25, 31, 36, 42, 47, 52], "em": "cadeiras" },
+        { "tipo": "tira", "texto": "10 VEREADORES", "tam": "grande", "fundo": "amarelo", "y": 330, "em": "Dez" },
+        { "tipo": "tira", "texto": "ELEITOS PARA OUTROS CARGOS", "tam": "mono", "y": 470, "em": "eleitos" } ] },
+    { "fundo": "azul", "fala": "O mandato de vereador dura quatro anos, de 2024 a 2028.",
+      "elementos": [
+        { "tipo": "regua", "de": 2024, "ate": 2028, "rotulo": "4 ANOS", "y": 700, "em": "mandato" },
+        { "tipo": "tira", "texto": "VEREADOR", "tam": "mono", "fundo": "amarelo", "y": 1150, "em": "vereador" } ] },
+    { "fundo": "amarelo", "fala": "Um deles é Sidney Cruz, eleito deputado federal.",
+      "elementos": [
+        { "tipo": "foto", "arquivo": "sidney-cruz.png", "x": 540, "y": 700, "largura": 360, "rotulo": ["SIDNEY CRUZ", "MDB"], "em": "Sidney" },
+        { "tipo": "tira", "texto": "DEPUTADO FEDERAL", "tam": "medio", "fundo": "azul", "cor": "papel", "y": 330, "em": "eleito" } ] },
+    { "fundo": "coral-claro", "fala": "A Lei Orgânica diz o que acontece com a cadeira vaga.",
+      "elementos": [
+        { "tipo": "lei", "ref": "LEI ORGÂNICA · TRECHO DE TESTE", "linhas": [ { "greek": 2 }, { "t": "convoca-se o suplente", "hl": true }, { "t": "da mesma legenda", "hl": true }, { "greek": 3 } ], "y": 560, "em": "Lei" },
+        { "tipo": "carimbo", "texto": "NÃO FICA VAZIA", "y": 380, "em": "cadeira" } ] },
+    { "fundo": "azul", "fala": "A posse dos deputados é em primeiro de fevereiro de 2027.",
+      "elementos": [
+        { "tipo": "calendario", "mes": "fevereiro", "dia": "1º", "ano": 2027, "y": 820, "em": "primeiro" },
+        { "tipo": "tira", "texto": "POSSE", "tam": "medio", "fundo": "amarelo", "y": 330, "em": "posse" } ] }
+  ],
+  "creditos": ["*Teste do motor Riso-Vozes", "Retrato: Câmara Municipal de São Paulo", "Palácio Anchieta: F J Jarabeck · CC BY 2.0"]
+}

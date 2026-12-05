@@ -1,0 +1,78 @@
+{
+  "slug": "missao",
+  "nome": "Missão: Cidadania",
+  "descricao_curta": "Um RPG em pixel em que a missão é levar uma ideia da rua até virar lei.",
+  "bom_para": [
+    "Parlamento Jovem",
+    "ensino médio",
+    "redes. Pode render uma série de fases curtas"
+  ],
+  "evitar_para": [],
+  "formatos": [
+    "1080x1920"
+  ],
+  "duracao_s": {
+    "min": 15,
+    "max": 90,
+    "recomendada": 35
+  },
+  "fps": 24,
+  "lemo_base": [
+    "pixel-rpg",
+    "microgame",
+    "game-show"
+  ],
+  "motor": "canvas",
+  "status": "aprovado",
+  "miniatura": "miniatura.jpg",
+  "referencias": [
+    "referencia/painel-0.jpg",
+    "referencia/painel-1.jpg",
+    "referencia/painel-2.jpg"
+  ],
+  "som": "som.json",
+  "grao_mux": 0,
+  "codigo_painel": "OUSADA 04",
+  "familia": "ousada",
+  "ordem": 15,
+  "status_painel": "Ousada",
+  "formula": [
+    {
+      "slug": "pixel-rpg",
+      "nome": "RPG em pixel 16-bit",
+      "papel": "base: RPG de console dos anos 90, com caixas de texto e menus",
+      "descricao": "Parece, soa e se comporta como um RPG de console dos anos 90: 320×180 pixels, caixas de texto, menus, save, música chip."
+    },
+    {
+      "slug": "microgame",
+      "nome": "Frenesi de microgames",
+      "papel": "desafios de poucos segundos",
+      "descricao": "Filme de jogo de festa: um comando, poucos segundos, uma ação; cada microgame num estilo diferente, cada vez mais rápido."
+    },
+    {
+      "slug": "game-show",
+      "nome": "Programa de ritmo",
+      "papel": "acertos cravados na batida",
+      "descricao": "Show de jogo rítmico em vetor: mascotes de contorno grosso, listras e explosões coloridas, tudo cravado na batida, chamada e resposta."
+    }
+  ],
+  "essencia": "Um RPG em pixel em que a missão é levar uma ideia da rua até virar lei. Cada etapa da tramitação é uma fase; o menu oferece PROPOR, DEBATER, VOTAR; a barra de progresso é a maioria no plenário.",
+  "uso": "Parlamento Jovem, ensino médio, redes. Pode render uma série de fases curtas.",
+  "dna": "O jogo ensina regra de verdade (28 de 55 é a maioria absoluta) e põe o estudante como protagonista. Não há vilão nem adversário: o desafio é o processo.",
+  "lbl": "Por que cabe na Escola",
+  "frames": [
+    {
+      "legenda": "Tela de título",
+      "img": "referencia/painel-0.jpg"
+    },
+    {
+      "legenda": "A caixa de diálogo e o menu",
+      "img": "referencia/painel-1.jpg"
+    },
+    {
+      "legenda": "Fase completa: maioria absoluta",
+      "img": "referencia/painel-2.jpg"
+    }
+  ],
+  "maturidade": "novo"
+}

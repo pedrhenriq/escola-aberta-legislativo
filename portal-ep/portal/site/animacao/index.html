@@ -1,0 +1,211 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Gerador de Animação EP</title><!-- login único do portal -->
+<script src="/mutirao/vendor/supabase.js"></script>
+<script src="/mutirao/config.js"></script>
+<script src="/ep-auth.js"></script>
+</head><body><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Atkinson+Hyperlegible+Next:wght@200..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: concha dos geradores da EP — formulário à esquerda, pacote de saída à direita em abas */
+:root{
+  --bg:#F2F4F7; --surface:#FFFFFF; --fg:#14213D; --muted:#55607A; --line:#D7DCE5;
+  --accent:#2453A6; --accent-fg:#FFFFFF; --warn:#9A5B00; --warn-bg:#FFF3DC; --ok:#1E6B48; --focus:#2453A6;
+  --f-title:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif; --f-body:'Atkinson Hyperlegible Next',Verdana,sans-serif; --f-mono:'IBM Plex Mono',Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0E1524;--surface:#162036;--fg:#E7ECF5;--muted:#9AA6BF;--line:#2A3752;--accent:#7FA3E6;--accent-fg:#0E1524;--warn:#F2C26B;--warn-bg:#3A2E14;--ok:#7FD1A6;--focus:#7FA3E6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1524;--surface:#162036;--fg:#E7ECF5;--muted:#9AA6BF;--line:#2A3752;--accent:#7FA3E6;--accent-fg:#0E1524;--warn:#F2C26B;--warn-bg:#3A2E14;--ok:#7FD1A6;--focus:#7FA3E6;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+h1,h2,h3{font-family:var(--f-title);text-wrap:balance;margin:0}
+.wrap{max-width:1360px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:2px solid var(--fg);padding-bottom:12px}
+header.top h1{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1}
+header.top p{margin:4px 0 0;color:var(--muted);font-size:14px;max-width:70ch}
+.badge{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--warn);background:var(--warn-bg);padding:4px 10px;border-radius:20px}
+.grid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel h2{font-size:17px;font-weight:800}
+.step{display:flex;align-items:center;gap:8px;font-size:17px}
+.step b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-fg);font-size:14px}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+legend{font-family:var(--f-title);font-weight:800;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:0;margin-bottom:6px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700}
+label .hint{font-weight:400;color:var(--muted)}
+input[type=text],input[type=url],select,textarea{font:inherit;font-weight:400;font-size:15px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;min-height:42px}
+textarea{resize:vertical;min-height:64px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.sw{width:40px;height:40px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);min-height:0}
+.sw[aria-pressed="true"]{border-color:var(--fg);box-shadow:0 0 0 3px var(--surface) inset}
+.palname{font-size:13px;color:var(--muted)}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex-wrap:wrap}
+.seg button{flex:1 1 auto;border:0;border-radius:0;min-height:38px;font-size:13px;min-width:70px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--surface)}
+button{font:inherit;font-weight:700;font-size:14px;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{font-size:13px;color:var(--muted);margin:0}
+.status{font-size:13px;min-height:1.4em;color:var(--ok)}
+.status.err{color:var(--warn)}
+.warnbox{margin:0;font-size:13px;color:var(--warn);background:var(--warn-bg);border-radius:8px;padding:8px 10px}
+.tabs{display:flex;border-bottom:1px solid var(--line);gap:2px;flex-wrap:wrap}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;min-height:40px;padding:0 12px;font-size:13px;color:var(--muted)}
+.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+.tabpanel{display:flex;flex-direction:column;gap:10px;padding-top:6px;min-width:0}
+pre.code{font-family:var(--f-mono);font-size:12px;line-height:1.5;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;max-height:62vh;overflow:auto;margin:0;white-space:pre-wrap;word-break:break-word;user-select:all}
+.timeline{display:flex;flex-direction:column;gap:6px}
+.tl{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;font-size:13px;align-items:start;border-bottom:1px solid var(--line);padding:6px 0}
+.tl b{font-family:var(--f-mono);font-weight:500;font-variant-numeric:tabular-nums;color:var(--muted)}
+.tl i{font-style:normal;color:var(--muted);display:block;font-size:12px}
+.howto{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.howto b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--fg);color:var(--surface);font-size:11px;margin-right:4px}
+.form{position:sticky;top:max(12px,env(safe-area-inset-top,0px));max-height:calc(100vh - 24px);overflow:auto}
+@media (max-width:960px){.form{position:static;max-height:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <a href="/" style="font-size:14px;font-weight:600;color:inherit">← Serviços da EP</a>
+      <h1>Gerador de Animação</h1>
+      <p>Escola do Parlamento · transforma os dados da atividade e três decisões de estilo num pacote que o Claude executa: roteiro com tempos, especificação do movimento e o pedido pronto para colar.</p>
+      <ul class="howto"><li><b>1</b>Conteúdo</li><li><b>2</b>Estilo</li><li><b>3</b>Áudio</li><li><b>4</b>Pacote para o Claude</li></ul>
+    </div>
+    <span class="badge">Protótipo · uso interno</span>
+  </header>
+
+  <div class="grid">
+    <section class="panel form" aria-label="Formulário">
+      <div class="btnrow"><button type="button" class="primary" id="btnExemplo">Carregar exemplo</button><button type="button" id="btnLimpar">Limpar</button></div>
+      <div class="step"><b>1</b><h2>Conteúdo</h2></div>
+      <fieldset>
+        <div class="row2">
+          <label>Código <span class="hint">campanha-peça</span><input type="text" id="codigo" placeholder="ep-2026-11-orcamento" maxlength="50"></label>
+          <label>Tipo<select id="tipo"><option value="atividade">Atividade</option><option value="lembrete">Lembrete (é amanhã)</option><option value="edital">Seleção / edital</option><option value="revista">Revista</option><option value="drop">Conteúdo</option><option value="institucional">Comunicado</option></select></label>
+        </div>
+        <label>Chapéu <span class="hint">curso, seminário, oficina…</span><input type="text" id="chapeu" maxlength="50"></label>
+        <label>Título<input type="text" id="titulo" maxlength="90"></label>
+        <div class="row2"><label>Data(s)<input type="text" id="data" maxlength="50"></label><label>Horário<input type="text" id="hora" maxlength="30"></label></div>
+        <div class="row2"><label>Local<input type="text" id="local" maxlength="60"></label><label>Chamada final<input type="text" id="cta" value="Inscrições abertas" maxlength="30"></label></div>
+        <label>Link curto <span class="hint">como aparece na tela</span><input type="text" id="link" maxlength="50"></label>
+        <label>Narração <span class="hint">uma frase por linha; cada frase vira uma legenda. Em branco = sem narração, só música</span><textarea id="narr" rows="4"></textarea></label>
+      </fieldset>
+
+      <div class="step" style="margin-top:6px"><b>2</b><h2>Estilo</h2></div>
+      <fieldset>
+        <div><span style="font-size:13px;font-weight:700">Cor principal <span class="palname" id="palname"></span></span><div class="swatches" id="sw1"></div></div>
+        <div><span style="font-size:13px;font-weight:700">Cor de apoio <span class="palname" id="palname2"></span></span><div class="swatches" id="sw2"></div></div>
+        <div><span style="font-size:13px;font-weight:700">Movimento</span><div class="seg" id="mov"><button type="button" data-v="tarja" aria-pressed="true">Tarja que sobe</button><button type="button" data-v="linhas">Título linha a linha</button><button type="button" data-v="barras">Barras em repetição</button></div>
+        <p class="note" id="movNote"></p></div>
+        <div><span style="font-size:13px;font-weight:700">Formatos</span><div class="seg" id="fmts"><button type="button" data-v="feed" aria-pressed="true">Feed 1080×1350</button><button type="button" data-v="story" aria-pressed="true">Story 1080×1920</button><button type="button" data-v="quad" aria-pressed="false">Quadrado 1080×1080</button></div></div>
+        <label>Ritmo<select id="ritmo"><option value="calmo">Calmo (mais tempo em cada tela)</option><option value="normal" selected>Normal</option><option value="rapido">Rápido (lembretes)</option></select></label>
+      </fieldset>
+
+      <div class="step" style="margin-top:6px"><b>3</b><h2>Áudio</h2></div>
+      <fieldset>
+        <label>Trilha<select id="trilha"><option value="gerada">Gerada no computador (composição procedural, imediata)</option><option value="musicgen">Gerada por IA local (MusicGen, precisa da instalação única)</option><option value="nenhuma">Sem música</option></select></label>
+        <label>Clima da trilha<select id="clima"><option value="institucional">Institucional (piano e pads, calmo)</option><option value="leve">Leve (violão, animado)</option><option value="serio">Sério (cordas, lento)</option></select></label>
+        <label>Voz da narração<select id="voz"><option value="local">Voz sintética local (Piper, no computador da Escola)</option><option value="gravada">Gravação da equipe (arquivo .wav/.m4a na pasta da campanha)</option><option value="nenhuma">Sem voz (legendas + música)</option></select></label>
+      </fieldset>
+    </section>
+
+    <section class="panel" aria-label="Pacote">
+      <div class="step"><b>4</b><h2>Pacote para o Claude</h2></div>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="pedido">Pedido</button>
+        <button role="tab" aria-selected="false" data-tab="roteiro">Roteiro</button>
+        <button role="tab" aria-selected="false" data-tab="spec">Especificação</button>
+        <button role="tab" aria-selected="false" data-tab="audio">Áudio</button>
+      </div>
+      <div class="tabpanel" id="tab-pedido">
+        <div class="btnrow"><button type="button" class="primary" id="copyPedido">Copiar pedido</button><span class="status" id="stPedido"></span></div>
+        <p class="note">Cole no chat do projeto da Escola no Claude. O pedido leva a especificação inteira; o Claude renderiza os quadros, queima as legendas, mistura o áudio e devolve os .mp4.</p>
+        <pre class="code" id="pedidoOut"></pre>
+      </div>
+      <div class="tabpanel" id="tab-roteiro" hidden>
+        <p class="note">Tempos estimados por ritmo de leitura (cerca de 2,4 palavras por segundo). Se houver voz gravada ou sintética, o Claude realinha pelas marcações do áudio.</p>
+        <div class="timeline" id="tlOut"></div>
+      </div>
+      <div class="tabpanel" id="tab-spec" hidden>
+        <div class="btnrow"><button type="button" id="copySpec">Copiar JSON</button><span class="status" id="stSpec"></span></div>
+        <pre class="code" id="specOut"></pre>
+      </div>
+      <div class="tabpanel" id="tab-audio" hidden>
+        <pre class="code" id="audioOut"></pre>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+const PAL=[{k:'AE',name:'Azul Anchieta',hex:'#25336F'},{k:'AM',name:'Azul médio',hex:'#7DB6F7'},{k:'AC',name:'Azul claro',hex:'#C9E1FB'},{k:'PE',name:'Petróleo',hex:'#1D4A4E'},{k:'VA',name:'Verde-água',hex:'#62C6B4'},{k:'VC',name:'Verde claro',hex:'#CFEAD5'},{k:'VI',name:'Violeta',hex:'#45346E'},{k:'LA',name:'Lavanda',hex:'#B6A3EA'},{k:'LC',name:'Lilás claro',hex:'#E3DBF7'},{k:'AB',name:'Âmbar',hex:'#F5C76A'},{k:'CO',name:'Coral',hex:'#F2A483'},{k:'PD',name:'Pedra',hex:'#D6CCBC'}];
+const FMT={feed:[1080,1350],story:[1080,1920],quad:[1080,1080]};
+const MOV={tarja:'Fundo claro; uma tarja na cor principal sobe do rodapé e ocupa 58% da altura; título entra linha a linha na parte clara; data, horário e local aparecem na tarja; a chamada final entra como barra na cor de apoio.',
+  linhas:'Fundo na cor principal; só tipografia: o título entra linha a linha com deslocamento horizontal curto, depois as informações em tamanho menor; a chamada final pisca uma vez e fica.',
+  barras:'Fundo claro; barras horizontais na cor principal e de apoio entram da direita em cadência (eco do hemiciclo); título sobre as barras; informações e chamada no terço inferior.'};
+const RIT={calmo:1.3,normal:1,rapido:0.8};
+const $=s=>document.querySelector(s);
+let D;
+function fresh(){return{codigo:'',tipo:'atividade',chapeu:'',titulo:'',data:'',hora:'',local:'',cta:'Inscrições abertas',link:'',narr:'',cor:'PE',cor2:'VA',mov:'tarja',fmts:['feed','story'],ritmo:'normal',trilha:'gerada',clima:'institucional',voz:'local'};}
+function exemplo(){return Object.assign(fresh(),{codigo:'ep-2026-11-orcamento',chapeu:'Curso de curta duração',titulo:'Orçamento público: como a cidade decide onde gastar',data:'10, 12, 17 e 19 de novembro',hora:'19h às 21h',local:'Escola do Parlamento',link:'sympla.com.br/ep',narr:'Em novembro, a Escola abre um curso curto sobre o orçamento da cidade.\nQuatro encontros à noite, na sede da Câmara.\nInscrições abertas pelo Sympla. Vagas limitadas.'});}
+const hex=k=>(PAL.find(p=>p.k===k)||PAL[0]);
+
+/* roteiro: cada frase da narração vira uma legenda com duração estimada */
+function roteiro(){
+  const r=RIT[D.ritmo],frases=D.narr.split('\n').map(s=>s.trim()).filter(Boolean);
+  const cenas=[];let t=0;
+  const abertura=1.4*r;cenas.push({t0:0,t1:abertura,cena:'Abertura: fundo, tarja/barras e chapéu entram',leg:''});t=abertura;
+  if(frases.length){frases.forEach((f,i)=>{const d=Math.max(2.2,f.split(/\s+/).length/2.4+0.5)*r;cenas.push({t0:t,t1:t+d,cena:i===0?'Título linha a linha':(i===frases.length-1?'Chamada final e link':'Data, horário e local'),leg:f});t+=d;});}
+  else{cenas.push({t0:t,t1:t+2.6*r,cena:'Título linha a linha',leg:''});t+=2.6*r;cenas.push({t0:t,t1:t+2.4*r,cena:'Data, horário e local',leg:''});t+=2.4*r;cenas.push({t0:t,t1:t+2.4*r,cena:'Chamada final e link',leg:''});t+=2.4*r;}
+  cenas.push({t0:t,t1:t+1.2*r,cena:'Tela final parada (assinatura e link)',leg:''});t+=1.2*r;
+  return{cenas,dur:Math.round(t*10)/10};
+}
+function spec(){const R=roteiro();return{codigo:D.codigo,tipo:D.tipo,formatos:D.fmts.map(f=>({nome:f,w:FMT[f][0],h:FMT[f][1]})),fps:30,duracao:R.dur,ritmo:D.ritmo,
+  cores:{principal:hex(D.cor).hex,apoio:hex(D.cor2).hex,fundo:'#F5F1E6',tinta:'#1C1E2B'},tipografia:{familia:'Archivo',fallback:'Helvetica, Arial, sans-serif'},
+  movimento:{nome:D.mov,descricao:MOV[D.mov]},
+  conteudo:{chapeu:D.chapeu,titulo:D.titulo,meta:[D.data,D.hora,D.local].filter(Boolean),cta:D.cta,link:D.link,assinatura:'Escola do Parlamento · Câmara Municipal de São Paulo'},
+  legendas:R.cenas.filter(c=>c.leg).map(c=>[Math.round(c.t0*10)/10,Math.round(c.t1*10)/10,c.leg]),
+  cenas:R.cenas.map(c=>({inicio:Math.round(c.t0*10)/10,fim:Math.round(c.t1*10)/10,cena:c.cena})),
+  audio:{trilha:D.trilha,clima:D.clima,voz:D.voz,narracao:D.narr.split('\n').map(s=>s.trim()).filter(Boolean)},
+  regras:{legenda:'queimada no vídeo, barra inferior escura, máx. 2 linhas, fonte ≥ 36 px em 1080',zonas_seguras:'story: 250 px livres no topo e 320 px no rodapé',audio:'trilha a −18 dB com fade de 1 s; voz a −3 dB; sem letra cantada',saida:'H.264 yuv420p, AAC 128 kbps, um .mp4 por formato, nome <codigo>-<formato>.mp4'}};}
+function pedido(){const S=spec();const fm=S.formatos.map(f=>f.nome+' ('+f.w+'×'+f.h+')').join(', ');
+return `Renderize a campanha "${S.codigo}" com o processo EP-animacao (pasta CEE/EP-animacao no computador da Escola): salve a especificação abaixo em campanhas/${S.codigo}/spec.json e rode _motor/pipeline.py${S.audio.voz==='nenhuma'?' --sem-voz':''}${S.audio.trilha==='nenhuma'?' --sem-trilha':S.audio.trilha==='musicgen'?' --manter-trilha (a trilha.wav do MusicGen já está na pasta)':''}.
+${S.audio.voz==='gravada'?'A narração gravada está em campanhas/'+S.codigo+'/narracao.wav: transcreva com tempos para alinhar as legendas antes de renderizar.\n':''}
+Formatos: ${fm}. Movimento: ${S.movimento.nome}. ${S.audio.voz==='nenhuma'?'Duração estimada: '+S.duracao+' s.':'A duração segue a narração.'}
+Depois, mostre as folhas de contato (saida/contato-*.png) para aprovação e me diga se algum texto ficou cortado.
+
+Especificação:
+${JSON.stringify(S,null,2)}`;}
+function audioTxt(){const S=spec();const L=[];
+  if(S.audio.voz==='local')L.push('VOZ: sintetizada no computador da Escola pelo Piper (_motor/voz.py), frase a frase; os tempos de cada frase alinham as legendas automaticamente.','Para voz melhor, rode uma vez _motor/instalar-voz-melhor.command (baixa a voz pt_BR-faber-medium).');
+  else if(S.audio.voz==='gravada')L.push('VOZ GRAVADA — texto para quem vai gravar:','',...S.audio.narracao.map((s,i)=>(i+1)+'. '+s),'','Grave em ambiente silencioso, pausa de 1 s entre frases, e salve como campanhas/'+S.codigo+'/narracao.wav. O Claude transcreve com tempos para alinhar as legendas.');
+  else L.push('SEM VOZ: as legendas seguem os tempos estimados do roteiro.');
+  L.push('','TRILHA: '+(S.audio.trilha==='gerada'?'composição procedural gerada na hora (_motor/trilha.py), clima "'+S.audio.clima+'"; sem download, sem licença de terceiros.':S.audio.trilha==='musicgen'?'IA local (MusicGen). Antes de pedir a renderização, rode _motor/trilha-musicgen.command campanhas/'+S.codigo+' no Terminal do macOS (instalação única com instalar-musicgen-mac.command). Clima "'+S.audio.clima+'".':'nenhuma.'),'Regra: trilha a −18 dB sob a voz, fades de 1 s; sem música com letra.');
+  return L.join('\n');}
+function render(){
+  $('#palname').textContent=hex(D.cor).name;$('#palname2').textContent=hex(D.cor2).name;
+  document.querySelectorAll('#sw1 .sw').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===D.cor?'true':'false'));
+  document.querySelectorAll('#sw2 .sw').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===D.cor2?'true':'false'));
+  document.querySelectorAll('#mov button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===D.mov?'true':'false'));$('#movNote').textContent=MOV[D.mov];
+  document.querySelectorAll('#fmts button').forEach(b=>b.setAttribute('aria-pressed',D.fmts.includes(b.dataset.v)?'true':'false'));
+  $('#pedidoOut').textContent=pedido();$('#specOut').textContent=JSON.stringify(spec(),null,2);$('#audioOut').textContent=audioTxt();
+  const R=roteiro();$('#tlOut').innerHTML=R.cenas.map(c=>`<div class="tl"><b>${c.t0.toFixed(1)}–${c.t1.toFixed(1)} s</b><span>${c.cena}${c.leg?`<i>Legenda: ${c.leg.replace(/</g,'&lt;')}</i>`:''}</span></div>`).join('')+`<div class="tl"><b>total</b><span>${R.dur} s</span></div>`;
+}
+function fill(){['codigo','tipo','chapeu','titulo','data','hora','local','cta','link','narr','ritmo','trilha','clima','voz'].forEach(id=>$('#'+id).value=D[id]);render();}
+['codigo','tipo','chapeu','titulo','data','hora','local','cta','link','narr','ritmo','trilha','clima','voz'].forEach(id=>$('#'+id).addEventListener('input',()=>{D[id]=$('#'+id).value;render();}));
+function swatches(sel,key){const w=$(sel);PAL.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='sw';b.style.background=p.hex;b.title=p.name;b.setAttribute('aria-label',p.name);b.dataset.k=p.k;b.onclick=()=>{D[key]=p.k;render();};w.appendChild(b);});}
+swatches('#sw1','cor');swatches('#sw2','cor2');
+document.querySelectorAll('#mov button').forEach(b=>b.onclick=()=>{D.mov=b.dataset.v;render();});
+document.querySelectorAll('#fmts button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;D.fmts=D.fmts.includes(v)?D.fmts.filter(x=>x!==v):[...D.fmts,v];if(!D.fmts.length)D.fmts=[v];render();});
+async function copiar(t,el){try{await navigator.clipboard.writeText(t);el.textContent='Copiado.';el.className='status';}catch(e){el.textContent='Selecione o texto e copie manualmente.';el.className='status err';}}
+$('#copyPedido').onclick=()=>copiar(pedido(),$('#stPedido'));$('#copySpec').onclick=()=>copiar(JSON.stringify(spec(),null,2),$('#stSpec'));
+$('#btnExemplo').onclick=()=>{D=exemplo();fill();};$('#btnLimpar').onclick=()=>{D=fresh();fill();};
+document.querySelectorAll('.tabs [role=tab]').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tabs [role=tab]').forEach(x=>x.setAttribute('aria-selected',x===t?'true':'false'));document.querySelectorAll('.tabpanel').forEach(p=>p.hidden=p.id!=='tab-'+t.dataset.tab);});
+D=exemplo();fill();
+</script>
+
+</body></html>

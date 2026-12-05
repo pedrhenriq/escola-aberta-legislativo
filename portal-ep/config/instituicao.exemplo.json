@@ -1,0 +1,24 @@
+{
+  "_comentario": "Schema de exemplo. O navegador, hoje, lê portal/site/instituicao.js (não este JSON). Mantenha os dois iguais até existir um passo de build. false em modulos esconde só o cartão da capa. Não desliga a rota.",
+  "nome": "Escola Exemplo",
+  "sigla": "EE",
+  "orgao": "Câmara Exemplo",
+  "cidade": "Cidade Exemplo",
+  "endereco": "Rua Exemplo, 100",
+  "email": "contato@example.com",
+  "telefone": "",
+  "sitePublico": "https://example.com",
+  "portalUrl": "http://localhost:8090",
+  "titulo": "Serviços da Escola Exemplo",
+  "rodape": "Escola Exemplo · Câmara Exemplo · Rua Exemplo, 100",
+  "modulos": {
+    "mutirao": true,
+    "videos": true,
+    "designer": true,
+    "mailing": true,
+    "participantes": true,
+    "credenciamento": true,
+    "certificado": true,
+    "documentos": true
+  }
+}

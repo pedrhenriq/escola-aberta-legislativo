@@ -1,0 +1,97 @@
+{
+ "slug": "prancha-revista",
+ "nome": "Revista em Gravura",
+ "descricao_curta": "O registro acadêmico da Escola em gravura a buril: a imagem se constrói traço a traço, com grid suíço e faixas de serigrafia. Duas variantes para a Revista Parlamento e Sociedade, a pós e os seminários.",
+ "bom_para": [
+  "Revista Parlamento e Sociedade (chamadas",
+  "lançamentos)",
+  "pós-graduação",
+  "seminários e bancas",
+  "lançamentos de edição)",
+  "seminários"
+ ],
+ "evitar_para": [],
+ "formatos": [
+  "1080x1920"
+ ],
+ "duracao_s": {
+  "min": 20,
+  "max": 150,
+  "recomendada": 40
+ },
+ "fps": 24,
+ "lemo_base": [
+  "engraving",
+  "swiss-motion",
+  "silkscreen-poster"
+ ],
+ "motor": "engraving",
+ "status": "aprovado",
+ "miniatura": "miniatura.jpg",
+ "referencias": [
+  "referencia/painel-0.jpg",
+  "referencia/painel-1.jpg",
+  "referencia/painel-2.jpg"
+ ],
+ "som": "som.json",
+ "grao_mux": 0,
+ "codigo_painel": "MIX 10",
+ "familia": "escola",
+ "ordem": 9,
+ "status_painel": "Proposta",
+ "formula": [
+  {
+   "slug": "engraving",
+   "nome": "Gravura em metal",
+   "papel": "base: a imagem gravada a buril, traço a traço",
+   "descricao": "Chapa de cobre gravada a buril; tira-se a prova e a figura se constrói em contorno e hachuras, com letreiro gravado e detalhes ampliados."
+  },
+  {
+   "slug": "swiss-motion",
+   "nome": "Motion gráfico suíço",
+   "papel": "datas e normas em grid tipográfico",
+   "descricao": "Estilo tipográfico internacional em movimento: grid modular, uma fonte, uma cor de sinal e movimento preciso como uma prensa."
+  },
+  {
+   "slug": "silkscreen-poster",
+   "nome": "Cartaz em serigrafia",
+   "papel": "a cor da edição entrando camada por camada",
+   "descricao": "Tintas chapadas puxadas cor por cor: 4 a 6 cores, faixas em degrau no lugar de degradê, frestas brancas onde o registro escorrega."
+  }
+ ],
+ "essencia": "O registro acadêmico da Escola: uma prancha gravada em azul abre o dossiê, o grid suíço organiza prazos e normas, e a nova edição chega em faixas de serigrafia. Sóbrio sem ser árido.",
+ "uso": "Revista Parlamento e Sociedade (chamadas, lançamentos), pós-graduação, seminários e bancas.",
+ "dna": "A gravura é impressa no azul da Escola, não em preto; o amarelo fica para o tema do dossiê; o hemiciclo fecha a peça.",
+ "lbl": "O que mantém o DNA",
+ "frames": [
+  {
+   "legenda": "Prancha I — a capa gravada",
+   "img": "referencia/painel-0.jpg"
+  },
+  {
+   "legenda": "FL. 02 — a chamada em grid",
+   "img": "referencia/painel-1.jpg"
+  },
+  {
+   "legenda": "FL. 03 — a edição em serigrafia",
+   "img": "referencia/painel-2.jpg"
+  }
+ ],
+ "maturidade": "novo",
+ "variantes": [
+  {
+   "slug": "prancha-revista",
+   "nome": "Prancha acadêmica",
+   "descricao": "Prancha gravada em azul abre o dossiê; o grid suíço organiza prazos e normas; a nova edição chega em faixas de serigrafia. Boa para chamadas e editais."
+  },
+  {
+   "slug": "revista-gravura",
+   "nome": "Gravura sobre serigrafia",
+   "descricao": "A gravura impressa sobre formas chapadas de cor: o prédio contra um sol amarelo, o livro aberto, o plenário por último. Boa para lançamento de edição."
+  }
+ ],
+ "fundido": {
+  "em": "2026-11-20",
+  "com": "revista-gravura"
+ }
+}

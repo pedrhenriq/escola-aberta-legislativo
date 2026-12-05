@@ -1,0 +1,67 @@
+{
+ "_nome": "Valor",
+ "_quando": "Fechos e mensagens sobre o que a instituição entrega ao público: balanço, conquista coletiva, lançamento.",
+ "_carater": "Dó maior, I–vi–IV–V, andamento firme, marimba e colchão, chocalho depois da virada, resolução clara no final.",
+ "instrumento": "marimba",
+ "bpm": 112,
+ "acordes": [
+  [
+   48,
+   [
+    60,
+    64,
+    67,
+    72
+   ]
+  ],
+  [
+   45,
+   [
+    60,
+    64,
+    69,
+    72
+   ]
+  ],
+  [
+   53,
+   [
+    60,
+    65,
+    69,
+    72
+   ]
+  ],
+  [
+   55,
+   [
+    59,
+    62,
+    67,
+    71
+   ]
+  ]
+ ],
+ "baixo": true,
+ "baixo_tempos": [
+  0,
+  2,
+  4,
+  6
+ ],
+ "shaker_depois_do_carimbo": true,
+ "percussao": "shaker",
+ "pad": 0.2,
+ "silencio_no_carimbo": false,
+ "musica_sob_a_voz": 0.4,
+ "musica_db_abaixo_da_voz": 13,
+ "efeitos": {
+  "folha": 0.5,
+  "marca": 0.9,
+  "caneta": 0.9,
+  "carimbo": 0.8,
+  "digitar": 0.9,
+  "tique": 0.9
+ },
+ "ar_de_sala": 0.008
+}

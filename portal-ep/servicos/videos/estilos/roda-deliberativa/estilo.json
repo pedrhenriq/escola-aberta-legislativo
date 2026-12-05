@@ -1,0 +1,79 @@
+{
+  "slug": "roda-deliberativa",
+  "nome": "Roda Deliberativa",
+  "descricao_curta": "Uma roda vista de cima, com a pergunta no centro.",
+  "bom_para": [
+    "Minipúblicos e a parceria com o Delibera",
+    "formação em facilitação",
+    "rodas de diálogo",
+    "oficinas"
+  ],
+  "evitar_para": [],
+  "formatos": [
+    "1080x1920"
+  ],
+  "duracao_s": {
+    "min": 20,
+    "max": 150,
+    "recomendada": 40
+  },
+  "fps": 24,
+  "lemo_base": [
+    "pip-simulation",
+    "stick-explainer",
+    "riso-dossie"
+  ],
+  "motor": "riso",
+  "status": "aprovado",
+  "miniatura": "miniatura.jpg",
+  "referencias": [
+    "referencia/painel-0.jpg",
+    "referencia/painel-1.jpg",
+    "referencia/painel-2.jpg"
+  ],
+  "som": "som.json",
+  "grao_mux": 0,
+  "codigo_painel": "MIX 07",
+  "familia": "escola",
+  "ordem": 6,
+  "status_painel": "Proposta",
+  "formula": [
+    {
+      "slug": "pip-simulation",
+      "nome": "Simulação de bolinhas (Pips)",
+      "papel": "base: o sorteio simulado de verdade, com uma multidão de personagens",
+      "descricao": "Uma multidão de personagenzinhos roda uma simulação de verdade num quadro de laboratório — evolução, jogos, filas, mercados — e o resultado é calculado."
+    },
+    {
+      "slug": "stick-explainer",
+      "nome": "Bonecos de palito",
+      "papel": "pessoas ligadas umas às outras",
+      "descricao": "Bonequinhos de palito em papel quente, uma cor de destaque e uma lógica que se vê: pessoas sobre uma “linha do sistema” que reagem e se dão as mãos."
+    },
+    {
+      "slug": "riso-dossie",
+      "nome": "Riso-Dossiê",
+      "papel": "a carta final como folha do dossiê",
+      "descricao": ""
+    }
+  ],
+  "essencia": "Uma roda vista de cima, com a pergunta no centro. O sorteio dos participantes é uma simulação calculada, não uma ilustração. O que a roda decide vira carta, e a carta é entregue à Câmara.",
+  "uso": "Minipúblicos e a parceria com o Delibera, formação em facilitação, rodas de diálogo, oficinas.",
+  "dna": "Quem facilita é sempre o coral (a mão que conduz, não decide); a recomendação ganha marca-texto como um artigo de lei.",
+  "lbl": "O que mantém o DNA",
+  "frames": [
+    {
+      "legenda": "FL. 01 — a roda e quem facilita",
+      "img": "referencia/painel-0.jpg"
+    },
+    {
+      "legenda": "FL. 02 — o sorteio",
+      "img": "referencia/painel-1.jpg"
+    },
+    {
+      "legenda": "FL. 03 — a carta chega à Câmara",
+      "img": "referencia/painel-2.jpg"
+    }
+  ],
+  "maturidade": "novo"
+}

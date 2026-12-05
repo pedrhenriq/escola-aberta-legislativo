@@ -1,0 +1,14 @@
+# Publicação do portal de serviços da Escola do Parlamento pela linha de comando do Netlify.
+# No dia a dia quem publica é o GitHub (.github/workflows/publicar-portal.yml) a cada push no main;
+# os builds do Git do próprio Netlify ficam parados (plano gratuito: um só autor em repositório privado).
+# Fica em portal/, fora de site/. Rodar a partir de portal/:
+#   netlify deploy --prod
+# A pasta publicada é site/; a guarda (login antes de qualquer arquivo)
+# está em netlify/edge-functions/guarda.ts. O arrastar e soltar não publica a guarda.
+[build]
+  publish = "site"
+  edge_functions = "netlify/edge-functions"
+
+# Funções do servidor (alertas do Mutirão: netlify/functions/mutirao-push.mjs)
+[functions]
+  directory = "netlify/functions"

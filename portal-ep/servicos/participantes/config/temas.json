@@ -1,0 +1,232 @@
+{
+ "_como_usar": "Temas das atividades (classificação válida a partir de 2027; o histórico foi reclassificado por palavras do nome). Cada atividade deve ter 1 tema principal e, se preciso, 1 secundário, marcados à mão na página da atividade — a marcação manual vale sobre a automática. Sem marcação, a atividade recebe os temas cujas palavras aparecem no nome; se nenhuma bater, 'A classificar'.",
+ "eixos": [
+  {
+   "eixo": "Legislativo e processo legislativo",
+   "grupo": "Política e Legislativo",
+   "descricao": "Como funciona a Câmara, processo e técnica legislativa, mandato e assessoria parlamentar, fiscalização e CPIs",
+   "contem": [
+    "legislativ",
+    "camara",
+    "vereador",
+    "cpi",
+    "parlamentar",
+    "legistica",
+    "lei organica",
+    "cerimonial",
+    "procuradoria",
+    "dinamica normativa",
+    "gabinete",
+    "conselhos de representantes",
+    "legislar"
+   ]
+  },
+  {
+   "eixo": "Participação e organização política",
+   "grupo": "Política e Legislativo",
+   "descricao": "Conselhos, audiências, orçamento participativo, assembleias cidadãs, oficinas participativas e facilitação, mobilização, advocacy e incidência",
+   "contem": [
+    "participa",
+    "assembleias cidadas",
+    "advocacy",
+    "escuta",
+    "relacoes governamentais",
+    "movimentos sociais",
+    "mobiliza",
+    "incidencia",
+    "organizing",
+    "oficina de participacao",
+    "camara na rua",
+    "facilita"
+   ]
+  },
+  {
+   "eixo": "Democracia, eleições e pensamento político",
+   "grupo": "Política e Legislativo",
+   "descricao": "Representação, partidos, sistema e integridade eleitoral, teoria e filosofia política",
+   "contem": [
+    "democra",
+    "eleic",
+    "eleitora",
+    "partidos",
+    "politica importa",
+    "filosofia",
+    "kant",
+    "dilthey",
+    "ciencia politica",
+    "jk",
+    "1936",
+    "parlamento interrompido",
+    "candidatos"
+   ]
+  },
+  {
+   "eixo": "Educação para a cidadania",
+   "grupo": "Educação",
+   "descricao": "Educação política e cívica para qualquer público (jovens, lideranças, organizações, escolas): metodologias, experiências, Parlamento Jovem",
+   "contem": [
+    "cidadania",
+    "educacao civica",
+    "politica e civica",
+    "educacao politica",
+    "parlamento jovem",
+    "formacao para docentes",
+    "justica como equidade na escola",
+    "paulo freire"
+   ]
+  },
+  {
+   "eixo": "Políticas educacionais e gestão escolar",
+   "grupo": "Educação",
+   "descricao": "Gestão democrática da escola, financiamento, currículo, avaliação e políticas da rede de ensino",
+   "contem": [
+    "educa",
+    "escola",
+    "fundeb",
+    "pedagog",
+    "curricul",
+    "docente",
+    "ensino",
+    "aprendiz",
+    "alfabetiz",
+    "dre ",
+    "jovens e adultos",
+    "educacao infantil"
+   ]
+  },
+  {
+   "eixo": "Orçamento, controle e transparência",
+   "grupo": "Estado e políticas públicas",
+   "descricao": "Orçamento público, emendas, tributação, tribunais de contas, dados abertos e acesso à informação",
+   "contem": [
+    "orcament",
+    "dinheiro publico",
+    "tributari",
+    "licita",
+    "fiscal",
+    "emendas",
+    "transparencia",
+    "lgpd",
+    "lei complementar",
+    "programa de metas",
+    "tributado"
+   ]
+  },
+  {
+   "eixo": "Políticas públicas e gestão",
+   "grupo": "Estado e políticas públicas",
+   "descricao": "Formulação, implementação e avaliação de políticas, parcerias com a sociedade civil e políticas setoriais: saúde, assistência social, segurança, desenvolvimento",
+   "contem": [
+    "politicas publicas",
+    "transicao de governo",
+    "gestao publica",
+    "avaliacao de politicas",
+    "implementa",
+    "oscs",
+    "capacidades estatais",
+    "superendividamento",
+    "desenvolvimento",
+    "paradiplomacia",
+    "sul-norte",
+    "latino-american",
+    "economia",
+    "saude",
+    "tabagismo",
+    "funerario",
+    "seguranca publica",
+    "acidentes",
+    "pos-graduados",
+    "cuidados"
+   ]
+  },
+  {
+   "eixo": "Cidade, território e meio ambiente",
+   "grupo": "Estado e políticas públicas",
+   "descricao": "Plano diretor, habitação, mobilidade, clima, resíduos, arborização",
+   "contem": [
+    "urban",
+    "plano diretor",
+    "habitac",
+    "moradia",
+    "cidades",
+    "residuos",
+    "arboriza",
+    "clima",
+    "poluic",
+    "fundiaria",
+    "mobilidade",
+    "seguranca urbana",
+    "sustentab",
+    "joelma",
+    "baixa emissao"
+   ]
+  },
+  {
+   "eixo": "Direitos humanos, diversidade e inclusão",
+   "grupo": "Estado e políticas públicas",
+   "descricao": "Raça, gênero, pessoas com deficiência, infância e juventude, pessoa idosa, população em situação de rua",
+   "contem": [
+    "direitos humanos",
+    "racia",
+    "etnico",
+    " raca",
+    "genero",
+    "mulher",
+    "deficiencia",
+    "autis",
+    "libras",
+    "acessibilidade",
+    "idadismo",
+    "pessoa idosa",
+    "situacao de rua",
+    "juventude",
+    "violencia",
+    "racismo",
+    "desigualdade",
+    "lilas",
+    "parentalidade",
+    "escuta e participacao infantil"
+   ]
+  },
+  {
+   "eixo": "Comunicação, mídia e tecnologia",
+   "grupo": "Sociedade, cultura e tecnologia",
+   "descricao": "Comunicação pública e política, jornalismo e formação de repórteres, educação midiática, linguagem simples, desinformação, inteligência artificial e dados",
+   "contem": [
+    "comunica",
+    "linguagem simples",
+    "midias",
+    "jornalismo",
+    "inteligencia artificial",
+    "dados",
+    "seguranca da informacao",
+    "tecnologia",
+    "inteligentes",
+    "esfera digital",
+    "reporter do futuro",
+    "educacao para as midias",
+    "desinforma"
+   ]
+  },
+  {
+   "eixo": "Cultura, memória e patrimônio",
+   "grupo": "Sociedade, cultura e tecnologia",
+   "descricao": "Políticas e projetos culturais, livro e leitura, bibliotecas, arquivos, história de São Paulo e da Câmara, cinema e artes",
+   "contem": [
+    "livro",
+    "leitura",
+    "bibliotec",
+    "cultur",
+    "cinema",
+    "cine debate",
+    "memoria",
+    "arquivo",
+    "acervo",
+    "revista",
+    "rps",
+    "literatura"
+   ]
+  }
+ ],
+ "padrao": "A classificar"
+}

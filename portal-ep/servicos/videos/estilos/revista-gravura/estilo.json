@@ -1,0 +1,80 @@
+{
+ "slug": "revista-gravura",
+ "nome": "Revista em Gravura e Serigrafia",
+ "descricao_curta": "A gravura a buril impressa sobre formas chapadas de serigrafia: o prédio gravado contra um sol amarelo, o livro aberto sobre o grid da chamada, o plenário gravado entrando por último sobre as camadas de cor.",
+ "bom_para": [
+  "Revista Parlamento e Sociedade (chamadas",
+  "lançamentos de edição)",
+  "pós-graduação",
+  "seminários"
+ ],
+ "evitar_para": [],
+ "formatos": [
+  "1080x1920"
+ ],
+ "duracao_s": {
+  "min": 20,
+  "max": 150,
+  "recomendada": 40
+ },
+ "fps": 24,
+ "lemo_base": [
+  "engraving",
+  "swiss-motion",
+  "silkscreen-poster"
+ ],
+ "motor": "engraving",
+ "status": "aprovado",
+ "miniatura": "miniatura.jpg",
+ "referencias": [
+  "referencia/painel-0.jpg",
+  "referencia/painel-1.jpg",
+  "referencia/painel-2.jpg"
+ ],
+ "som": "som.json",
+ "grao_mux": 0,
+ "codigo_painel": "MIX 12",
+ "familia": "escola",
+ "ordem": 11,
+ "status_painel": "Proposta",
+ "formula": [
+  {
+   "slug": "engraving",
+   "nome": "Gravura em metal",
+   "papel": "Uma imagem do tema do dossiê gravada em metal, como capa.",
+   "descricao": "Chapa de cobre gravada a buril; tira-se a prova e a figura se constrói em contorno e hachuras, com letreiro gravado e detalhes ampliados."
+  },
+  {
+   "slug": "swiss-motion",
+   "nome": "Motion gráfico suíço",
+   "papel": "Datas, prazos e normas em grid tipográfico rigoroso.",
+   "descricao": "Estilo tipográfico internacional em movimento: grid modular, uma fonte, uma cor de sinal e movimento preciso como uma prensa."
+  },
+  {
+   "slug": "silkscreen-poster",
+   "nome": "Cartaz em serigrafia",
+   "papel": "A cor da edição entrando camada por camada.",
+   "descricao": "Tintas chapadas puxadas cor por cor: 4 a 6 cores, faixas em degrau no lugar de degradê, frestas brancas onde o registro escorrega."
+  }
+ ],
+ "essencia": "A gravura a buril impressa sobre formas chapadas de serigrafia: o prédio gravado contra um sol amarelo, o livro aberto sobre o grid da chamada, o plenário gravado entrando por último sobre as camadas de cor.",
+ "uso": "Revista Parlamento e Sociedade (chamadas, lançamentos de edição), pós-graduação, seminários.",
+ "dna": "As três tintas da Escola (azul, amarelo, coral), o grid tipográfico e o hemiciclo no fecho. Prima da Prancha da Revista, com mais cor e mais impacto.",
+ "lbl": "O que mantém o DNA",
+ "frames": [
+  {
+   "legenda": "A capa",
+   "img": "referencia/painel-0.jpg"
+  },
+  {
+   "legenda": "A chamada de artigos",
+   "img": "referencia/painel-1.jpg"
+  },
+  {
+   "legenda": "A nova edição",
+   "img": "referencia/painel-2.jpg"
+  }
+ ],
+ "maturidade": "novo",
+ "fundido_em": "prancha-revista"
+}

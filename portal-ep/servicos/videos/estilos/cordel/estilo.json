@@ -1,0 +1,98 @@
+{
+  "slug": "cordel",
+  "nome": "Cordel da Democracia",
+  "codigo_painel": "OUSADA 01",
+  "descricao_curta": "Xilogravura de cordel que se entalha na tela: preto sobre papel pardo, uma cor só (ocre) para o que importa, quadros entalhados e cartelas de intertítulo, como um folheto lido em voz alta.",
+  "bom_para": [
+    "explicar princípios constitucionais",
+    "abrir eventos",
+    "falar com públicos fora da bolha institucional"
+  ],
+  "evitar_para": [
+    "listas de datas e dados",
+    "temas técnicos com muitos números",
+    "pedidos que não aceitam narração rimada"
+  ],
+  "formatos": [
+    "1080x1920"
+  ],
+  "duracao_s": {
+    "min": 25,
+    "max": 120,
+    "recomendada": 45
+  },
+  "fps": 24,
+  "lemo_base": [
+    "woodcut",
+    "silent-film"
+  ],
+  "status": "aprovado",
+  "miniatura": "miniatura.jpg",
+  "referencias": [
+    "referencia/quadro-0.jpg",
+    "referencia/quadro-1.jpg",
+    "referencia/quadro-2.jpg"
+  ],
+  "fontes": {
+    "titulo_entalhado": "IM Fell English SC",
+    "intertitulo": "IM Fell English (itálico)",
+    "legenda": "Jost 700"
+  },
+  "cores": {
+    "tinta": "#1B1714",
+    "papel_pardo": "#E6DAC4",
+    "ocre": "#C98A2E"
+  },
+  "assinatura": {
+    "fundo": "papel pardo (claro)",
+    "marca_camara": "cmsp_cor.png ou cmsp_h_cor.png"
+  },
+  "voz": {
+    "tom": "contador de cordel: cadência firme, calorosa, sem caricatura de sotaque",
+    "etiquetas_preferidas": [
+      "[measured]",
+      "[warmly]",
+      "[Gradually building energy]",
+      "[short pause]"
+    ]
+  },
+  "roteiro": "Narração preferencialmente em versos (sextilhas ou setilhas, rima nos versos pares). A rima nunca pode mudar um fato: se não couber, o verso fica sem rima.",
+  "som": "som.json",
+  "grao_mux": 0,
+  "familia": "ousada",
+  "ordem": 12,
+  "status_painel": "Ousada",
+  "formula": [
+    {
+      "slug": "woodcut",
+      "nome": "Xilogravura",
+      "papel": "base: a matriz de madeira que se entalha sozinha",
+      "descricao": "Uma matriz de madeira que se entalha sozinha: a luz só existe onde a faca cortou. No máximo uma cor, para o que arde."
+    },
+    {
+      "slug": "silent-film",
+      "nome": "Cinema mudo (anos 1920)",
+      "papel": "intertítulos no lugar da narração",
+      "descricao": "Filme mudo em ilustração gravada, projetado num cinema: 4:3 tremido entre cortinas de veludo, intertítulos e pianista."
+    }
+  ],
+  "essencia": "Xilogravura de cordel: preto sobre papel pardo, uma cor só (ocre) para o que arde. A história avança em quadros entalhados e cartelas de intertítulo, como um folheto lido em voz alta. Pede narração rimada ou cantada.",
+  "uso": "Explicar princípios constitucionais, abrir eventos, falar com públicos fora da bolha institucional.",
+  "dna": "A xilogravura de cordel é patrimônio popular brasileiro, sem dono partidário. Preto e ocre não remetem a nenhuma sigla, e o texto vem direto da Constituição.",
+  "lbl": "Por que cabe na Escola",
+  "frames": [
+    {
+      "legenda": "A capa do folheto",
+      "img": "referencia/painel-0.jpg"
+    },
+    {
+      "legenda": "A cartela de intertítulo",
+      "img": "referencia/painel-1.jpg"
+    },
+    {
+      "legenda": "O texto constitucional como faixa",
+      "img": "referencia/painel-2.jpg"
+    }
+  ],
+  "maturidade": "testado"
+}

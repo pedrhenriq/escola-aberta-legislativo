@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Votos recebidos · Escola do Parlamento</title>
+<link rel="icon" href="/ep-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+:root{--azul:#25336F;--azul-2:#274B91;--ouro:#B7895A;--fg:#1C1E2B;--muted:#5A6275;--line:#DCD6C8;--surface:#FFFFFF;--bg:#F5F1E6;--ok:#1F6B45;--no:#A23B2A;
+  --sans:'Source Sans 3','Segoe UI',Arial,sans-serif;--serif:'Source Serif 4',Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.55}
+a{color:var(--azul-2)}
+:focus-visible{outline:3px solid var(--azul-2);outline-offset:3px;border-radius:4px}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 56px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:2px solid var(--azul)}
+.top img{height:60px;width:auto;display:block}
+.top a.volta{font-size:15px;font-weight:600;text-decoration:none}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8A6A3E;margin:34px 0 0}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(28px,5vw,40px);line-height:1.12;margin:6px 0 14px;color:var(--azul);text-wrap:balance}
+p{margin:0 0 14px}
+.lede{font-size:18px;color:var(--muted)}
+h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:34px 0 12px}
+.como{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:22px 0}
+.como ol{margin:0;padding-left:20px}.como li{margin:4px 0}
+details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin:18px 0}
+summary{cursor:pointer;font-weight:600;color:var(--azul-2)}
+details p{color:var(--muted);font-size:16px;margin:10px 0 0}
+fieldset.voz{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 18px 18px;margin:0 0 14px;min-width:0}
+.voz legend{padding:0 8px;font-size:20px;color:var(--azul)}
+.voz legend span{font-size:14px;color:var(--muted);font-weight:600;margin-left:6px}
+.faixas{display:grid;gap:12px;margin-bottom:14px}
+.faixas label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--muted)}
+audio{width:100%;height:40px}
+.voto{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.voto label{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:2px solid var(--line);border-radius:10px;font-weight:700;cursor:pointer;user-select:none;background:#fff;color:var(--muted)}
+.voto input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.voto svg{width:22px;height:22px;fill:currentColor;flex:none}
+.voto label:hover{border-color:var(--azul-2)}
+.voto .up:has(input:checked){background:var(--ok);border-color:var(--ok);color:#fff}
+.voto .dn:has(input:checked){background:var(--no);border-color:var(--no);color:#fff}
+.voto label:has(input:focus-visible){outline:3px solid var(--azul-2);outline-offset:3px}
+.campo{display:grid;gap:6px;margin:0 0 16px;font-weight:600}
+.campo small{font-weight:400;color:var(--muted)}
+input[type=text],textarea{font:inherit;padding:10px 12px;border:1px solid #B9B2A2;border-radius:8px;background:#fff;width:100%}
+textarea{min-height:96px;resize:vertical}
+.hp{position:absolute;left:-9999px}
+.enviar{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+button{font:inherit;font-weight:700;background:var(--azul);color:#fff;border:0;border-radius:8px;padding:14px 22px;cursor:pointer}
+button:hover{background:var(--azul-2)}
+#aviso{color:var(--no);font-weight:600;margin:0}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+<!-- login único do portal -->
+<script src="/mutirao/vendor/supabase.js"></script>
+<script src="/mutirao/config.js"></script>
+<script src="/ep-auth.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="/" aria-label="Serviços da Escola do Parlamento — início"><img src="/ep-logo.svg" alt="Escola do Parlamento · Câmara Municipal de São Paulo"></a>
+    <a class="volta" href="/">← Serviços da EP</a>
+  </header>
+  <main>
+    <p class="kicker">Consulta à equipe</p>
+    <h1>Votos recebidos. Obrigado!</h1>
+    <p class="lede">Sua opinião entra na escolha da voz das próximas divulgações em animação e vídeo da Escola.</p>
+    <p><a href="/consultas/voz/">Ouvir as vozes de novo</a> · <a href="/">Voltar aos serviços da EP</a></p>
+  </main>
+  <footer><span>Escola do Parlamento · Câmara Municipal de São Paulo</span><span>Ambiente interno · não divulgar</span></footer>
+</div>
+</body>
+</html>

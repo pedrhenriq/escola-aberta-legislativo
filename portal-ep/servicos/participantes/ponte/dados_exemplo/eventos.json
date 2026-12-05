@@ -1,0 +1,112 @@
+{
+ "_aviso": "DADOS FICTÍCIOS para teste",
+ "data": [
+  {
+   "id": 2911001,
+   "name": "Curso livre: Orçamento Público Municipal",
+   "start_date": "2025-03-10 19:00:00",
+   "end_date": "2025-04-14 21:00:00",
+   "url": "https://www.sympla.com.br/evento/exemplo/2911001",
+   "published": 1,
+   "cancelled": 0,
+   "private_event": 0,
+   "category_prim": {
+    "name": "Cursos"
+   }
+  },
+  {
+   "id": 2911002,
+   "name": "Palestra: 30 anos da Lei Orgânica do Município",
+   "start_date": "2025-05-22 18:30:00",
+   "end_date": "2025-05-22 20:30:00",
+   "url": "https://www.sympla.com.br/evento/exemplo/2911002",
+   "published": 1,
+   "cancelled": 0,
+   "private_event": 0,
+   "category_prim": {
+    "name": "Palestras"
+   }
+  },
+  {
+   "id": 2911003,
+   "name": "Curso livre: Introdução ao Processo Legislativo",
+   "start_date": "2025-08-04 19:00:00",
+   "end_date": "2025-09-08 21:00:00",
+   "url": "https://www.sympla.com.br/evento/exemplo/2911003",
+   "published": 1,
+   "cancelled": 0,
+   "private_event": 0,
+   "category_prim": {
+    "name": "Cursos"
+   }
+  },
+  {
+   "id": 2911004,
+   "name": "Seminário Educação para a Democracia",
+   "start_date": "2025-10-16 09:00:00",
+   "end_date": "2025-10-17 17:00:00",
+   "url": "https://www.sympla.com.br/evento/exemplo/2911004",
+   "published": 1,
+   "cancelled": 0,
+   "private_event": 0,
+   "category_prim": {
+    "name": "Seminários"
+   }
+  },
+  {
+   "id": 2911005,
+   "name": "Parlamento Jovem 2026 — formação de professores",
+   "start_date": "2026-03-14 09:00:00",
+   "end_date": "2026-03-14 13:00:00",
+   "url": "https://www.sympla.com.br/evento/exemplo/2911005",
+   "published": 1,
+   "cancelled": 0,
+   "private_event": 0,
+   "category_prim": {
+    "name": "Educação"
+   }
+  },
+  {
+   "id": 2911006,
+   "name": "Oficina: Como acompanhar o Diário Oficial",
+   "start_date": "2026-06-02 19:00:00",
+   "end_date": "2026-06-02 21:00:00",
+   "url": "https://www.sympla.com.br/evento/exemplo/2911006",
+   "published": 1,
+   "cancelled": 0,
+   "private_event": 0,
+   "category_prim": {
+    "name": "Cursos"
+   }
+  },
+  {
+   "id": 2911007,
+   "name": "Roda de conversa: participação jovem na cidade",
+   "start_date": "2026-09-18 18:00:00",
+   "end_date": "2026-09-18 20:00:00",
+   "url": "https://www.sympla.com.br/evento/exemplo/2911007",
+   "published": 1,
+   "cancelled": 0,
+   "private_event": 0,
+   "category_prim": {
+    "name": "Palestras"
+   }
+  },
+  {
+   "id": 2911008,
+   "name": "Curso livre: Políticas Públicas e Território",
+   "start_date": "2026-11-24 19:00:00",
+   "end_date": "2026-12-15 21:00:00",
+   "url": "https://www.sympla.com.br/evento/exemplo/2911008",
+   "published": 1,
+   "cancelled": 0,
+   "private_event": 0,
+   "category_prim": {
+    "name": "Cursos"
+   }
+  }
+ ],
+ "pagination": {
+  "has_next": false
+ }
+}

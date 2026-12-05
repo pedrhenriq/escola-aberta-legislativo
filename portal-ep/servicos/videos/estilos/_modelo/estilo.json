@@ -1,0 +1,19 @@
+{
+  "slug": "novo-estilo",
+  "nome": "Nome do estilo",
+  "descricao_curta": "Uma frase que o estagiário entende: como o vídeo fica e para que serve.",
+  "bom_para": ["tipo de assunto 1", "tipo de assunto 2"],
+  "evitar_para": ["tipo de assunto em que o estilo não funciona"],
+  "formatos": ["1080x1920"],
+  "duracao_s": {"min": 25, "max": 120, "recomendada": 40},
+  "fps": 24,
+  "lemo_base": "nome de um estilo da biblioteca Lemo, se partir de um",
+  "status": "rascunho",
+  "miniatura": "miniatura.jpg",
+  "referencias": [],
+  "fontes": {"titulo": "", "texto": "", "legenda": ""},
+  "cores": {"fundo": "#FFFFFF"},
+  "assinatura": {"fundo": "claro ou escuro", "marca_camara": "cmsp_cor.png (fundo claro) ou cmsp_h_neg.png (fundo escuro, com filete)"},
+  "som": "som.json",
+  "grao_mux": 0
+}

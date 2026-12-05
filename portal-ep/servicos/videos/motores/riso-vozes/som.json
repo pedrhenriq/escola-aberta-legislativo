@@ -1,0 +1,12 @@
+{
+  "_nota": "Receita da trilha do Riso-Dossiê, lida por ferramentas/trilha.py. Tudo sintetizado, sem IA nem amostras.",
+  "instrumento": "marimba",
+  "bpm": 92,
+  "acordes": [[57, [57, 60, 64, 69]], [53, [57, 60, 65, 69]], [50, [57, 62, 65, 69]], [52, [56, 59, 64, 68]]],
+  "baixo": true,
+  "shaker_depois_do_carimbo": true,
+  "musica_sob_a_voz": 0.4,
+  "musica_db_abaixo_da_voz": 13,
+  "efeitos": {"folha": 0.55, "marca": 1.0, "caneta": 1.0, "carimbo": 1.0, "digitar": 1.0, "tique": 1.0},
+  "ar_de_sala": 0.012
+}

@@ -42,6 +42,12 @@ A **Escola Aberta do Legislativo** propõe uma base comum, de código aberto, qu
 
 O projeto nasce da experiência da Escola do Parlamento da Câmara Municipal de São Paulo, onde já está em desenvolvimento um sistema interno de gestão. Este repositório reúne a visão, a arquitetura dos módulos e, aos poucos, os componentes que forem abertos.
 
+## Código de referência
+
+O sistema interno da Escola do Parlamento está em [`portal-ep/`](portal-ep/LEIA-ME.md), como snapshot sanitizado e sem o histórico do repositório original. É a implementação de referência daquela escola, não o produto genérico descrito acima: a maior parte das telas, dos textos e das integrações ainda assume a Câmara Municipal de São Paulo.
+
+O que esse código realmente contém, o que ainda é plano, e como transformar marca, módulos e integrações em configuração está em [`docs/generalizacao.md`](docs/generalizacao.md). O exemplo de configuração da instituição está em [`portal-ep/config/instituicao.exemplo.json`](portal-ep/config/instituicao.exemplo.json).
+
 ## Roadmap
 
 1. Documentar a arquitetura e o modelo de dados comum aos módulos.
@@ -63,3 +69,5 @@ Brazil's municipal, state and federal legislatures run hundreds of *Legislative 
 **Escola Aberta do Legislativo** is an open-source, modular platform for these schools. Each module (spaces, events, credentialing, Official Gazette monitoring, people, communications, reporting) works standalone or integrated with the others. AI is used to read and triage Official Gazette publications, help draft event materials, answer citizens' questions and analyze participation data.
 
 The project grows out of an internal management system under development at the Escola do Parlamento of São Paulo's City Council. The goal is to make it reusable by any legislative school in Brazil.
+
+A sanitized snapshot of that internal system is in `portal-ep/`, labeled as the reference implementation. It is not yet the generic product. See `docs/generalizacao.md`.

@@ -1,0 +1,13 @@
+{
+  "_nota": "Receita do Cordel: viola dedilhada (sintetizada), andamento de baião lento, triângulo depois do primeiro carimbo. Lida por ferramentas/trilha.py.",
+  "instrumento": "viola",
+  "bpm": 84,
+  "acordes": [[50, [62, 66, 69, 72]], [55, [62, 67, 71, 74]], [57, [61, 64, 69, 73]], [50, [62, 66, 69, 74]]],
+  "baixo": true,
+  "shaker_depois_do_carimbo": true,
+  "percussao": "triangulo",
+  "musica_sob_a_voz": 0.4,
+  "musica_db_abaixo_da_voz": 13,
+  "efeitos": {"folha": 0.8, "marca": 0.0, "caneta": 0.7, "carimbo": 1.1, "digitar": 0.5, "tique": 0.8},
+  "ar_de_sala": 0.014
+}

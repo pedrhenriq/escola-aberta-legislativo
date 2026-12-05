@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Consulta: voz das divulgações · Escola do Parlamento</title>
+<link rel="icon" href="/ep-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+:root{--azul:#25336F;--azul-2:#274B91;--ouro:#B7895A;--fg:#1C1E2B;--muted:#5A6275;--line:#DCD6C8;--surface:#FFFFFF;--bg:#F5F1E6;--ok:#1F6B45;--no:#A23B2A;
+  --sans:'Source Sans 3','Segoe UI',Arial,sans-serif;--serif:'Source Serif 4',Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.55}
+a{color:var(--azul-2)}
+:focus-visible{outline:3px solid var(--azul-2);outline-offset:3px;border-radius:4px}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 56px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:2px solid var(--azul)}
+.top img{height:60px;width:auto;display:block}
+.top a.volta{font-size:15px;font-weight:600;text-decoration:none}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8A6A3E;margin:34px 0 0}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(28px,5vw,40px);line-height:1.12;margin:6px 0 14px;color:var(--azul);text-wrap:balance}
+p{margin:0 0 14px}
+.lede{font-size:18px;color:var(--muted)}
+h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:34px 0 12px}
+.como{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:22px 0}
+.como ol{margin:0;padding-left:20px}.como li{margin:4px 0}
+details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin:18px 0}
+summary{cursor:pointer;font-weight:600;color:var(--azul-2)}
+details p{color:var(--muted);font-size:16px;margin:10px 0 0}
+fieldset.voz{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 18px 18px;margin:0 0 14px;min-width:0}
+.voz legend{padding:0 8px;font-size:20px;color:var(--azul)}
+.voz legend span{font-size:14px;color:var(--muted);font-weight:600;margin-left:6px}
+.faixas{display:grid;gap:12px;margin-bottom:14px}
+.faixas label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--muted)}
+audio{width:100%;height:40px}
+.voto{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.voto label{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:2px solid var(--line);border-radius:10px;font-weight:700;cursor:pointer;user-select:none;background:#fff;color:var(--muted)}
+.voto input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.voto svg{width:22px;height:22px;fill:currentColor;flex:none}
+.voto label:hover{border-color:var(--azul-2)}
+.voto .up:has(input:checked){background:var(--ok);border-color:var(--ok);color:#fff}
+.voto .dn:has(input:checked){background:var(--no);border-color:var(--no);color:#fff}
+.voto label:has(input:focus-visible){outline:3px solid var(--azul-2);outline-offset:3px}
+.campo{display:grid;gap:6px;margin:0 0 16px;font-weight:600}
+.campo small{font-weight:400;color:var(--muted)}
+input[type=text],textarea{font:inherit;padding:10px 12px;border:1px solid #B9B2A2;border-radius:8px;background:#fff;width:100%}
+textarea{min-height:96px;resize:vertical}
+.hp{position:absolute;left:-9999px}
+.enviar{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+button{font:inherit;font-weight:700;background:var(--azul);color:#fff;border:0;border-radius:8px;padding:14px 22px;cursor:pointer}
+button:hover{background:var(--azul-2)}
+#aviso{color:var(--no);font-weight:600;margin:0}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+<!-- login único do portal -->
+<script src="/mutirao/vendor/supabase.js"></script>
+<script src="/mutirao/config.js"></script>
+<script src="/ep-auth.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="/" aria-label="Serviços da Escola do Parlamento — início"><img src="/ep-logo.svg" alt="Escola do Parlamento · Câmara Municipal de São Paulo"></a>
+    <a class="volta" href="/">← Serviços da EP</a>
+  </header>
+  <main>
+    <p class="kicker">Consulta à equipe</p>
+    <h1>Qual voz combina com a Escola?</h1>
+    <p class="lede">Estamos começando a pensar em divulgações com animação e vídeo, e elas vão precisar de locução. Antes de escolher, queremos ouvir a equipe.</p>
+    <p>Abaixo estão cinco vozes sintéticas. Todas são geradas no computador da própria Escola, sem depender de serviço externo nem de gravação em estúdio. Cada uma lê os mesmos dois trechos: um texto de divulgação e uma frase com datas e números, que é onde esse tipo de voz mais costuma errar.</p>
+    <div class="como">
+      <ol>
+        <li>Ouça as vozes que quiser. Não é preciso ouvir nem votar em todas.</li>
+        <li>Marque <b>Gostei</b> nas que você usaria e <b>Não gostei</b> nas que realmente não funcionam. Toque de novo para desmarcar.</li>
+        <li>Se quiser, deixe um comentário e envie.</li>
+      </ol>
+    </div>
+    <details>
+      <summary>Ver o texto que as vozes leem</summary>
+      <p><b>Trecho 1.</b> A Escola do Parlamento abre inscrições para o curso Como funciona o orçamento da cidade. São quatro encontros, às terças-feiras, das dezenove às vinte e uma horas, no Palácio Anchieta. A participação é gratuita e dá direito a certificado.</p>
+      <p><b>Trecho 2.</b> As inscrições vão até 30 de novembro de 2026. São 40 vagas, e o curso tem 8 horas de duração.</p>
+      <p>O curso e as datas são só um exemplo para o teste.</p>
+    </details>
+
+    <form name="consulta-voz" method="POST" action="/consultas/voz/obrigado/" data-netlify="true" netlify-honeypot="site" id="f">
+      <input type="hidden" name="form-name" value="consulta-voz">
+      <p class="hp"><label>Não preencha este campo <input name="site" tabindex="-1" autocomplete="off"></label></p>
+      <h2>As vozes</h2>
+      <fieldset class="voz">
+        <legend><b>Voz 1</b> <span>feminina</span></legend>
+        <div class="faixas">
+          <label>Trecho 1 · divulgação<audio controls preload="none" src="audio/voz-1-divulgacao.mp3"></audio></label>
+          <label>Trecho 2 · datas e números<audio controls preload="none" src="audio/voz-1-datas.mp3"></audio></label>
+        </div>
+        <div class="voto" role="group" aria-label="Seu voto na voz 1">
+          <label class="up"><input type="radio" name="voz-1" value="gostei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H3V10h4zm2 0 4.5-8c1.4 0 2.5 1.1 2.5 2.5V9h4.2a2 2 0 0 1 2 2.4l-1.6 8a2 2 0 0 1-2 1.6H9V10z"/></svg><span>Gostei</span></label>
+          <label class="dn"><input type="radio" name="voz-1" value="nao-gostei"><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(180deg)"><path d="M7 10v11H3V10h4zm2 0 4.5-8c1.4 0 2.5 1.1 2.5 2.5V9h4.2a2 2 0 0 1 2 2.4l-1.6 8a2 2 0 0 1-2 1.6H9V10z"/></svg><span>Não gostei</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="voz">
+        <legend><b>Voz 2</b> <span>masculina</span></legend>
+        <div class="faixas">
+          <label>Trecho 1 · divulgação<audio controls preload="none" src="audio/voz-2-divulgacao.mp3"></audio></label>
+          <label>Trecho 2 · datas e números<audio controls preload="none" src="audio/voz-2-datas.mp3"></audio></label>
+        </div>
+        <div class="voto" role="group" aria-label="Seu voto na voz 2">
+          <label class="up"><input type="radio" name="voz-2" value="gostei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H3V10h4zm2 0 4.5-8c1.4 0 2.5 1.1 2.5 2.5V9h4.2a2 2 0 0 1 2 2.4l-1.6 8a2 2 0 0 1-2 1.6H9V10z"/></svg><span>Gostei</span></label>
+          <label class="dn"><input type="radio" name="voz-2" value="nao-gostei"><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(180deg)"><path d="M7 10v11H3V10h4zm2 0 4.5-8c1.4 0 2.5 1.1 2.5 2.5V9h4.2a2 2 0 0 1 2 2.4l-1.6 8a2 2 0 0 1-2 1.6H9V10z"/></svg><span>Não gostei</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="voz">
+        <legend><b>Voz 3</b> <span>feminina</span></legend>
+        <div class="faixas">
+          <label>Trecho 1 · divulgação<audio controls preload="none" src="audio/voz-3-divulgacao.mp3"></audio></label>
+          <label>Trecho 2 · datas e números<audio controls preload="none" src="audio/voz-3-datas.mp3"></audio></label>
+        </div>
+        <div class="voto" role="group" aria-label="Seu voto na voz 3">
+          <label class="up"><input type="radio" name="voz-3" value="gostei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H3V10h4zm2 0 4.5-8c1.4 0 2.5 1.1 2.5 2.5V9h4.2a2 2 0 0 1 2 2.4l-1.6 8a2 2 0 0 1-2 1.6H9V10z"/></svg><span>Gostei</span></label>
+          <label class="dn"><input type="radio" name="voz-3" value="nao-gostei"><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(180deg)"><path d="M7 10v11H3V10h4zm2 0 4.5-8c1.4 0 2.5 1.1 2.5 2.5V9h4.2a2 2 0 0 1 2 2.4l-1.6 8a2 2 0 0 1-2 1.6H9V10z"/></svg><span>Não gostei</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="voz">
+        <legend><b>Voz 4</b> <span>masculina</span></legend>
+        <div class="faixas">
+          <label>Trecho 1 · divulgação<audio controls preload="none" src="audio/voz-4-divulgacao.mp3"></audio></label>
+          <label>Trecho 2 · datas e números<audio controls preload="none" src="audio/voz-4-datas.mp3"></audio></label>
+        </div>
+        <div class="voto" role="group" aria-label="Seu voto na voz 4">
+          <label class="up"><input type="radio" name="voz-4" value="gostei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H3V10h4zm2 0 4.5-8c1.4 0 2.5 1.1 2.5 2.5V9h4.2a2 2 0 0 1 2 2.4l-1.6 8a2 2 0 0 1-2 1.6H9V10z"/></svg><span>Gostei</span></label>
+          <label class="dn"><input type="radio" name="voz-4" value="nao-gostei"><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(180deg)"><path d="M7 10v11H3V10h4zm2 0 4.5-8c1.4 0 2.5 1.1 2.5 2.5V9h4.2a2 2 0 0 1 2 2.4l-1.6 8a2 2 0 0 1-2 1.6H9V10z"/></svg><span>Não gostei</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="voz">
+        <legend><b>Voz 5</b> <span>masculina</span></legend>
+        <div class="faixas">
+          <label>Trecho 1 · divulgação<audio controls preload="none" src="audio/voz-5-divulgacao.mp3"></audio></label>
+          <label>Trecho 2 · datas e números<audio controls preload="none" src="audio/voz-5-datas.mp3"></audio></label>
+        </div>
+        <div class="voto" role="group" aria-label="Seu voto na voz 5">
+          <label class="up"><input type="radio" name="voz-5" value="gostei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H3V10h4zm2 0 4.5-8c1.4 0 2.5 1.1 2.5 2.5V9h4.2a2 2 0 0 1 2 2.4l-1.6 8a2 2 0 0 1-2 1.6H9V10z"/></svg><span>Gostei</span></label>
+          <label class="dn"><input type="radio" name="voz-5" value="nao-gostei"><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(180deg)"><path d="M7 10v11H3V10h4zm2 0 4.5-8c1.4 0 2.5 1.1 2.5 2.5V9h4.2a2 2 0 0 1 2 2.4l-1.6 8a2 2 0 0 1-2 1.6H9V10z"/></svg><span>Não gostei</span></label>
+        </div>
+      </fieldset>
+
+      <h2>Para terminar</h2>
+      <label class="campo">Seu nome <small>Opcional. Ajuda a não contar o mesmo voto duas vezes.</small><input type="text" name="nome" autocomplete="name"></label>
+      <label class="campo">Comentário <small>Opcional. O que chamou atenção, para bem ou para mal: ritmo, sotaque, pronúncia, tom.</small><textarea name="comentario"></textarea></label>
+      <div class="enviar"><button type="submit">Enviar meus votos</button><p id="aviso" role="alert"></p></div>
+    </form>
+  </main>
+  <footer><span>Escola do Parlamento · Câmara Municipal de São Paulo</span><span>Ambiente interno · não divulgar</span></footer>
+</div>
+<script>
+(function(){
+  var f=document.getElementById('f'),aviso=document.getElementById('aviso');
+  // segundo toque no mesmo voto desmarca
+  f.querySelectorAll('.voto input').forEach(function(r){
+    var was=false;
+    r.addEventListener('pointerdown',function(){was=r.checked});
+    r.addEventListener('keydown',function(e){if(e.key===' ')was=r.checked});
+    r.addEventListener('click',function(){if(was){r.checked=false}was=false});
+  });
+  // um áudio por vez
+  var as=document.querySelectorAll('audio');
+  as.forEach(function(a){a.addEventListener('play',function(){as.forEach(function(b){if(b!==a)b.pause()})})});
+  f.addEventListener('submit',function(e){
+    var tem=f.querySelector('.voto input:checked')||f.comentario.value.trim();
+    if(!tem){e.preventDefault();aviso.textContent='Marque ao menos uma voz ou escreva um comentário.'}
+  });
+})();
+</script>
+</body>
+</html>
